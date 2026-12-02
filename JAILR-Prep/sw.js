@@ -1,7 +1,7 @@
 /* JAILR Prep offline. Jede Version hat ihren eigenen Cache (Name enthält die Build-Version aus build.py).
    Neue Version: wird im Hintergrund geladen und wartet, bis die Seite „Neu laden“ sagt (oder kein Tab mehr offen ist). Alte Caches werden beim Aktivieren gelöscht.
    Nur die eigenen Dateien der App, nichts von außen. */
-const V='4.1-f0ea764a',C='jailr-prep-'+V,F=['./','manifest.webmanifest','icon-192.png','icon-512.png'];
+const V='4.1-dc213f8e',C='jailr-prep-'+V,F=['./','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('message',e=>{const d=e.data||{};if(d.type==='skip')self.skipWaiting();else if(d.type==='version'&&e.ports[0])e.ports[0].postMessage(V)});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('jailr-prep')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
