@@ -22,6 +22,7 @@
 @font-face{font-family:"Playfair Display";font-weight:400;font-display:swap;src:url(fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/playfair-display-latin-400-italic.woff2) format("woff2")}
 @font-face{font-family:"Zen Old Mincho";font-weight:400;font-display:block;src:url(fonts/zen-old-mincho-sub.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:300 500;font-display:swap;src:url(/fonts/dm-sans.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-weight:300 500;font-display:swap;src:url(/fonts/cormorant-garamond.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 400;font-display:swap;src:url(/fonts/cormorant-garamond-italic.woff2) format("woff2")}
 
@@ -77,7 +78,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .track{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
 .card{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;isolation:isolate}
-.card>.scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;padding:var(--top) 22px var(--bottom);display:flex;flex-direction:column}
+.card>.scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;padding:calc(var(--top) + 40px) 22px var(--bottom);display:flex;flex-direction:column}
 .card>.scroll::-webkit-scrollbar{display:none}
 .inner{width:100%;max-width:520px;margin:auto auto 0;display:flex;flex-direction:column}
 .fx{position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -85,7 +86,7 @@ canvas.fx{width:100%;height:100%}
 
 .kicker{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.82;display:flex;align-items:center;gap:10px}
 .kicker::before{content:"";width:18px;height:1px;background:currentColor;opacity:.7}
-.count{position:absolute;right:22px;top:calc(var(--top) + 4px);font-size:11px;letter-spacing:.14em;font-variant-numeric:tabular-nums;opacity:.5;z-index:2}
+.count{position:absolute;right:22px;top:calc(var(--top) + 8px);font-size:11px;letter-spacing:.14em;font-variant-numeric:tabular-nums;opacity:.5;z-index:2}
 .count b{font-weight:500;opacity:1}
 #foto .count{display:none}
 .lead{font-size:16px;line-height:1.55;opacity:.9;max-width:34ch;margin-top:14px;text-wrap:pretty}
@@ -140,10 +141,28 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 .idx .t{font-size:19px;font-weight:500;letter-spacing:-.01em}
 .idx .t small{display:block;font-size:12.5px;font-weight:400;opacity:.68;letter-spacing:0;margin-top:1px}
 .idx .sw{width:46px;height:22px;border-radius:999px}
-.hint{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:12px;opacity:.66}
-.hint .bar{width:42px;height:2px;border-radius:2px;background:rgba(241,236,228,.2);overflow:hidden;position:relative}
-.hint .bar::after{content:"";position:absolute;inset:0;width:40%;background:#F1ECE4;animation:hint 2.2s var(--ease) infinite}
-@keyframes hint{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+.hint{align-self:flex-start;display:flex;align-items:center;gap:12px;margin-top:22px;padding:10px 16px 10px 14px;border-radius:999px;font-size:13px;font-weight:500;
+  background:rgba(241,236,228,.08);border:1px solid rgba(241,236,228,.16)}
+.hint .hand{width:18px;height:18px;animation:swipe 1.8s var(--ease) infinite}
+.hint .chev{display:flex;gap:1px;opacity:.9}
+.hint .chev i{width:7px;height:7px;border-right:1.6px solid currentColor;border-top:1.6px solid currentColor;transform:rotate(45deg);animation:chev 1.8s ease-in-out infinite}
+.hint .chev i:nth-child(2){animation-delay:.15s}.hint .chev i:nth-child(3){animation-delay:.3s}
+@keyframes swipe{0%,100%{transform:translateX(6px)}50%{transform:translateX(-6px)}}
+@keyframes chev{0%,100%{opacity:.25}40%{opacity:1}}
+/* Einmaliges Antäuschen: die nächste Karte schaut kurz rein */
+.track.nudge .card{animation:nudge 1.25s cubic-bezier(.3,.7,.2,1)}
+@keyframes nudge{0%{transform:none}38%{transform:translateX(-64px)}62%{transform:translateX(-64px)}100%{transform:none}}
+/* Pfeile am Rand, nur mit Maus */
+.edge{display:none}
+@media (hover:hover) and (pointer:fine){
+  .edge{display:grid;place-items:center;position:fixed;top:50%;z-index:15;width:44px;height:44px;margin-top:-22px;border-radius:50%;
+    background:color-mix(in srgb,var(--ui-fg) 10%,transparent);border:1px solid color-mix(in srgb,var(--ui-fg) 16%,transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:opacity .3s,background .3s}
+  .edge:hover{background:color-mix(in srgb,var(--ui-fg) 18%,transparent)}
+  .edge.prev{left:20px}.edge.next{right:20px}
+  .edge[disabled]{opacity:0;pointer-events:none}
+  .edge svg{width:18px;height:18px}
+}
 
 /* ═════ 1 · JΛLR ═════ */
 #jalr{--acid:#C8FF2E;background:#060607;color:#EDEDE6;
@@ -200,7 +219,8 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 /* ═════ 3 · Fotografie ═════ */
 #foto{background:#1F1C19;color:#FBFAF7;font-family:"Cormorant Garamond",Georgia,serif;
   --lk-bg:rgba(251,250,247,.08);--lk-line:rgba(251,250,247,.16);--lk-hover:rgba(251,250,247,.14);--pri-bg:#FBFAF7;--pri-fg:#1F1C19}
-#foto .lk{font-family:var(--sans)}
+#foto .lk,#foto .kicker,#foto .chips{font-family:"DM Sans",system-ui,sans-serif}
+#foto .lk b{font-weight:500}
 #foto .photo{position:absolute;inset:0;z-index:-2;overflow:hidden}
 #foto .photo img{width:100%;height:68%;object-fit:cover;object-position:50% 22%;transform:scale(1.08);transition:transform 9s ease-out}
 #foto.on .photo img{transform:scale(1)}
@@ -214,9 +234,9 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 .vf .af{position:absolute;left:50%;top:50%;width:54px;height:40px;transform:translate(-50%,-50%) scale(1.4);border:1.5px solid #C8A97E;opacity:0;border-radius:3px}
 #foto.on .vf .af{animation:af 1.3s .5s var(--ease) forwards}
 @keyframes af{0%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}50%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:.4}85%{opacity:1}100%{opacity:.9;transform:translate(-50%,-50%) scale(1)}}
-.vf .rec{position:absolute;left:30px;top:4px;font:500 10.5px/1 var(--sans);letter-spacing:.16em;display:flex;gap:7px;align-items:center;opacity:.85}
+.vf .rec{position:absolute;left:30px;top:4px;font:500 10.5px/1 "DM Sans",sans-serif;letter-spacing:.16em;display:flex;gap:7px;align-items:center;opacity:.85}
 .vf .rec::before{content:"";width:6px;height:6px;border-radius:50%;background:#C8A97E}
-#foto .kicker{font-family:var(--sans);text-shadow:0 1px 12px rgba(0,0,0,.5)}
+#foto .kicker{text-shadow:0 1px 12px rgba(0,0,0,.5)}
 #foto h2,#foto .lead{text-shadow:0 2px 24px rgba(31,28,25,.55)}
 #foto h2{font-weight:300;font-size:clamp(44px,12.5vw,70px);line-height:.95;letter-spacing:-.01em;margin-top:14px}
 #foto h2 em{font-style:italic;color:#E2CBA6}
@@ -225,22 +245,22 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 .chips span{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(251,250,247,.1);border:1px solid rgba(251,250,247,.14)}
 
 /* ═════ 4 · WAVR ═════ */
-#wavr{background:#11100F;color:#E9E4DA;
-  --lk-bg:rgba(233,228,218,.05);--lk-line:rgba(233,228,218,.12);--lk-hover:rgba(233,228,218,.09);--pri-bg:#E9E4DA;--pri-fg:#11100F}
+#wavr{background:#11100F;color:#F4F0E8;
+  --lk-bg:rgba(244,240,232,.05);--lk-line:rgba(244,240,232,.12);--lk-hover:rgba(244,240,232,.09);--pri-bg:#F4F0E8;--pri-fg:#11100F}
 .soon-btn{cursor:default}
-.soon-btn .pulse{width:9px;height:9px;border-radius:50%;background:#FF6A3D;box-shadow:0 0 0 0 #FF6A3D88;animation:pulse 1.8s ease-out infinite;margin-right:6px}
-@keyframes pulse{to{box-shadow:0 0 0 12px #FF6A3D00}}
-.deck{margin-top:22px;border-radius:18px;border:1px solid rgba(233,228,218,.12);background:linear-gradient(180deg,#191715,#121110);padding:14px 14px 12px;position:relative;overflow:hidden}
+.soon-btn .pulse{width:9px;height:9px;border-radius:50%;background:#F0443A;box-shadow:0 0 0 0 #F0443A88;animation:pulse 1.8s ease-out infinite;margin-right:6px}
+@keyframes pulse{to{box-shadow:0 0 0 12px #F0443A00}}
+.deck{margin-top:22px;border-radius:18px;border:1px solid #2A2825;background:linear-gradient(180deg,#1F1D1B,#171614);padding:14px 14px 12px;position:relative;overflow:hidden}
 .deck .row{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.72}
 .deck .row b{font-weight:500;opacity:1}
 .wave{position:relative;height:74px;margin:12px 0 10px}
 .wave svg{width:100%;height:100%;display:block}
-.wave .ph{position:absolute;top:-4px;bottom:-4px;width:2px;background:#E9E4DA;left:0;box-shadow:0 0 10px #E9E4DA}
+.wave .ph{position:absolute;top:-4px;bottom:-4px;width:2px;background:#F4F0E8;left:0;box-shadow:0 0 10px #F4F0E8}
 .cues{display:flex;gap:6px}
 .cues span{flex:1;height:28px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#11100F}
 .energy{display:flex;align-items:flex-end;gap:3px;height:22px;margin-top:12px}
-.energy i{flex:1;border-radius:2px;background:rgba(233,228,218,.16)}
-.energy i.lit{background:linear-gradient(180deg,#FF6A3D,#FFB547)}
+.energy i{flex:1;border-radius:2px;background:rgba(244,240,232,.16)}
+.energy i.lit{background:linear-gradient(180deg,#F0443A,#FFB224)}
 #wavr h2.wavr{letter-spacing:.02em}
 #wavr h2{font-weight:500;font-size:clamp(30px,9vw,44px);line-height:1;letter-spacing:-.03em;margin-top:14px}
 #wavr h2 span{opacity:.55}
@@ -324,15 +344,15 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
         <span><i style="background:#C8FF2E"></i>DJ</span>
         <span><i style="background:#E8503A"></i>Kaffee</span>
         <span><i style="background:#C8A97E"></i>Fotografie</span>
-        <span><i style="background:#FFB547"></i>Apps</span>
+        <span><i style="background:#FFB224"></i>Apps</span>
       </div>
       <nav class="idx rv" aria-label="Projekte">
         <button data-go="jalr"><span class="n">01</span><span class="t">JΛLR<small>Hard Techno · Bounce · Groove · Schranz</small></span><span class="sw" style="background:#060607;box-shadow:inset 0 0 0 1px #2a2a2a, inset -16px 0 0 #C8FF2E"></span></button>
         <button data-go="hinoko"><span class="n">02</span><span class="t">hinoko®<small>Specialty Coffee, vier Jahreszeiten</small></span><span class="sw" style="background:linear-gradient(90deg,#603829,#5B83BB,#EFADAF,#E8A36E)"></span></button>
         <button data-go="foto"><span class="n">03</span><span class="t">Jamie's Lens<small>Hochzeiten &amp; Portraits in NRW</small></span><span class="sw" style="background:#FBFAF7;box-shadow:inset -16px 0 0 #C8A97E"></span></button>
-        <button data-go="wavr"><span class="n">04</span><span class="t">WAVR<small>Meine DJ-App · Coming soon</small></span><span class="sw" style="background:linear-gradient(90deg,#FF6A3D,#FFB547)"></span></button>
+        <button data-go="wavr"><span class="n">04</span><span class="t">WAVR<small>Meine DJ-App · Coming soon</small></span><span class="sw" style="background:linear-gradient(90deg,#F0443A,#FFB224)"></span></button>
       </nav>
-      <div class="hint rv" aria-hidden="true"><span class="bar"></span>Wisch dich durch</div>
+      <button class="hint rv" data-go="__next" type="button"><svg class="hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-4-2L4.3 15a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg><span>Wisch dich durch</span><span class="chev" aria-hidden="true"><i></i><i></i><i></i></span></button>
     </div></div>
   </section>
 
@@ -429,7 +449,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
   </section>
 
   <!-- ═════════ 4 · WAVR ═════════ -->
-  <section class="card" id="wavr" data-ui="#11100F,#E9E4DA,#FFB547" aria-label="WAVR App">
+  <section class="card" id="wavr" data-ui="#11100F,#F4F0E8,#FFB224" aria-label="WAVR App">
     <div class="scroll"><div class="inner">
       <p class="kicker rv">App · Coming soon</p>
       <h2 class="rv wavr">WAVR<br><span>Cue &amp; Energy Lab</span></h2>
@@ -437,7 +457,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
       <div class="deck rv" aria-hidden="true">
         <div class="row"><b>Deck A</b><span id="bpmRead">128.00 BPM</span></div>
         <div class="wave"><svg id="waveSvg" preserveAspectRatio="none"></svg><span class="ph" id="playhead"></span></div>
-        <div class="cues"><span style="background:#FF6A3D">A</span><span style="background:#FFB547">B</span><span style="background:#C8FF2E">C</span><span style="background:#7FB2FF">D</span></div>
+        <div class="cues"><span style="background:#F0443A">A</span><span style="background:#FFB224">B</span><span style="background:#4CD07D">C</span><span style="background:#7FB2FF">D</span></div>
         <div class="energy" id="energy"></div>
       </div>
       <div class="links rv">
@@ -461,7 +481,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
           <div><h3>Jamie-Lee<br>Riedel</h3><p>DJ als JΛLR · hinoko® · Jamie's Lens<br>Wuppertal</p></div>
           <div class="qr" title="Diese Seite als QR-Code"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-label="QR-Code zu jamieriedel.com/links"><path stroke="currentColor" d="M0 0.5h7m1 0h2m1 0h1m1 0h3m1 0h4m1 0h7M0 1.5h1m5 0h1m1 0h1m1 0h4m2 0h3m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h3m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h5m1 0h6m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h1m3 0h6M0 8.5h1m1 0h2m1 0h3m3 0h3m1 0h1m1 0h3m2 0h1m2 0h1m1 0h2M2 9.5h4m3 0h2m2 0h3m1 0h8m3 0h1M6 10.5h1m4 0h3m2 0h3m1 0h2m4 0h2M0 11.5h1m2 0h2m3 0h2m1 0h2m3 0h1m3 0h3m1 0h1m3 0h1M2 12.5h2m1 0h3m6 0h2m1 0h1m1 0h1m5 0h2M2 13.5h3m5 0h3m1 0h1m1 0h1m2 0h4m3 0h3M1 14.5h1m1 0h2m1 0h2m4 0h2m1 0h2m2 0h1m2 0h2m2 0h3M0 15.5h1m3 0h2m2 0h2m4 0h1m1 0h1m3 0h4m3 0h1M0 16.5h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h3m1 0h4m1 0h3m1 0h1M1 17.5h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h3M0 18.5h1m1 0h2m2 0h3m1 0h1m1 0h6m2 0h5m1 0h1M5 19.5h1m2 0h1m1 0h1m1 0h3m2 0h1m3 0h1m1 0h1m2 0h1M1 20.5h1m1 0h1m1 0h5m3 0h2m1 0h11M8 21.5h3m1 0h1m2 0h4m1 0h1m3 0h5M0 22.5h7m1 0h1m2 0h2m1 0h2m3 0h2m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h3m2 0h3m2 0h1m1 0h1m3 0h2M0 24.5h1m1 0h3m1 0h1m3 0h2m5 0h1m2 0h5m1 0h1m1 0h1M0 25.5h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h2m1 0h2m1 0h3m1 0h1M0 26.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m6 0h1m2 0h1m3 0h1m4 0h1m1 0h1M0 28.5h7m1 0h1m4 0h1m1 0h1m3 0h3m1 0h2m2 0h1"/></svg></div>
         </div>
-        <div class="tags"><span><i style="background:#C8FF2E"></i>Hard Techno</span><span><i style="background:#E8503A"></i>Kaffee</span><span><i style="background:#C8A97E"></i>Foto</span><span><i style="background:#FFB547"></i>Code</span></div>
+        <div class="tags"><span><i style="background:#C8FF2E"></i>Hard Techno</span><span><i style="background:#E8503A"></i>Kaffee</span><span><i style="background:#C8A97E"></i>Foto</span><span><i style="background:#FFB224"></i>Code</span></div>
       </div>
       <div class="links rv">
         <a class="lk primary" href="jamie-lee-riedel.vcf" download>
@@ -482,6 +502,8 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
   </section>
 </main>
 
+<button class="edge prev" id="edgePrev" type="button" aria-label="Vorherige Karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button>
+<button class="edge next" id="edgeNext" type="button" aria-label="Nächste Karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button>
 <nav class="rail" id="rail" aria-label="Karten">
   <span class="pill" id="pill" aria-hidden="true"></span>
   <button data-go="start">Start</button>
@@ -502,7 +524,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
       <button class="tile" data-go="jalr" style="background:#060607;color:#EDEDE6;box-shadow:inset 0 0 0 1px #262626"><b>JΛLR</b><small>DJ · Hard Techno</small><span class="g" style="color:#C8FF2E;opacity:.6">Λ</span></button>
       <button class="tile" data-go="hinoko" style="background:#110800;color:#FFFFF9"><b>hinoko®</b><small>Specialty Coffee</small><span class="g" style="font-family:'Zen Old Mincho';color:#E8503A;opacity:.7">ヒ</span></button>
       <button class="tile" data-go="foto" style="background:#FBFAF7;color:#1F1C19"><b>Jamie's Lens</b><small>Fotografie</small><span class="g" style="font-style:italic;color:#C8A97E;opacity:.8">L</span></button>
-      <button class="tile" data-go="wavr" style="background:linear-gradient(135deg,#FF6A3D,#FFB547);color:#11100F"><b>WAVR</b><small>Coming soon</small><span class="g">▶</span></button>
+      <button class="tile" data-go="wavr" style="background:linear-gradient(135deg,#F0443A,#FFB224);color:#11100F"><b>WAVR</b><small>Coming soon</small><span class="g">▶</span></button>
     </div>
     <h4>Alle Kanäle</h4>
     <div class="acc" id="accList"></div>
@@ -530,7 +552,7 @@ const ACCOUNTS = [
   { name: "hinoko® · Instagram",    url: CONFIG.hinoko.instagram, c: "#E8503A" },
   { name: "Jamie's Lens · Website", url: "https://jamieriedel.com", c: "#C8A97E" },
   { name: "Instagram",              url: "https://instagram.com/jamieriedel", c: "#C8A97E" },
-  { name: "GitHub",                 url: "https://github.com/Jamieriedel", c: "#E9E4DA" },
+  { name: "GitHub",                 url: "https://github.com/Jamieriedel", c: "#F4F0E8" },
 ];
 
 (() => {
@@ -609,8 +631,8 @@ const ACCOUNTS = [
     "Projekte": "Projects", "Alle Kanäle": "All channels",
   };
   const GREET = {
-    de: { morning: "Guten Morgen, ich bin Jamie", day: "Hi, ich bin Jamie", evening: "Guten Abend, ich bin Jamie", night: "Noch wach? Ich bin Jamie" },
-    en: { morning: "Good morning, I'm Jamie", day: "Hi, I'm Jamie", evening: "Good evening, I'm Jamie", night: "Still up? I'm Jamie" },
+    de: { morning: "Moin, ich bin Jamie", day: "Grüß dich, ich bin Jamie", evening: "Salve, ich bin Jamie", night: "Salve, ich bin Jamie" },
+    en: { morning: "Morning, I'm Jamie", day: "Hi, I'm Jamie", evening: "Salve, I'm Jamie", night: "Salve, I'm Jamie" },
   };
   const textNodes = [];
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement.closest("script,style,#greet") || !n.nodeValue.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
@@ -666,6 +688,7 @@ const ACCOUNTS = [
     $('meta[name="theme-color"]').content = bg;
     movePill();
     history.replaceState(null, "", i ? "#" + cards[i].id : location.pathname);
+    $("#edgePrev").disabled = i === 0; $("#edgeNext").disabled = i === cards.length - 1;
     cards.forEach((c, k) => (FX[c.id] || idle)[k === i ? "start" : "stop"]());
     stat("karte/" + cards[i].id);
   };
@@ -673,7 +696,7 @@ const ACCOUNTS = [
   track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => setActive(Math.round(track.scrollLeft / track.clientWidth))); }, { passive: true });
   document.addEventListener("click", (e) => {
     const g = e.target.closest("[data-go]"); if (!g) return;
-    e.preventDefault(); closeSheet(); go(indexOf(g.dataset.go));
+    e.preventDefault(); closeSheet(); go(g.dataset.go === "__next" ? idx + 1 : indexOf(g.dataset.go));
   });
   addEventListener("keydown", (e) => {
     if (e.key === "Escape") return closeSheet();
@@ -774,9 +797,9 @@ const ACCOUNTS = [
   for (let i = 0; i < W; i++) {
     const sect = i / W, build = sect < .25 ? .45 : sect < .32 ? .2 : sect < .7 ? .95 : sect < .78 ? .3 : .8;
     const h = (build * (.55 + .45 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .31)))) * 34;
-    pts += `<rect x="${i}" y="${37 - h}" width=".62" height="${h * 2}" fill="${sect < .25 || (sect > .32 && sect < .7) ? '#E9E4DA' : '#8b857c'}" opacity="${.35 + build * .55}"/>`;
+    pts += `<rect x="${i}" y="${37 - h}" width=".62" height="${h * 2}" fill="${sect < .25 || (sect > .32 && sect < .7) ? '#F4F0E8' : '#9A9387'}" opacity="${.35 + build * .55}"/>`;
   }
-  [[.25, "#FF6A3D"], [.32, "#FFB547"], [.7, "#C8FF2E"], [.78, "#7FB2FF"]].forEach(([x, c]) => pts += `<rect x="${x * W}" y="0" width=".9" height="74" fill="${c}"/><polygon points="${x * W},0 ${x * W + 3},0 ${x * W},3" fill="${c}"/>`);
+  [[.25, "#F0443A"], [.32, "#FFB224"], [.7, "#4CD07D"], [.78, "#7FB2FF"]].forEach(([x, c]) => pts += `<rect x="${x * W}" y="0" width=".9" height="74" fill="${c}"/><polygon points="${x * W},0 ${x * W + 3},0 ${x * W},3" fill="${c}"/>`);
   wv.setAttribute("viewBox", `0 0 ${W} 74`); wv.innerHTML = pts;
   en.innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="height:${30 + (i / 24) * 70}%"></i>`).join("");
   const bars = $$("i", en);
@@ -794,6 +817,18 @@ const ACCOUNTS = [
   const startAt = Math.max(0, cards.findIndex((c) => "#" + c.id === location.hash));
   requestAnimationFrame(() => { go(startAt, false); idx = -1; setActive(startAt); });
   afterLang = movePill;
+  $("#edgePrev").addEventListener("click", () => go(idx - 1));
+  $("#edgeNext").addEventListener("click", () => go(idx + 1));
+  // Einmal pro Besuch kurz antäuschen, solange noch niemand gewischt hat
+  let touched = false;
+  ["pointerdown", "wheel", "keydown"].forEach((ev) => addEventListener(ev, () => (touched = true), { once: true, passive: true }));
+  const nudged = (() => { try { return sessionStorage.getItem("jr-nudge"); } catch { return null; } })();
+  if (!reduce && !nudged && startAt === 0) setTimeout(() => {
+    if (touched || idx !== 0) return;
+    track.classList.add("nudge");
+    track.addEventListener("animationend", () => track.classList.remove("nudge"), { once: true });
+    try { sessionStorage.setItem("jr-nudge", "1"); } catch {}
+  }, 1600);
   document.fonts && document.fonts.ready.then(movePill);
 })();
 </script>
