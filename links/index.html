@@ -78,7 +78,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .track{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
 .card{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;isolation:isolate}
-.card>.scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;padding:calc(var(--top) + 40px) 22px var(--bottom);display:flex;flex-direction:column}
+.card>.scroll{-webkit-mask:linear-gradient(180deg,transparent calc(var(--top) - 6px),#000 calc(var(--top) + 26px));mask:linear-gradient(180deg,transparent calc(var(--top) - 6px),#000 calc(var(--top) + 26px));position:absolute;inset:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;padding:calc(var(--top) + 40px) 22px var(--bottom);display:flex;flex-direction:column}
 .card>.scroll::-webkit-scrollbar{display:none}
 .inner{width:100%;max-width:520px;margin:auto auto 0;display:flex;flex-direction:column}
 .fx{position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -140,7 +140,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 .idx .n{font-size:11px;opacity:.55;font-variant-numeric:tabular-nums}
 .idx .t{font-size:19px;font-weight:500;letter-spacing:-.01em}
 .idx .t small{display:block;font-size:12.5px;font-weight:400;opacity:.68;letter-spacing:0;margin-top:1px}
-.idx .sw{width:46px;height:22px;border-radius:999px}
+.idx .sw{width:40px;height:8px;border-radius:999px}
 .hint{align-self:flex-start;display:flex;align-items:center;gap:12px;margin-top:22px;padding:10px 16px 10px 14px;border-radius:999px;font-size:13px;font-weight:500;
   background:rgba(241,236,228,.08);border:1px solid rgba(241,236,228,.16)}
 .hint .hand{width:18px;height:18px;animation:swipe 1.8s var(--ease) infinite}
@@ -153,6 +153,10 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 .track.nudge .card{animation:nudge 1.25s cubic-bezier(.3,.7,.2,1)}
 @keyframes nudge{0%{transform:none}38%{transform:translateX(-64px)}62%{transform:translateX(-64px)}100%{transform:none}}
 /* Pfeile am Rand, nur mit Maus */
+.streak{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden;opacity:0}
+.streak i{position:absolute;top:-10%;bottom:-10%;width:70vw;left:15vw;transform:skewX(-18deg);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--sc,#fff) 55%,transparent) 45%,color-mix(in srgb,var(--sc,#fff) 80%,#fff) 50%,color-mix(in srgb,var(--sc,#fff) 55%,transparent) 55%,transparent);filter:blur(18px);mix-blend-mode:screen}
+.streak b{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--sc,#fff),transparent);opacity:.7}
 .edge{display:none}
 @media (hover:hover) and (pointer:fine){
   .edge{display:grid;place-items:center;position:fixed;top:50%;z-index:15;width:44px;height:44px;margin-top:-22px;border-radius:50%;
@@ -321,6 +325,13 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translate(-50%,20px);z-index:50;background:#F1ECE4;color:#0B0A09;font-size:13px;font-weight:500;padding:10px 16px;border-radius:999px;opacity:0;transition:.35s var(--ease);pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+@media (max-height:760px){
+  .hello{font-size:clamp(40px,11vw,60px)}
+  .idx{margin-top:18px}
+  .idx button{padding:11px 2px}
+  .idx .t{font-size:17px}
+  .card>.scroll{padding-top:calc(var(--top) + 24px)}
+}
 @media (min-width:900px){
   .card>.scroll{padding-left:8vw;padding-right:8vw}
   .inner{margin-left:0}
@@ -353,19 +364,12 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
     <div class="scroll"><div class="inner">
       <p class="kicker rv" id="greet">Hi, ich bin Jamie</p>
       <h1 class="hello rv">Jamie-Lee<br><em>Riedel</em></h1>
-      <div class="roles rv">
-        <span><i style="background:#C8FF2E"></i>DJ</span>
-        <span><i style="background:#E8503A"></i>Kaffee</span>
-        <span><i style="background:#C8A97E"></i>Fotografie</span>
-        <span><i style="background:#FFB224"></i>Apps</span>
-      </div>
       <nav class="idx rv" aria-label="Projekte">
-        <button data-go="jalr"><span class="n">01</span><span class="t">JΛLR<small>Hard Techno · Bounce · Groove · Schranz</small></span><span class="sw" style="background:#060607;box-shadow:inset 0 0 0 1px #2a2a2a, inset -16px 0 0 #C8FF2E"></span></button>
-        <button data-go="hinoko"><span class="n">02</span><span class="t">hinoko®<small>Specialty Coffee, vier Jahreszeiten</small></span><span class="sw" style="background:linear-gradient(90deg,#603829,#5B83BB,#EFADAF,#E8A36E)"></span></button>
-        <button data-go="foto"><span class="n">03</span><span class="t">Jamie's Lens<small>Hochzeiten &amp; Portraits in NRW</small></span><span class="sw" style="background:#FBFAF7;box-shadow:inset -16px 0 0 #C8A97E"></span></button>
+        <button data-go="jalr"><span class="n">01</span><span class="t">JΛLR<small>Hard Techno · Bounce · Groove · Schranz</small></span><span class="sw" style="background:linear-gradient(90deg,#060607 15%,#C8FF2E);box-shadow:inset 0 0 0 1px rgba(237,237,230,.14)"></span></button>
+        <button data-go="hinoko"><span class="n">02</span><span class="t">hinoko®<small>Specialty Coffee, vier Jahreszeiten</small></span><span class="sw" style="background:linear-gradient(90deg,#110800 10%,#A0220D 55%,#E8503A);box-shadow:inset 0 0 0 1px rgba(255,255,249,.12)"></span></button>
+        <button data-go="foto"><span class="n">03</span><span class="t">Jamie's Lens<small>Hochzeiten &amp; Portraits in NRW</small></span><span class="sw" style="background:linear-gradient(90deg,#FBFAF7 10%,#C8A97E)"></span></button>
         <button data-go="wavr"><span class="n">04</span><span class="t">WAVR<small>Meine DJ-App · Coming soon</small></span><span class="sw" style="background:linear-gradient(90deg,#F0443A,#FFB224)"></span></button>
       </nav>
-      <button class="hint rv" data-go="__next" type="button"><svg class="hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-4-2L4.3 15a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg><span>Wisch dich durch</span><span class="chev" aria-hidden="true"><i></i><i></i><i></i></span></button>
     </div></div>
   </section>
 
@@ -496,7 +500,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
           <div><h3>Jamie-Lee<br>Riedel</h3><p>DJ als JΛLR · hinoko® · Jamie's Lens<br>Wuppertal</p></div>
           <div class="qr" title="Diese Seite als QR-Code"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-label="QR-Code zu jamieriedel.com/links"><path stroke="currentColor" d="M0 0.5h7m1 0h2m1 0h1m1 0h3m1 0h4m1 0h7M0 1.5h1m5 0h1m1 0h1m1 0h4m2 0h3m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h3m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h5m1 0h6m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h1m3 0h6M0 8.5h1m1 0h2m1 0h3m3 0h3m1 0h1m1 0h3m2 0h1m2 0h1m1 0h2M2 9.5h4m3 0h2m2 0h3m1 0h8m3 0h1M6 10.5h1m4 0h3m2 0h3m1 0h2m4 0h2M0 11.5h1m2 0h2m3 0h2m1 0h2m3 0h1m3 0h3m1 0h1m3 0h1M2 12.5h2m1 0h3m6 0h2m1 0h1m1 0h1m5 0h2M2 13.5h3m5 0h3m1 0h1m1 0h1m2 0h4m3 0h3M1 14.5h1m1 0h2m1 0h2m4 0h2m1 0h2m2 0h1m2 0h2m2 0h3M0 15.5h1m3 0h2m2 0h2m4 0h1m1 0h1m3 0h4m3 0h1M0 16.5h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h3m1 0h4m1 0h3m1 0h1M1 17.5h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h3M0 18.5h1m1 0h2m2 0h3m1 0h1m1 0h6m2 0h5m1 0h1M5 19.5h1m2 0h1m1 0h1m1 0h3m2 0h1m3 0h1m1 0h1m2 0h1M1 20.5h1m1 0h1m1 0h5m3 0h2m1 0h11M8 21.5h3m1 0h1m2 0h4m1 0h1m3 0h5M0 22.5h7m1 0h1m2 0h2m1 0h2m3 0h2m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h3m2 0h3m2 0h1m1 0h1m3 0h2M0 24.5h1m1 0h3m1 0h1m3 0h2m5 0h1m2 0h5m1 0h1m1 0h1M0 25.5h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h2m1 0h2m1 0h3m1 0h1M0 26.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m6 0h1m2 0h1m3 0h1m4 0h1m1 0h1M0 28.5h7m1 0h1m4 0h1m1 0h1m3 0h3m1 0h2m2 0h1"/></svg></div>
         </div>
-        <div class="tags"><span><i style="background:#C8FF2E"></i>Hard Techno</span><span><i style="background:#E8503A"></i>Kaffee</span><span><i style="background:#C8A97E"></i>Foto</span><span><i style="background:#FFB224"></i>Code</span></div>
+        <div class="tags"><span><i style="background:#C8FF2E"></i>Techno</span><span><i style="background:#E8503A"></i>Kaffee</span><span><i style="background:#C8A97E"></i>Foto</span><span><i style="background:#FFB224"></i>Code</span></div>
       </div>
       <div class="links rv">
         <a class="lk primary" href="jamie-lee-riedel.vcf" download>
@@ -520,6 +524,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
   </section>
 </main>
 
+<div class="streak" id="streak" aria-hidden="true"><i></i><b style="top:38%"></b><b style="top:52%;opacity:.4"></b><b style="top:63%;opacity:.55"></b></div>
 <button class="edge prev" id="edgePrev" type="button" aria-label="Vorherige Karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button>
 <button class="edge next" id="edgeNext" type="button" aria-label="Nächste Karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button>
 <nav class="rail" id="rail" aria-label="Karten">
@@ -622,8 +627,7 @@ const ACCOUNTS = [
     "Specialty Coffee, vier Jahreszeiten": "Specialty coffee, four seasons",
     "Hochzeiten & Portraits in NRW": "Weddings & portraits in NRW",
     "Meine DJ-App · Coming soon": "My DJ app · Coming soon",
-    "Wisch dich durch": "Swipe through",
-    "Booking anfragen": "Booking request", "Datum, Location, Vibe": "Date, venue, vibe",
+        "Booking anfragen": "Booking request", "Datum, Location, Vibe": "Date, venue, vibe",
     "Sets & Mixe hören": "Listen to sets & mixes",
     "Meine eigene DJ-App": "My own DJ app",
     "Dein": "Your", "Funke": "spark", "dein Moment": "your moment",
@@ -692,7 +696,23 @@ const ACCOUNTS = [
   const indexOf = (id) => cards.findIndex((c) => c.id === id);
   let idx = 0, fired = false;
   cards.forEach((c, k) => { if (!k) return; const el = document.createElement("span"); el.className = "count"; el.setAttribute("aria-hidden", "true"); el.innerHTML = `<b>${String(k).padStart(2, "0")}</b> / ${String(cards.length - 1).padStart(2, "0")}`; c.appendChild(el); });
-  const go = (i, smooth = true) => { i = Math.max(0, Math.min(cards.length - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !reduce ? "smooth" : "auto" }); };
+  let wooshing = false;
+  const go = (i, smooth = true) => {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    const jump = () => track.scrollTo({ left: i * track.clientWidth, behavior: "auto" });
+    if (!smooth || reduce || i === idx || idx < 0 || wooshing || !cards[idx].animate) return jump();
+    // Woosh: aktuelle Karte zieht verschwommen raus, Lichtstreifen in der Farbe des Ziels, neue Karte gleitet rein
+    wooshing = true;
+    const dir = i > idx ? 1 : -1, from = cards[idx], to = cards[i];
+    const streak = $("#streak"); streak.style.setProperty("--sc", to.dataset.ui.split(",")[2]);
+    streak.animate([{ opacity: 0, transform: `translateX(${dir * 90}vw)` }, { opacity: 1, offset: .4 }, { opacity: 0, transform: `translateX(${-dir * 90}vw)` }], { duration: 620, easing: "cubic-bezier(.3,.6,.2,1)" });
+    const out = from.animate([{ transform: "none", filter: "blur(0)", opacity: 1 }, { transform: `translateX(${-dir * 16}%) scale(.95)`, filter: "blur(10px)", opacity: .25 }], { duration: 210, easing: "cubic-bezier(.55,0,.9,.45)", fill: "forwards" });
+    out.onfinish = () => {
+      jump(); out.cancel();
+      to.animate([{ transform: `translateX(${dir * 20}%) scale(.97)`, filter: "blur(12px)", opacity: .3 }, { transform: "none", filter: "blur(0)", opacity: 1 }], { duration: 460, easing: "cubic-bezier(.12,.9,.25,1)" }).onfinish = () => (wooshing = false);
+      setTimeout(() => (wooshing = false), 700);
+    };
+  };
   const movePill = () => { const t = tabs[idx]; pill.style.left = t.offsetLeft + "px"; pill.style.width = t.offsetWidth + "px"; };
   const setActive = (i) => {
     if (i === idx && cards[i].classList.contains("on")) return;
