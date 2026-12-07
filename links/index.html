@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jamie-Lee Riedel · JΛLR · hinoko · Jamie's Lens</title>
-<meta name="description" content="Alles von Jamie-Lee Riedel an einem Ort: JΛLR (Techno), hinoko® Specialty Coffee, Jamie's Lens Fotografie und JAILR Prep.">
+<meta name="description" content="Alles von Jamie-Lee Riedel an einem Ort: JΛLR (Techno), hinoko® Specialty Coffee, Jamie's Lens Fotografie und WAVR.">
 <meta name="theme-color" content="#0B0A09">
 <link rel="canonical" href="https://jamieriedel.com/links/">
 <meta property="og:title" content="Jamie-Lee Riedel · JΛLR · hinoko · Jamie's Lens">
@@ -145,6 +145,10 @@ canvas.fx{width:100%;height:100%}
 .card.on .wordmark path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s var(--ease) forwards}
 .card.on .wordmark path:nth-child(2){animation-delay:.12s}.card.on .wordmark path:nth-child(3){animation-delay:.24s}.card.on .wordmark path:nth-child(4){animation-delay:.36s}
 @keyframes draw{to{stroke-dashoffset:0}}
+.quote{font-weight:500;font-size:clamp(24px,7vw,34px);line-height:1.12;letter-spacing:-.02em;margin-top:22px;text-wrap:balance}
+.genres{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin-top:16px;font-size:11px;letter-spacing:.09em;white-space:nowrap;text-transform:uppercase;font-weight:500}
+.genres i{font-style:normal;color:var(--acid)}
+.genres .dot{width:8px;height:8px;border-radius:50%;background:var(--acid);box-shadow:0 0 16px var(--acid);animation:beat .46875s steps(1) infinite;margin-right:4px}
 .bpm{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .bpm .dot{width:9px;height:9px;border-radius:50%;background:var(--acid);box-shadow:0 0 18px var(--acid);animation:beat .46875s steps(1) infinite}
 @keyframes beat{0%{opacity:1}30%{opacity:.25}}
@@ -209,9 +213,12 @@ canvas.fx{width:100%;height:100%}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;font-family:var(--sans)}
 .chips span{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(251,250,247,.1);border:1px solid rgba(251,250,247,.14)}
 
-/* ═════ 4 · JAILR Prep ═════ */
-#prep{background:#11100F;color:#E9E4DA;
+/* ═════ 4 · WAVR ═════ */
+#wavr{background:#11100F;color:#E9E4DA;
   --lk-bg:rgba(233,228,218,.05);--lk-line:rgba(233,228,218,.12);--lk-hover:rgba(233,228,218,.09);--pri-bg:#E9E4DA;--pri-fg:#11100F}
+.soon-btn{cursor:default}
+.soon-btn .pulse{width:9px;height:9px;border-radius:50%;background:#FF6A3D;box-shadow:0 0 0 0 #FF6A3D88;animation:pulse 1.8s ease-out infinite;margin-right:6px}
+@keyframes pulse{to{box-shadow:0 0 0 12px #FF6A3D00}}
 .deck{margin-top:22px;border-radius:18px;border:1px solid rgba(233,228,218,.12);background:linear-gradient(180deg,#191715,#121110);padding:14px 14px 12px;position:relative;overflow:hidden}
 .deck .row{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.72}
 .deck .row b{font-weight:500;opacity:1}
@@ -223,8 +230,9 @@ canvas.fx{width:100%;height:100%}
 .energy{display:flex;align-items:flex-end;gap:3px;height:22px;margin-top:12px}
 .energy i{flex:1;border-radius:2px;background:rgba(233,228,218,.16)}
 .energy i.lit{background:linear-gradient(180deg,#FF6A3D,#FFB547)}
-#prep h2{font-weight:500;font-size:clamp(30px,9vw,44px);line-height:1;letter-spacing:-.03em;margin-top:14px}
-#prep h2 span{opacity:.55}
+#wavr h2.wavr{letter-spacing:.02em}
+#wavr h2{font-weight:500;font-size:clamp(30px,9vw,44px);line-height:1;letter-spacing:-.03em;margin-top:14px}
+#wavr h2 span{opacity:.55}
 
 /* ═════ 5 · Kontakt ═════ */
 #kontakt{background:#EDE7DF;color:#1A1613;
@@ -305,10 +313,10 @@ canvas.fx{width:100%;height:100%}
         <span><i style="background:#FFB547"></i>Apps</span>
       </div>
       <nav class="idx rv" aria-label="Projekte">
-        <button data-go="1"><span class="n">01</span><span class="t">JΛLR<small>Techno, laut und ohne Crossfader</small></span><span class="sw" style="background:#060607;box-shadow:inset 0 0 0 1px #2a2a2a, inset -16px 0 0 #C8FF2E"></span></button>
+        <button data-go="1"><span class="n">01</span><span class="t">JΛLR<small>Hard Techno · Bounce · Groove · Schranz</small></span><span class="sw" style="background:#060607;box-shadow:inset 0 0 0 1px #2a2a2a, inset -16px 0 0 #C8FF2E"></span></button>
         <button data-go="2"><span class="n">02</span><span class="t">hinoko®<small>Specialty Coffee, vier Jahreszeiten</small></span><span class="sw" style="background:linear-gradient(90deg,#603829,#5B83BB,#EFADAF,#E8A36E)"></span></button>
         <button data-go="3"><span class="n">03</span><span class="t">Jamie's Lens<small>Hochzeiten &amp; Portraits in NRW</small></span><span class="sw" style="background:#FBFAF7;box-shadow:inset -16px 0 0 #C8A97E"></span></button>
-        <button data-go="4"><span class="n">04</span><span class="t">JAILR Prep<small>Meine DJ-App, im Browser</small></span><span class="sw" style="background:linear-gradient(90deg,#FF6A3D,#FFB547)"></span></button>
+        <button data-go="4"><span class="n">04</span><span class="t">WAVR<small>Meine DJ-App · Coming soon</small></span><span class="sw" style="background:linear-gradient(90deg,#FF6A3D,#FFB547)"></span></button>
       </nav>
       <div class="hint rv" aria-hidden="true"><span class="bar"></span>Wisch dich durch</div>
     </div></div>
@@ -320,7 +328,7 @@ canvas.fx{width:100%;height:100%}
     <div class="scrim" aria-hidden="true"></div>
     <svg class="lam" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 96 L50 6 L92 96" fill="none" stroke="#EDEDE6" stroke-width="2.2"/></svg>
     <div class="scroll"><div class="inner">
-      <p class="kicker rv">DJ · Techno</p>
+      <p class="kicker rv">DJ</p>
       <h2 class="sr">JΛLR</h2>
       <svg class="wordmark rv" viewBox="0 0 372 100" role="img" aria-label="JΛLR">
         <path d="M60 8 V64 A27 27 0 0 1 6 64"/>
@@ -328,8 +336,8 @@ canvas.fx{width:100%;height:100%}
         <path d="M216 8 V88 H264"/>
         <path d="M298 94 V14 H334 A21 21 0 0 1 334 56 H304 M330 56 L366 94"/>
       </svg>
-      <div class="bpm rv" aria-hidden="true"><span class="dot"></span><b>128</b><span>BPM · Kick auf jeder Eins</span></div>
-      <p class="lead rv">Ich lege Techno auf. Treibend, dunkel, ehrlich. Für Clubs, Keller und alles dazwischen.</p>
+      <p class="quote rv">I believe that music<br>connects people.</p>
+      <p class="genres rv"><span class="dot" aria-hidden="true"></span>Hard Techno <i>•</i> Bounce <i>•</i> Groove <i>•</i> Schranz</p>
       <div class="links rv">
         <a class="lk primary" href="mailto:jamie.lee.riedel@gmail.com?subject=Booking%20J%CE%9BLR" data-cfg="bookingMail">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
@@ -339,10 +347,10 @@ canvas.fx{width:100%;height:100%}
           <span class="tx"><b>Instagram</b><small data-cfg-label="jalr.instagram"></small></span><span class="ar">↗</span></a>
         <a class="lk" data-cfg="jalr.soundcloud" hidden target="_blank" rel="noopener">
           <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 14h1v4H2zm2.5-2h1v6h-1zm2.5-1h1v7H7zm2.5-2h1v9h-1zM12 7.5c.6-.3 1.3-.5 2-.5a5 5 0 0 1 5 4.6A3 3 0 0 1 22 15a3 3 0 0 1-3 3h-7z"/></svg></span>
-          <span class="tx"><b>Sets &amp; Mixe</b><small>SoundCloud</small></span><span class="ar">↗</span></a>
-        <a class="lk" data-go="4" href="#prep">
+          <span class="tx"><b>SoundCloud</b><small>Sets &amp; Mixe hören</small></span><span class="ar">↗</span></a>
+        <a class="lk" data-go="4" href="#wavr">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg></span>
-          <span class="tx"><b>Meine eigene DJ-App</b><small>JAILR Prep ansehen</small></span><span class="ar">→</span></a>
+          <span class="tx"><b>Meine eigene DJ-App</b><small>WAVR · Coming soon</small></span><span class="ar">→</span></a>
       </div>
     </div></div>
   </section>
@@ -406,11 +414,11 @@ canvas.fx{width:100%;height:100%}
     </div></div>
   </section>
 
-  <!-- ═════════ 4 · JAILR Prep ═════════ -->
-  <section class="card" id="prep" data-ui="#11100F,#E9E4DA,#FFB547" aria-label="JAILR Prep App">
+  <!-- ═════════ 4 · WAVR ═════════ -->
+  <section class="card" id="wavr" data-ui="#11100F,#E9E4DA,#FFB547" aria-label="WAVR App">
     <div class="scroll"><div class="inner">
-      <p class="kicker rv">App · Eigenbau</p>
-      <h2 class="rv">JAILR Prep<br><span>Cue &amp; Energy Lab</span></h2>
+      <p class="kicker rv">App · Coming soon</p>
+      <h2 class="rv wavr">WAVR<br><span>Cue &amp; Energy Lab</span></h2>
       <p class="lead rv">Tracks vorbereiten, Cues setzen, Energie lesen. Direkt im Browser. Der erste Baustein für meine All-in-one-DJ-Plattform.</p>
       <div class="deck rv" aria-hidden="true">
         <div class="row"><b>Deck A</b><span id="bpmRead">128.00 BPM</span></div>
@@ -419,12 +427,12 @@ canvas.fx{width:100%;height:100%}
         <div class="energy" id="energy"></div>
       </div>
       <div class="links rv">
-        <a class="lk primary" href="/JAILR-Prep/">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          <span class="tx"><b>App öffnen</b><small>Läuft im Browser, auch auf dem iPad</small></span><span class="ar">→</span></a>
+        <div class="lk primary soon-btn" aria-disabled="true">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span class="tx"><b>Coming soon</b><small>Ich baue noch dran</small></span><span class="pulse" aria-hidden="true"></span></div>
         <a class="lk" href="https://github.com/Jamieriedel/jailr-prep" target="_blank" rel="noopener">
           <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></span>
-          <span class="tx"><b>Code auf GitHub</b><small>Jamieriedel/jailr-prep</small></span><span class="ar">↗</span></a>
+          <span class="tx"><b>Code auf GitHub</b><small>Work in progress</small></span><span class="ar">↗</span></a>
       </div>
     </div></div>
   </section>
@@ -439,7 +447,7 @@ canvas.fx{width:100%;height:100%}
           <div><h3>Jamie-Lee<br>Riedel</h3><p>DJ als JΛLR · hinoko® · Jamie's Lens<br>Wuppertal</p></div>
           <div class="qr" title="Diese Seite als QR-Code"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-label="QR-Code zu jamieriedel.com/links"><path stroke="currentColor" d="M0 0.5h7m1 0h2m1 0h1m1 0h3m1 0h4m1 0h7M0 1.5h1m5 0h1m1 0h1m1 0h4m2 0h3m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h3m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h5m1 0h6m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h1m3 0h6M0 8.5h1m1 0h2m1 0h3m3 0h3m1 0h1m1 0h3m2 0h1m2 0h1m1 0h2M2 9.5h4m3 0h2m2 0h3m1 0h8m3 0h1M6 10.5h1m4 0h3m2 0h3m1 0h2m4 0h2M0 11.5h1m2 0h2m3 0h2m1 0h2m3 0h1m3 0h3m1 0h1m3 0h1M2 12.5h2m1 0h3m6 0h2m1 0h1m1 0h1m5 0h2M2 13.5h3m5 0h3m1 0h1m1 0h1m2 0h4m3 0h3M1 14.5h1m1 0h2m1 0h2m4 0h2m1 0h2m2 0h1m2 0h2m2 0h3M0 15.5h1m3 0h2m2 0h2m4 0h1m1 0h1m3 0h4m3 0h1M0 16.5h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h3m1 0h4m1 0h3m1 0h1M1 17.5h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h3M0 18.5h1m1 0h2m2 0h3m1 0h1m1 0h6m2 0h5m1 0h1M5 19.5h1m2 0h1m1 0h1m1 0h3m2 0h1m3 0h1m1 0h1m2 0h1M1 20.5h1m1 0h1m1 0h5m3 0h2m1 0h11M8 21.5h3m1 0h1m2 0h4m1 0h1m3 0h5M0 22.5h7m1 0h1m2 0h2m1 0h2m3 0h2m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h3m2 0h3m2 0h1m1 0h1m3 0h2M0 24.5h1m1 0h3m1 0h1m3 0h2m5 0h1m2 0h5m1 0h1m1 0h1M0 25.5h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h2m1 0h2m1 0h3m1 0h1M0 26.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m6 0h1m2 0h1m3 0h1m4 0h1m1 0h1M0 28.5h7m1 0h1m4 0h1m1 0h1m3 0h3m1 0h2m2 0h1"/></svg></div>
         </div>
-        <div class="tags"><span><i style="background:#C8FF2E"></i>Techno</span><span><i style="background:#E8503A"></i>Kaffee</span><span><i style="background:#C8A97E"></i>Foto</span><span><i style="background:#FFB547"></i>Code</span></div>
+        <div class="tags"><span><i style="background:#C8FF2E"></i>Hard Techno</span><span><i style="background:#E8503A"></i>Kaffee</span><span><i style="background:#C8A97E"></i>Foto</span><span><i style="background:#FFB547"></i>Code</span></div>
       </div>
       <div class="links rv">
         <a class="lk primary" href="jamie-lee-riedel.vcf" download>
@@ -466,7 +474,7 @@ canvas.fx{width:100%;height:100%}
   <button data-go="1">JΛLR</button>
   <button data-go="2">hinoko</button>
   <button data-go="3">Foto</button>
-  <button data-go="4">App</button>
+  <button data-go="4">WAVR</button>
   <button data-go="5">Kontakt</button>
 </nav>
 
@@ -477,10 +485,10 @@ canvas.fx{width:100%;height:100%}
     <button class="close" data-close aria-label="Schließen">×</button>
     <h4>Projekte</h4>
     <div class="tiles">
-      <button class="tile" data-go="1" style="background:#060607;color:#EDEDE6;box-shadow:inset 0 0 0 1px #262626"><b>JΛLR</b><small>DJ · Techno</small><span class="g" style="color:#C8FF2E;opacity:.6">Λ</span></button>
+      <button class="tile" data-go="1" style="background:#060607;color:#EDEDE6;box-shadow:inset 0 0 0 1px #262626"><b>JΛLR</b><small>DJ · Hard Techno</small><span class="g" style="color:#C8FF2E;opacity:.6">Λ</span></button>
       <button class="tile" data-go="2" style="background:#110800;color:#FFFFF9"><b>hinoko®</b><small>Specialty Coffee</small><span class="g" style="font-family:'Zen Old Mincho';color:#E8503A;opacity:.7">ヒ</span></button>
       <button class="tile" data-go="3" style="background:#FBFAF7;color:#1F1C19"><b>Jamie's Lens</b><small>Fotografie</small><span class="g" style="font-style:italic;color:#C8A97E;opacity:.8">L</span></button>
-      <button class="tile" data-go="4" style="background:linear-gradient(135deg,#FF6A3D,#FFB547);color:#11100F"><b>JAILR Prep</b><small>DJ-App</small><span class="g">▶</span></button>
+      <button class="tile" data-go="4" style="background:linear-gradient(135deg,#FF6A3D,#FFB547);color:#11100F"><b>WAVR</b><small>Coming soon</small><span class="g">▶</span></button>
     </div>
     <h4>Alle Kanäle</h4>
     <div class="acc" id="accList"></div>
@@ -495,7 +503,7 @@ canvas.fx{width:100%;height:100%}
    Leere Einträge ("") werden einfach ausgeblendet.
    ═══════════════════════════════════════════════ */
 const CONFIG = {
-  jalr:   { instagram: "", soundcloud: "" },   // z. B. "https://instagram.com/jalr.techno"
+  jalr:   { instagram: "", soundcloud: "https://on.soundcloud.com/tYzQtxrBnJP6XV4FUr" },   // z. B. "https://instagram.com/jalr.techno"
   hinoko: { instagram: "" },                   // z. B. "https://instagram.com/hinoko.coffee"
 };
 const ACCOUNTS = [
@@ -505,7 +513,6 @@ const ACCOUNTS = [
   { name: "hinoko® · Instagram",    url: CONFIG.hinoko.instagram, c: "#E8503A" },
   { name: "Jamie's Lens · Website", url: "https://jamieriedel.com", c: "#C8A97E" },
   { name: "Instagram",              url: "https://instagram.com/jamieriedel", c: "#C8A97E" },
-  { name: "JAILR Prep · App",       url: "https://jamieriedel.com/JAILR-Prep/", c: "#FFB547" },
   { name: "GitHub",                 url: "https://github.com/Jamieriedel", c: "#E9E4DA" },
 ];
 
@@ -648,7 +655,7 @@ const ACCOUNTS = [
     sx.fillStyle = gl; sx.fillRect(0, sh * .55, sw, sh * .45);
   }, sSetup);
 
-  // JAILR Prep: Wellenform + Playhead
+  // WAVR: Wellenform + Playhead
   const wv = $("#waveSvg"), ph = $("#playhead"), en = $("#energy");
   const W = 160; let pts = "";
   for (let i = 0; i < W; i++) {
