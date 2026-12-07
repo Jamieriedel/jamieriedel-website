@@ -52,6 +52,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mono{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.02em;font-weight:500}
 .mono i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--serif);font-size:15px;border:1px solid color-mix(in srgb,var(--ui-fg) 30%,transparent)}
 .mono span{opacity:.75}
+.top-r{display:flex;gap:8px;align-items:center}
+.lang{height:38px;padding:4px;border-radius:999px;display:flex;gap:2px;font-size:11px;font-weight:500;letter-spacing:.06em;
+  background:color-mix(in srgb,var(--ui-fg) 10%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--ui-fg) 14%,transparent)}
+.lang span{display:grid;place-items:center;width:28px;border-radius:999px;opacity:.6;transition:background .3s,color .3s,opacity .3s}
+.lang span.on{background:var(--ui-fg);color:var(--ui-bg);opacity:1}
+@media (max-width:389px){.mono span{display:none}}
 .icon-btn{height:38px;padding:0 14px 0 12px;border-radius:999px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;
   background:color-mix(in srgb,var(--ui-fg) 10%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border:1px solid color-mix(in srgb,var(--ui-fg) 14%,transparent)}
@@ -81,6 +87,7 @@ canvas.fx{width:100%;height:100%}
 .kicker::before{content:"";width:18px;height:1px;background:currentColor;opacity:.7}
 .count{position:absolute;right:22px;top:calc(var(--top) + 4px);font-size:11px;letter-spacing:.14em;font-variant-numeric:tabular-nums;opacity:.5;z-index:2}
 .count b{font-weight:500;opacity:1}
+#foto .count{display:none}
 .lead{font-size:16px;line-height:1.55;opacity:.9;max-width:34ch;margin-top:14px;text-wrap:pretty}
 
 /* Reveal beim Ankommen */
@@ -116,6 +123,10 @@ canvas.fx{width:100%;height:100%}
 #start .orbs span:nth-child(1){width:55vmax;height:55vmax;left:-10%;top:5%;background:radial-gradient(circle,#C8FF2E33,transparent 65%)}
 #start .orbs span:nth-child(2){width:60vmax;height:60vmax;right:-15%;top:25%;background:radial-gradient(circle,#E8503A40,transparent 65%);animation-duration:28s}
 #start .orbs span:nth-child(3){width:50vmax;height:50vmax;left:15%;bottom:-15%;background:radial-gradient(circle,#C8A97E3a,transparent 65%);animation-duration:25s}
+body[data-tod="morning"] #start .orbs span:nth-child(2){background:radial-gradient(circle,#E8503A5c,transparent 65%)}
+body[data-tod="morning"] #start .orbs span:nth-child(1){background:radial-gradient(circle,#EA977033,transparent 65%)}
+body[data-tod="night"] #start .orbs span:nth-child(1){background:radial-gradient(circle,#C8FF2E4a,transparent 65%)}
+body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient(circle,#5B83BB30,transparent 65%)}
 @keyframes drift{to{transform:translate(6%,-8%) scale(1.12)}}
 .grain{position:absolute;inset:0;z-index:-1;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hello{text-wrap:balance;font-family:var(--serif);font-weight:400;font-size:clamp(46px,13vw,76px);line-height:.98;letter-spacing:-.02em;margin-top:18px}
@@ -290,11 +301,14 @@ canvas.fx{width:100%;height:100%}
 <body>
 
 <header class="top">
-  <a class="mono" href="#start" data-go="0" aria-label="Zum Start"><i>J</i><span>jamieriedel.com</span></a>
+  <a class="mono" href="#start" data-go="start" aria-label="Zum Start"><i>J</i><span>jamieriedel.com</span></a>
+  <div class="top-r">
+  <button class="lang" id="langBtn" type="button" aria-label="Sprache wechseln / Switch language"><span data-l="de">DE</span><span data-l="en">EN</span></button>
   <button class="icon-btn" id="openOverview" aria-haspopup="dialog">
     <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.6"/><rect x="9" y="9" width="6" height="6" rx="1.6"/></svg>
     Übersicht
   </button>
+  </div>
 </header>
 
 <main class="track" id="track" tabindex="-1">
@@ -304,7 +318,7 @@ canvas.fx{width:100%;height:100%}
     <div class="orbs fx" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="grain" aria-hidden="true"></div>
     <div class="scroll"><div class="inner">
-      <p class="kicker rv">Hi, ich bin Jamie</p>
+      <p class="kicker rv" id="greet">Hi, ich bin Jamie</p>
       <h1 class="hello rv">Jamie-Lee<br><em>Riedel</em></h1>
       <div class="roles rv">
         <span><i style="background:#C8FF2E"></i>DJ</span>
@@ -313,10 +327,10 @@ canvas.fx{width:100%;height:100%}
         <span><i style="background:#FFB547"></i>Apps</span>
       </div>
       <nav class="idx rv" aria-label="Projekte">
-        <button data-go="1"><span class="n">01</span><span class="t">JΛLR<small>Hard Techno · Bounce · Groove · Schranz</small></span><span class="sw" style="background:#060607;box-shadow:inset 0 0 0 1px #2a2a2a, inset -16px 0 0 #C8FF2E"></span></button>
-        <button data-go="2"><span class="n">02</span><span class="t">hinoko®<small>Specialty Coffee, vier Jahreszeiten</small></span><span class="sw" style="background:linear-gradient(90deg,#603829,#5B83BB,#EFADAF,#E8A36E)"></span></button>
-        <button data-go="3"><span class="n">03</span><span class="t">Jamie's Lens<small>Hochzeiten &amp; Portraits in NRW</small></span><span class="sw" style="background:#FBFAF7;box-shadow:inset -16px 0 0 #C8A97E"></span></button>
-        <button data-go="4"><span class="n">04</span><span class="t">WAVR<small>Meine DJ-App · Coming soon</small></span><span class="sw" style="background:linear-gradient(90deg,#FF6A3D,#FFB547)"></span></button>
+        <button data-go="jalr"><span class="n">01</span><span class="t">JΛLR<small>Hard Techno · Bounce · Groove · Schranz</small></span><span class="sw" style="background:#060607;box-shadow:inset 0 0 0 1px #2a2a2a, inset -16px 0 0 #C8FF2E"></span></button>
+        <button data-go="hinoko"><span class="n">02</span><span class="t">hinoko®<small>Specialty Coffee, vier Jahreszeiten</small></span><span class="sw" style="background:linear-gradient(90deg,#603829,#5B83BB,#EFADAF,#E8A36E)"></span></button>
+        <button data-go="foto"><span class="n">03</span><span class="t">Jamie's Lens<small>Hochzeiten &amp; Portraits in NRW</small></span><span class="sw" style="background:#FBFAF7;box-shadow:inset -16px 0 0 #C8A97E"></span></button>
+        <button data-go="wavr"><span class="n">04</span><span class="t">WAVR<small>Meine DJ-App · Coming soon</small></span><span class="sw" style="background:linear-gradient(90deg,#FF6A3D,#FFB547)"></span></button>
       </nav>
       <div class="hint rv" aria-hidden="true"><span class="bar"></span>Wisch dich durch</div>
     </div></div>
@@ -348,7 +362,7 @@ canvas.fx{width:100%;height:100%}
         <a class="lk" data-cfg="jalr.soundcloud" hidden target="_blank" rel="noopener">
           <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 14h1v4H2zm2.5-2h1v6h-1zm2.5-1h1v7H7zm2.5-2h1v9h-1zM12 7.5c.6-.3 1.3-.5 2-.5a5 5 0 0 1 5 4.6A3 3 0 0 1 22 15a3 3 0 0 1-3 3h-7z"/></svg></span>
           <span class="tx"><b>SoundCloud</b><small>Sets &amp; Mixe hören</small></span><span class="ar">↗</span></a>
-        <a class="lk" data-go="4" href="#wavr">
+        <a class="lk" data-go="wavr" href="#wavr">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg></span>
           <span class="tx"><b>Meine eigene DJ-App</b><small>WAVR · Coming soon</small></span><span class="ar">→</span></a>
       </div>
@@ -470,12 +484,12 @@ canvas.fx{width:100%;height:100%}
 
 <nav class="rail" id="rail" aria-label="Karten">
   <span class="pill" id="pill" aria-hidden="true"></span>
-  <button data-go="0">Start</button>
-  <button data-go="1">JΛLR</button>
-  <button data-go="2">hinoko</button>
-  <button data-go="3">Foto</button>
-  <button data-go="4">WAVR</button>
-  <button data-go="5">Kontakt</button>
+  <button data-go="start">Start</button>
+  <button data-go="jalr">JΛLR</button>
+  <button data-go="hinoko">hinoko</button>
+  <button data-go="foto">Foto</button>
+  <button data-go="wavr">WAVR</button>
+  <button data-go="kontakt">Kontakt</button>
 </nav>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Übersicht">
@@ -485,10 +499,10 @@ canvas.fx{width:100%;height:100%}
     <button class="close" data-close aria-label="Schließen">×</button>
     <h4>Projekte</h4>
     <div class="tiles">
-      <button class="tile" data-go="1" style="background:#060607;color:#EDEDE6;box-shadow:inset 0 0 0 1px #262626"><b>JΛLR</b><small>DJ · Hard Techno</small><span class="g" style="color:#C8FF2E;opacity:.6">Λ</span></button>
-      <button class="tile" data-go="2" style="background:#110800;color:#FFFFF9"><b>hinoko®</b><small>Specialty Coffee</small><span class="g" style="font-family:'Zen Old Mincho';color:#E8503A;opacity:.7">ヒ</span></button>
-      <button class="tile" data-go="3" style="background:#FBFAF7;color:#1F1C19"><b>Jamie's Lens</b><small>Fotografie</small><span class="g" style="font-style:italic;color:#C8A97E;opacity:.8">L</span></button>
-      <button class="tile" data-go="4" style="background:linear-gradient(135deg,#FF6A3D,#FFB547);color:#11100F"><b>WAVR</b><small>Coming soon</small><span class="g">▶</span></button>
+      <button class="tile" data-go="jalr" style="background:#060607;color:#EDEDE6;box-shadow:inset 0 0 0 1px #262626"><b>JΛLR</b><small>DJ · Hard Techno</small><span class="g" style="color:#C8FF2E;opacity:.6">Λ</span></button>
+      <button class="tile" data-go="hinoko" style="background:#110800;color:#FFFFF9"><b>hinoko®</b><small>Specialty Coffee</small><span class="g" style="font-family:'Zen Old Mincho';color:#E8503A;opacity:.7">ヒ</span></button>
+      <button class="tile" data-go="foto" style="background:#FBFAF7;color:#1F1C19"><b>Jamie's Lens</b><small>Fotografie</small><span class="g" style="font-style:italic;color:#C8A97E;opacity:.8">L</span></button>
+      <button class="tile" data-go="wavr" style="background:linear-gradient(135deg,#FF6A3D,#FFB547);color:#11100F"><b>WAVR</b><small>Coming soon</small><span class="g">▶</span></button>
     </div>
     <h4>Alle Kanäle</h4>
     <div class="acc" id="accList"></div>
@@ -505,6 +519,9 @@ canvas.fx{width:100%;height:100%}
 const CONFIG = {
   jalr:   { instagram: "", soundcloud: "https://on.soundcloud.com/tYzQtxrBnJP6XV4FUr" },   // z. B. "https://instagram.com/jalr.techno"
   hinoko: { instagram: "" },                   // z. B. "https://instagram.com/hinoko.coffee"
+  // Statistik: Name deines GoatCounter-Kontos, z. B. "jamieriedel" für jamieriedel.goatcounter.com.
+  // Leer = es wird nichts geladen und nichts gezählt.
+  goatcounter: "",
 };
 const ACCOUNTS = [
   { name: "JΛLR · Instagram",       url: CONFIG.jalr.instagram,   c: "#C8FF2E" },
@@ -523,6 +540,33 @@ const ACCOUNTS = [
   const get = (path) => path.split(".").reduce((o, k) => (o || {})[k], CONFIG);
   const handle = (u) => { try { const p = new URL(u).pathname.replace(/\/$/, "").split("/").pop(); return p ? "@" + p : u; } catch { return u; } };
 
+  const idle = { start() {}, stop() {} };
+  const hour = new Date().getHours();
+  const tod = hour >= 5 && hour < 11 ? "morning" : hour >= 11 && hour < 18 ? "day" : hour >= 18 && hour < 23 ? "evening" : "night";
+
+  // ═════ Statistik (GoatCounter: ohne Cookies, keine personenbezogenen Daten) ═════
+  const gcQueue = [];
+  const stat = (name) => {
+    if (!CONFIG.goatcounter) return;
+    const ev = { path: name, title: name, event: true };
+    if (window.goatcounter && window.goatcounter.count) { try { window.goatcounter.count(ev); } catch {} } else gcQueue.push(ev);
+  };
+  if (CONFIG.goatcounter) {
+    const sc = document.createElement("script");
+    sc.async = true; sc.src = "https://gc.zgo.at/count.js";
+    sc.dataset.goatcounter = `https://${CONFIG.goatcounter}.goatcounter.com/count`;
+    sc.onload = () => { const q = gcQueue.splice(0); q.forEach((ev) => { try { window.goatcounter.count(ev); } catch {} }); };
+    document.head.appendChild(sc);
+  }
+  // Woher kommt der Besuch? z. B. jamieriedel.com/links/?src=nfc oder ?src=ig
+  const params = new URLSearchParams(location.search);
+  if (params.get("src")) stat("quelle/" + params.get("src").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 20));
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href], .lk, .tile, #langBtn"); if (!a) return;
+    const card = a.closest(".card"), label = (a.querySelector("b") || a).textContent.trim().toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9äöüß-]/g, "").slice(0, 30);
+    stat("klick/" + (card ? card.id : "menue") + "/" + label);
+  }, true);
+
   // Config-Links einsetzen
   $$("[data-cfg]").forEach((a) => {
     const v = get(a.dataset.cfg); if (v === undefined) return;
@@ -532,12 +576,79 @@ const ACCOUNTS = [
   $("#accList").innerHTML = ACCOUNTS.filter((a) => a.url).map((a) =>
     `<a href="${a.url}" target="_blank" rel="noopener"><span><i style="background:${a.c}"></i>${a.name}</span><small>${a.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} ↗</small></a>`).join("");
 
+  // ═════ Sprache DE / EN ═════
+  const EN = {
+    "Übersicht": "Overview", "Kaffee": "Coffee", "Fotografie": "Photography", "Foto": "Photo", "Kontakt": "Contact",
+    "Specialty Coffee, vier Jahreszeiten": "Specialty coffee, four seasons",
+    "Hochzeiten & Portraits in NRW": "Weddings & portraits in NRW",
+    "Meine DJ-App · Coming soon": "My DJ app · Coming soon",
+    "Wisch dich durch": "Swipe through",
+    "Booking anfragen": "Booking request", "Datum, Location, Vibe": "Date, venue, vibe",
+    "Sets & Mixe hören": "Listen to sets & mixes",
+    "Meine eigene DJ-App": "My own DJ app",
+    "Dein Funke, dein Moment.": "Your spark, your moment.",
+    "Specialty Coffee, in kleinen Chargen bei Rigano trommelgeröstet. Vier Blends, einer für jede Jahreszeit. Ich teile kein Produkt, ich teile ein Ritual.":
+      "Specialty coffee, drum-roasted in small batches at Rigano. Four blends, one for each season. I'm not selling a product, I'm sharing a ritual.",
+    "Herbst": "Autumn", "Frühling": "Spring", "Sommer": "Summer", "Lieferbar": "Available", "Jetzt": "Now",
+    "Zum Shop": "Visit the shop", "hinoko.coffee": "hinoko.coffee · ships within Germany",
+    "Der leichteste Einstieg": "The easiest way in",
+    "Jamie's Lens · Fotografie": "Jamie's Lens · Photography",
+    "Momente,": "Moments", "die": "that", "bleiben": "stay",
+    "Hochzeiten, Portraits, Events. Ohne Standardposen.": "Weddings, portraits, events. No stock poses.",
+    "ganz NRW": "all of NRW",
+    "Portfolio ansehen": "View portfolio", "Shooting anfragen": "Book a shoot", "Per WhatsApp, Antwort in 24 h": "Via WhatsApp, reply within 24 h",
+    "Preise & Pakete": "Prices & packages", "Hochzeit ab 300 €": "Weddings from €300",
+    "Tracks vorbereiten, Cues setzen, Energie lesen. Direkt im Browser. Der erste Baustein für meine All-in-one-DJ-Plattform.":
+      "Prep tracks, set cues, read the energy. Right in the browser. The first building block of my all-in-one DJ platform.",
+    "Ich baue noch dran": "Still building it", "Code auf GitHub": "Code on GitHub",
+    "Visitenkarte": "Business card", "Lass uns": "Let's", "reden.": "talk.",
+    "DJ als JΛLR · hinoko® · Jamie's Lens": "DJ as JΛLR · hinoko® · Jamie's Lens",
+    "Kontakt speichern": "Save contact", "Direkt ins Adressbuch": "Straight to your contacts",
+    "E-Mail": "Email", "Schnellster Weg zu mir": "Fastest way to reach me", "Seite teilen": "Share this page",
+    "Impressum": "Legal notice", "Datenschutz": "Privacy",
+    "Projekte": "Projects", "Alle Kanäle": "All channels",
+  };
+  const GREET = {
+    de: { morning: "Guten Morgen, ich bin Jamie", day: "Hi, ich bin Jamie", evening: "Guten Abend, ich bin Jamie", night: "Noch wach? Ich bin Jamie" },
+    en: { morning: "Good morning, I'm Jamie", day: "Hi, I'm Jamie", evening: "Good evening, I'm Jamie", night: "Still up? I'm Jamie" },
+  };
+  const textNodes = [];
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement.closest("script,style,#greet") || !n.nodeValue.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  while (walk.nextNode()) { const n = walk.currentNode; const k = n.nodeValue.trim(); if (EN[k]) textNodes.push([n, n.nodeValue, k]); }
+  let lang = "de", afterLang = null;
+  const saved = (() => { try { return localStorage.getItem("jr-lang"); } catch { return null; } })();
+  const setLang = (l, save) => {
+    lang = l;
+    document.documentElement.lang = l;
+    textNodes.forEach(([n, orig, k]) => (n.nodeValue = l === "en" ? orig.replace(k, EN[k]) : orig));
+    $("#greet").textContent = GREET[l][tod];
+    $$("#langBtn span").forEach((s) => s.classList.toggle("on", s.dataset.l === l));
+    $("#openOverview").setAttribute("aria-label", l === "en" ? "Overview" : "Übersicht");
+    if (save) try { localStorage.setItem("jr-lang", l); } catch {}
+    if (afterLang) requestAnimationFrame(afterLang);
+  };
+  const wanted = (params.get("lang") || saved || (navigator.language || "de")).slice(0, 2).toLowerCase();
+  setLang(wanted === "de" ? "de" : "en");
+  $("#langBtn").addEventListener("click", () => setLang(lang === "de" ? "en" : "de", true));
+
   // Aktueller Blend nach Jahreszeit
   const m = new Date().getMonth() + 1;
   $$(".blend").forEach((b) => b.dataset.m.split(",").map(Number).includes(m) && b.classList.add("is-now"));
 
+  // ── Tageszeit: Begrüßung + Reihenfolge ──
+  // Morgens steht hinoko vorn, sonst JΛLR
+  const ORDER = tod === "morning" ? ["start", "hinoko", "jalr", "foto", "wavr", "kontakt"] : ["start", "jalr", "hinoko", "foto", "wavr", "kontakt"];
+  const sortBy = (parent, sel, key) => { const els = $$(sel, parent); els.sort((a, b) => ORDER.indexOf(key(a)) - ORDER.indexOf(key(b))).forEach((el) => parent.appendChild(el)); };
+  sortBy($("#track"), ":scope > .card", (el) => el.id);
+  sortBy($("#rail"), ":scope > button", (el) => el.dataset.go);
+  sortBy($(".idx"), ":scope > button", (el) => el.dataset.go);
+  sortBy($(".tiles"), ":scope > .tile", (el) => el.dataset.go);
+  $$(".idx .n").forEach((n, k) => (n.textContent = String(k + 1).padStart(2, "0")));
+  document.body.dataset.tod = tod;
+
   // ── Navigation ──
   const track = $("#track"), cards = $$(".card"), tabs = $$("#rail button"), pill = $("#pill");
+  const indexOf = (id) => cards.findIndex((c) => c.id === id);
   let idx = 0, fired = false;
   cards.forEach((c, k) => { if (!k) return; const el = document.createElement("span"); el.className = "count"; el.setAttribute("aria-hidden", "true"); el.innerHTML = `<b>${String(k).padStart(2, "0")}</b> / ${String(cards.length - 1).padStart(2, "0")}`; c.appendChild(el); });
   const go = (i, smooth = true) => { i = Math.max(0, Math.min(cards.length - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !reduce ? "smooth" : "auto" }); };
@@ -555,13 +666,14 @@ const ACCOUNTS = [
     $('meta[name="theme-color"]').content = bg;
     movePill();
     history.replaceState(null, "", i ? "#" + cards[i].id : location.pathname);
-    fx.forEach((f, k) => (k === i ? f.start() : f.stop()));
+    cards.forEach((c, k) => (FX[c.id] || idle)[k === i ? "start" : "stop"]());
+    stat("karte/" + cards[i].id);
   };
   let raf;
   track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => setActive(Math.round(track.scrollLeft / track.clientWidth))); }, { passive: true });
   document.addEventListener("click", (e) => {
     const g = e.target.closest("[data-go]"); if (!g) return;
-    e.preventDefault(); closeSheet(); go(+g.dataset.go);
+    e.preventDefault(); closeSheet(); go(indexOf(g.dataset.go));
   });
   addEventListener("keydown", (e) => {
     if (e.key === "Escape") return closeSheet();
@@ -569,7 +681,7 @@ const ACCOUNTS = [
     if (e.key === "ArrowRight") go(idx + 1);
     if (e.key === "ArrowLeft") go(idx - 1);
   });
-  addEventListener("resize", () => { go(idx, false); movePill(); fx.forEach((f) => f.resize && f.resize()); });
+  addEventListener("resize", () => { go(idx, false); movePill(); Object.values(FX).forEach((f) => f.resize && f.resize()); });
 
   // ── Übersicht ──
   const sheet = $("#sheet");
@@ -580,8 +692,9 @@ const ACCOUNTS = [
   // ── Teilen ──
   const toast = (t) => { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1900); };
   $("#shareBtn").addEventListener("click", async () => {
+    stat("klick/teilen");
     const data = { title: "Jamie-Lee Riedel", text: "JΛLR · hinoko · Jamie's Lens", url: "https://jamieriedel.com/links/" };
-    try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); toast("Link kopiert"); } } catch {}
+    try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); toast(lang === "en" ? "Link copied" : "Link kopiert"); } } catch {}
   });
 
   // Visitenkarte kippt leicht mit dem Finger / der Maus
@@ -675,12 +788,12 @@ const ACCOUNTS = [
     bars.forEach((b, i) => b.classList.toggle("lit", i < lit));
   });
 
-  const idle = { start() {}, stop() {} };
-  const fx = [idle, jalrFx, sparkFx, idle, prepFx, idle];
+  const FX = { jalr: jalrFx, hinoko: sparkFx, wavr: prepFx };
 
   // Start
   const startAt = Math.max(0, cards.findIndex((c) => "#" + c.id === location.hash));
   requestAnimationFrame(() => { go(startAt, false); idx = -1; setActive(startAt); });
+  afterLang = movePill;
   document.fonts && document.fonts.ready.then(movePill);
 })();
 </script>
