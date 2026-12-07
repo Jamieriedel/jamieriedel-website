@@ -191,12 +191,25 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 #hinoko{background:#110800;color:#FFFFF9;
   --lk-bg:rgba(255,255,249,.05);--lk-line:rgba(255,255,249,.12);--lk-hover:rgba(255,255,249,.09);--pri-bg:#E8503A;--pri-fg:#110800}
 #hinoko .tate{position:absolute;z-index:-1;right:max(4vw,14px);top:calc(var(--top) + 6px);writing-mode:vertical-rl;font-family:"Zen Old Mincho",serif;font-size:clamp(84px,24vw,150px);line-height:1;color:#FFFFF9;opacity:.07;-webkit-mask:linear-gradient(180deg,#000 40%,transparent 85%);mask:linear-gradient(180deg,#000 40%,transparent 85%);letter-spacing:.06em}
-#hinoko .sun{width:54px;height:54px;border-radius:50%;background:#E8503A;box-shadow:0 0 60px #E8503A88;margin-bottom:22px}
-#hinoko .brand{font-family:var(--serif);font-size:clamp(50px,14vw,78px);line-height:1;letter-spacing:-.01em}
-#hinoko .brand sup{font-size:.28em;vertical-align:top;position:relative;top:.5em;opacity:.7;font-family:var(--sans)}
-#hinoko .claim{font-family:var(--serif);font-style:italic;font-size:21px;margin-top:10px;color:#F6C9B9}
-#hinoko .jp{font-family:"Zen Old Mincho",serif;font-size:13px;letter-spacing:.2em;opacity:.55;margin-top:14px}
-#hinoko .lead{font-family:var(--serif);font-size:16.5px;opacity:.92}
+#hinoko .asanoha{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.075;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='62.35'%3E%3Cpath d='M0 0 L36 0 L18 31.18ZM0 0 L18 10.39M36 0 L18 10.39M18 31.18 L18 10.39M0 0 L18 31.18 L-18 31.18ZM0 0 L0 20.78M18 31.18 L0 20.78M-18 31.18 L0 20.78M36 0 L54 31.18 L18 31.18ZM36 0 L36 20.78M54 31.18 L36 20.78M18 31.18 L36 20.78M18 31.18 L0 62.35 L36 62.35ZM18 31.18 L18 51.96M0 62.35 L18 51.96M36 62.35 L18 51.96M-18 31.18 L18 31.18 L0 62.35ZM-18 31.18 L0 41.57M18 31.18 L0 41.57M0 62.35 L0 41.57M18 31.18 L54 31.18 L36 62.35ZM18 31.18 L36 41.57M54 31.18 L36 41.57M36 62.35 L36 41.57' fill='none' stroke='%23FFFFF9' stroke-width='.6'/%3E%3C/svg%3E");background-size:36px auto;
+  -webkit-mask:radial-gradient(120% 70% at 100% 0%,#000 0%,rgba(0,0,0,.5) 35%,transparent 70%);mask:radial-gradient(120% 70% at 100% 0%,#000 0%,rgba(0,0,0,.5) 35%,transparent 70%)}
+#hinoko .tate-sub{position:absolute;z-index:-1;right:5px;top:calc(var(--top) + 24px);writing-mode:vertical-rl;font-size:9px;letter-spacing:.32em;opacity:.38}
+#hinoko .mark{display:flex;align-items:center;gap:12px}
+#hinoko .seal{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:1fr 1fr;width:32px;height:32px;padding:3px;border:1.2px solid #E8503A;border-radius:4px;transform:rotate(-3deg);
+  font-family:"Zen Old Mincho",serif;color:#E8503A;font-size:11px;line-height:1;direction:rtl}
+#hinoko .seal i{font-style:normal;display:grid;place-items:center;direction:ltr}
+#hinoko .wm{font-family:var(--serif);font-size:24px;letter-spacing:.01em;line-height:1}
+#hinoko .wm sup{font-family:var(--sans);font-size:9px;vertical-align:top;opacity:.7;margin-left:1px}
+#hinoko .rule{flex:0 0 28px;height:1px;background:rgba(255,255,249,.35)}
+#hinoko .jp{font-family:"Zen Old Mincho",serif;font-size:13px;letter-spacing:.24em;opacity:.7}
+#hinoko .title{font-family:var(--serif);font-weight:400;font-size:clamp(44px,12.5vw,66px);line-height:1.02;letter-spacing:-.015em;margin-top:26px;text-wrap:balance}
+#hinoko .title em{font-style:italic;color:#E8503A}
+#hinoko .lead{font-family:var(--serif);font-size:16.5px;opacity:.88}
+#hinoko .seasons{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+#hinoko .seasons span:first-child{font-family:"Zen Old Mincho",serif;font-size:13px;letter-spacing:.2em;text-transform:none}
+#hinoko .seasons::after{content:"";flex:1;height:1px;background:rgba(255,255,249,.2)}
+#hinoko .seasons + .blends{margin-top:12px}
 .blends{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:24px}
 .blend{position:relative;aspect-ratio:3/4.5;border-radius:14px;overflow:hidden;padding:10px 9px 9px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;
   background:radial-gradient(120% 70% at 100% 0%,color-mix(in srgb,var(--c3) 16%,transparent),transparent 60%),var(--c1);color:#FFFFF9;
@@ -392,12 +405,14 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
   <!-- ═════════ 2 · hinoko ═════════ -->
   <section class="card" id="hinoko" data-ui="#110800,#FFFFF9,#E8503A" aria-label="hinoko Specialty Coffee">
     <canvas class="fx" id="fxSpark" aria-hidden="true"></canvas>
+    <div class="asanoha" aria-hidden="true"></div>
     <div class="tate" aria-hidden="true">ヒノコ</div>
+    <div class="tate-sub" aria-hidden="true">HI · NO · KO — SPARK</div>
     <div class="scroll"><div class="inner">
-      <div class="sun rv" aria-hidden="true"></div>
-      <h2 class="brand rv">hinoko<sup>®</sup></h2>
-      <p class="claim rv">Dein Funke, dein Moment.</p>
-      <p class="lead rv">Specialty Coffee, in kleinen Chargen bei Rigano trommelgeröstet. Vier Blends, einer für jede Jahreszeit. Ich teile kein Produkt, ich teile ein Ritual.</p>
+      <div class="mark rv"><span class="seal" lang="ja" aria-hidden="true"><i>次</i><i>恵</i><i>美</i><i>伊</i></span><span class="wm">hinoko<sup>®</sup></span><span class="rule" aria-hidden="true"></span><span class="jp" lang="ja">火の粉</span></div>
+      <h2 class="title rv">Dein <em>Funke</em>,<br>dein Moment</h2>
+      <p class="lead rv">Specialty Coffee, inspiriert vom Geschmack der vier Jahreszeiten. Für alle, die den Moment schätzen.</p>
+      <p class="seasons rv"><span lang="ja">四季</span><span>Vier Jahreszeiten</span></p>
       <div class="blends rv" id="blends">
         <!-- Status von Hand pflegen: Klasse "soon" + Text, solange ein Blend nicht lieferbar ist -->
         <a class="blend" data-m="12,1,2" href="https://hinoko.coffee/products/winterruhe" target="_blank" rel="noopener" style="--c1:#212E3F;--c2:#5B83BB;--c3:#D3E5F4"><span class="kj" lang="ja" aria-hidden="true">冬</span><span class="now">Jetzt</span><span class="ss">Winter</span><b>Winter&shy;ruhe</b><span class="st"><i></i>Lieferbar</span></a>
@@ -429,7 +444,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
     <div class="scroll"><div class="inner">
       <p class="kicker rv">Jamie's Lens · Fotografie</p>
       <h2 class="rv">Momente,<br>die <em>bleiben</em></h2>
-      <p class="lead rv">Hochzeiten, Portraits, Events. Ohne Standardposen.</p>
+      <p class="lead rv">Hochzeiten, Portraits, Events.</p>
       <div class="chips rv"><span>Wuppertal</span><span>Düsseldorf</span><span>ganz NRW</span></div>
       <div class="links rv">
         <a class="lk primary" href="/portfolio/">
@@ -611,15 +626,16 @@ const ACCOUNTS = [
     "Booking anfragen": "Booking request", "Datum, Location, Vibe": "Date, venue, vibe",
     "Sets & Mixe hören": "Listen to sets & mixes",
     "Meine eigene DJ-App": "My own DJ app",
-    "Dein Funke, dein Moment.": "Your spark, your moment.",
-    "Specialty Coffee, in kleinen Chargen bei Rigano trommelgeröstet. Vier Blends, einer für jede Jahreszeit. Ich teile kein Produkt, ich teile ein Ritual.":
-      "Specialty coffee, drum-roasted in small batches at Rigano. Four blends, one for each season. I'm not selling a product, I'm sharing a ritual.",
+    "Dein": "Your", "Funke": "spark", "dein Moment": "your moment",
+    "Specialty Coffee, inspiriert vom Geschmack der vier Jahreszeiten. Für alle, die den Moment schätzen.":
+      "Specialty coffee inspired by the taste of the four seasons. For everyone who values the moment.",
+    "Vier Jahreszeiten": "Four seasons",
     "Herbst": "Autumn", "Frühling": "Spring", "Sommer": "Summer", "Lieferbar": "Available", "Jetzt": "Now",
     "Zum Shop": "Visit the shop", "hinoko.coffee": "hinoko.coffee · ships within Germany",
     "Der leichteste Einstieg": "The easiest way in",
     "Jamie's Lens · Fotografie": "Jamie's Lens · Photography",
     "Momente,": "Moments", "die": "that", "bleiben": "stay",
-    "Hochzeiten, Portraits, Events. Ohne Standardposen.": "Weddings, portraits, events. No stock poses.",
+    "Hochzeiten, Portraits, Events.": "Weddings, portraits, events.",
     "ganz NRW": "all of NRW",
     "Portfolio ansehen": "View portfolio", "Shooting anfragen": "Book a shoot", "Per WhatsApp, Antwort in 24 h": "Via WhatsApp, reply within 24 h",
     "Preise & Pakete": "Prices & packages", "Hochzeit ab 300 €": "Weddings from €300",
