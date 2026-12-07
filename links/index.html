@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jamie-Lee Riedel · JΛLR · hinoko · Jamie's Lens</title>
+<meta name="description" content="Alles von Jamie-Lee Riedel an einem Ort: JΛLR (Techno), hinoko® Specialty Coffee, Jamie's Lens Fotografie und JAILR Prep.">
+<meta name="theme-color" content="#0B0A09">
+<link rel="canonical" href="https://jamieriedel.com/links/">
+<meta property="og:title" content="Jamie-Lee Riedel · JΛLR · hinoko · Jamie's Lens">
+<meta property="og:description" content="DJ, Kaffee, Fotografie, Apps. Einmal wischen, alles sehen.">
+<meta property="og:url" content="https://jamieriedel.com/links/">
+<meta property="og:image" content="https://jamieriedel.com/images/r/hero-1280.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ── Schriften: alles lokal, kein Google-Abruf ── */
+@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(fonts/space-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:400;font-display:swap;src:url(fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/playfair-display-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Zen Old Mincho";font-weight:400;font-display:block;src:url(fonts/zen-old-mincho-sub.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:300 500;font-display:swap;src:url(/fonts/cormorant-garamond.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 400;font-display:swap;src:url(/fonts/cormorant-garamond-italic.woff2) format("woff2")}
+
+/* Farben, die beim Wischen weich ineinander übergehen */
+@property --ui-bg{syntax:"<color>";inherits:true;initial-value:#0B0A09}
+@property --ui-fg{syntax:"<color>";inherits:true;initial-value:#F1ECE4}
+@property --ui-accent{syntax:"<color>";inherits:true;initial-value:#E8503A}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sans:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Playfair Display",Georgia,serif;
+  --top:calc(env(safe-area-inset-top) + 64px);
+  --bottom:calc(env(safe-area-inset-bottom) + 92px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  transition:--ui-bg .6s var(--ease),--ui-fg .6s var(--ease),--ui-accent .6s var(--ease);
+}
+html,body{height:100%;background:var(--ui-bg);color:var(--ui-fg);overflow:hidden;overscroll-behavior:none}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── Rahmen: Topbar + Tab-Leiste ── */
+.top{position:fixed;inset:0 0 auto;z-index:20;height:var(--top);padding:env(safe-area-inset-top) 20px 0;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.top>*{pointer-events:auto}
+.mono{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.02em;font-weight:500}
+.mono i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--serif);font-size:15px;border:1px solid color-mix(in srgb,var(--ui-fg) 30%,transparent)}
+.mono span{opacity:.75}
+.icon-btn{height:38px;padding:0 14px 0 12px;border-radius:999px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;
+  background:color-mix(in srgb,var(--ui-fg) 10%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid color-mix(in srgb,var(--ui-fg) 14%,transparent)}
+.icon-btn svg{width:16px;height:16px}
+
+.rail{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);z-index:20;
+  display:flex;gap:2px;padding:5px;border-radius:999px;max-width:calc(100vw - 24px);
+  background:color-mix(in srgb,var(--ui-bg) 62%,transparent);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
+  border:1px solid color-mix(in srgb,var(--ui-fg) 14%,transparent);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.rail button{position:relative;z-index:1;height:40px;padding:0 13px;border-radius:999px;font-size:12.5px;font-weight:500;letter-spacing:.01em;white-space:nowrap;opacity:.62;transition:opacity .3s,color .3s}
+.rail button[aria-current="true"]{opacity:1;color:var(--ui-bg)}
+.rail .pill{position:absolute;z-index:0;top:5px;height:40px;border-radius:999px;background:var(--ui-fg);transition:left .45s var(--ease),width .45s var(--ease),background .6s}
+@media (max-width:420px){.rail button{padding:0 10px;font-size:12px}}
+@media (max-width:360px){.rail button{padding:0 8px;font-size:11px}}
+
+/* ── Die Karten ── */
+.track{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.card{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;isolation:isolate}
+.card>.scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;padding:var(--top) 22px var(--bottom);display:flex;flex-direction:column}
+.card>.scroll::-webkit-scrollbar{display:none}
+.inner{width:100%;max-width:520px;margin:auto auto 0;display:flex;flex-direction:column}
+.fx{position:absolute;inset:0;z-index:-1;pointer-events:none}
+canvas.fx{width:100%;height:100%}
+
+.kicker{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.7;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:18px;height:1px;background:currentColor;opacity:.7}
+.lead{font-size:16px;line-height:1.55;opacity:.82;max-width:34ch;margin-top:14px}
+
+/* Reveal beim Ankommen */
+.card .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.card.on .rv{opacity:1;transform:none}
+.card.on .rv:nth-child(2){transition-delay:.06s}.card.on .rv:nth-child(3){transition-delay:.12s}
+.card.on .rv:nth-child(4){transition-delay:.18s}.card.on .rv:nth-child(5){transition-delay:.24s}.card.on .rv:nth-child(6){transition-delay:.3s}
+
+/* Link-Zeilen */
+.links{display:flex;flex-direction:column;gap:9px;margin-top:26px}
+.lk{display:flex;align-items:center;gap:14px;min-height:62px;padding:12px 16px 12px 14px;border-radius:18px;
+  background:var(--lk-bg,rgba(255,255,255,.07));border:1px solid var(--lk-line,rgba(255,255,255,.12));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .25s var(--ease),background .25s}
+.lk:active{transform:scale(.985)}
+@media (hover:hover){.lk:hover{background:var(--lk-hover,rgba(255,255,255,.12))}}
+.lk .ic{width:36px;height:36px;flex:0 0 36px;border-radius:11px;display:grid;place-items:center;background:var(--ic-bg,rgba(255,255,255,.1))}
+.lk .ic svg{width:18px;height:18px}
+.lk b{display:block;font-weight:500;font-size:15.5px;letter-spacing:-.005em}
+.lk small{display:block;font-size:12.5px;opacity:.62;margin-top:1px}
+.lk .tx{flex:1;min-width:0}
+.lk .ar{opacity:.5;font-size:18px;transition:transform .25s var(--ease)}
+.lk:hover .ar{transform:translateX(3px)}
+.lk.primary{background:var(--pri-bg);color:var(--pri-fg);border-color:transparent}
+.lk.primary .ic{background:rgba(0,0,0,.12)}
+.lk.primary small{opacity:.75}
+.lk[hidden]{display:none}
+
+/* ═════ 0 · START ═════ */
+#start{--lk-bg:rgba(241,236,228,.06);--lk-line:rgba(241,236,228,.12);background:#0B0A09;color:#F1ECE4}
+#start .orbs{position:absolute;inset:-20%;z-index:-2;filter:blur(60px) saturate(120%);opacity:.75}
+#start .orbs span{position:absolute;border-radius:50%;animation:drift 22s ease-in-out infinite alternate}
+#start .orbs span:nth-child(1){width:55vmax;height:55vmax;left:-10%;top:5%;background:radial-gradient(circle,#C8FF2E33,transparent 65%)}
+#start .orbs span:nth-child(2){width:60vmax;height:60vmax;right:-15%;top:25%;background:radial-gradient(circle,#E8503A40,transparent 65%);animation-duration:28s}
+#start .orbs span:nth-child(3){width:50vmax;height:50vmax;left:15%;bottom:-15%;background:radial-gradient(circle,#C8A97E3a,transparent 65%);animation-duration:25s}
+@keyframes drift{to{transform:translate(6%,-8%) scale(1.12)}}
+.grain{position:absolute;inset:0;z-index:-1;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hello{font-family:var(--serif);font-weight:400;font-size:clamp(46px,13vw,76px);line-height:.98;letter-spacing:-.02em;margin-top:18px}
+.hello em{font-style:italic;color:#E9D9C2}
+.roles{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.roles span{font-size:12.5px;padding:7px 11px;border-radius:999px;border:1px solid rgba(241,236,228,.18);display:flex;align-items:center;gap:7px}
+.roles span i{width:7px;height:7px;border-radius:50%}
+.idx{margin-top:26px;border-top:1px solid rgba(241,236,228,.12)}
+.idx button{width:100%;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:6px;text-align:left;padding:15px 2px;border-bottom:1px solid rgba(241,236,228,.12)}
+.idx .n{font-size:11px;opacity:.45;font-variant-numeric:tabular-nums}
+.idx .t{font-size:19px;font-weight:500;letter-spacing:-.01em}
+.idx .t small{display:block;font-size:12.5px;font-weight:400;opacity:.55;letter-spacing:0;margin-top:1px}
+.idx .sw{width:46px;height:22px;border-radius:999px}
+.hint{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:12px;opacity:.55}
+.hint .bar{width:42px;height:2px;border-radius:2px;background:rgba(241,236,228,.2);overflow:hidden;position:relative}
+.hint .bar::after{content:"";position:absolute;inset:0;width:40%;background:#F1ECE4;animation:hint 2.2s var(--ease) infinite}
+@keyframes hint{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+
+/* ═════ 1 · JΛLR ═════ */
+#jalr{--acid:#C8FF2E;background:#060607;color:#EDEDE6;
+  --lk-bg:rgba(237,237,230,.05);--lk-line:rgba(237,237,230,.12);--lk-hover:rgba(237,237,230,.1);--pri-bg:#C8FF2E;--pri-fg:#060607}
+#jalr .lam{position:absolute;z-index:-1;left:50%;top:44%;width:150vmin;transform:translate(-50%,-50%);opacity:.07}
+.wordmark{width:min(78vw,380px);height:auto;margin-top:16px;overflow:visible}
+.wordmark path{fill:none;stroke:currentColor;stroke-width:13;stroke-linecap:square;stroke-linejoin:miter}
+.wordmark .a{stroke:var(--acid)}
+.card.on .wordmark path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s var(--ease) forwards}
+.card.on .wordmark path:nth-child(2){animation-delay:.12s}.card.on .wordmark path:nth-child(3){animation-delay:.24s}.card.on .wordmark path:nth-child(4){animation-delay:.36s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bpm{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.bpm .dot{width:9px;height:9px;border-radius:50%;background:var(--acid);box-shadow:0 0 18px var(--acid);animation:beat .46875s steps(1) infinite}
+@keyframes beat{0%{opacity:1}30%{opacity:.25}}
+.bpm b{font-weight:500;font-variant-numeric:tabular-nums}
+.bpm span{opacity:.55}
+#jalr h2{font-weight:500;font-size:clamp(28px,8vw,40px);line-height:1.05;letter-spacing:-.025em;margin-top:18px}
+#jalr h2 em{font-style:normal;color:var(--acid)}
+
+/* ═════ 2 · hinoko ═════ */
+#hinoko{background:#110800;color:#FFFFF9;
+  --lk-bg:rgba(255,255,249,.05);--lk-line:rgba(255,255,249,.12);--lk-hover:rgba(255,255,249,.09);--pri-bg:#E8503A;--pri-fg:#110800}
+#hinoko .tate{position:absolute;z-index:-1;right:max(4vw,14px);top:calc(var(--top) + 6px);writing-mode:vertical-rl;font-family:"Zen Old Mincho",serif;font-size:clamp(84px,24vw,150px);line-height:1;color:#FFFFF9;opacity:.1;letter-spacing:.06em}
+#hinoko .sun{width:54px;height:54px;border-radius:50%;background:#E8503A;box-shadow:0 0 60px #E8503A88;margin-bottom:22px}
+#hinoko .brand{font-family:var(--serif);font-size:clamp(50px,14vw,78px);line-height:1;letter-spacing:-.01em}
+#hinoko .brand sup{font-size:.28em;vertical-align:top;position:relative;top:.5em;opacity:.7;font-family:var(--sans)}
+#hinoko .claim{font-family:var(--serif);font-style:italic;font-size:21px;margin-top:10px;color:#F6C9B9}
+#hinoko .jp{font-family:"Zen Old Mincho",serif;font-size:13px;letter-spacing:.2em;opacity:.55;margin-top:14px}
+#hinoko .lead{font-family:var(--serif);font-size:16.5px}
+.blends{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:24px}
+.blend{position:relative;aspect-ratio:3/4.3;border-radius:14px;overflow:hidden;padding:10px 9px;display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(170deg,var(--c3) 0%,var(--c2) 55%,var(--c1) 100%);color:#fff;transition:transform .3s var(--ease)}
+.blend:active{transform:scale(.97)}
+.blend b{font-family:var(--serif);font-weight:400;font-size:14px;line-height:1.1;text-shadow:0 1px 10px rgba(0,0,0,.25)}
+.blend small{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:3px}
+.blend .now{position:absolute;top:8px;left:8px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:999px;background:rgba(17,8,0,.55);backdrop-filter:blur(6px);display:none}
+.blend.is-now{outline:1.5px solid #FFFFF9;outline-offset:2px}
+.blend.is-now .now{display:block}
+
+/* ═════ 3 · Fotografie ═════ */
+#foto{background:#1F1C19;color:#FBFAF7;font-family:"Cormorant Garamond",Georgia,serif;
+  --lk-bg:rgba(251,250,247,.08);--lk-line:rgba(251,250,247,.16);--lk-hover:rgba(251,250,247,.14);--pri-bg:#FBFAF7;--pri-fg:#1F1C19}
+#foto .lk{font-family:var(--sans)}
+#foto .photo{position:absolute;inset:0;z-index:-2;overflow:hidden}
+#foto .photo img{width:100%;height:68%;object-fit:cover;object-position:50% 22%;transform:scale(1.08);transition:transform 9s ease-out}
+#foto.on .photo img{transform:scale(1)}
+#foto .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(31,28,25,.4) 0%,rgba(31,28,25,0) 18%,rgba(31,28,25,.35) 32%,rgba(31,28,25,.88) 46%,#1F1C19 60%)}
+.vf{position:absolute;z-index:-1;inset:calc(var(--top) + 8px) 18px auto;height:24%;pointer-events:none}
+.vf i{position:absolute;width:22px;height:22px;border-color:rgba(251,250,247,.75);border-style:solid;border-width:0}
+.vf i:nth-child(1){left:0;top:0;border-left-width:1.5px;border-top-width:1.5px}
+.vf i:nth-child(2){right:0;top:0;border-right-width:1.5px;border-top-width:1.5px}
+.vf i:nth-child(3){left:0;bottom:0;border-left-width:1.5px;border-bottom-width:1.5px}
+.vf i:nth-child(4){right:0;bottom:0;border-right-width:1.5px;border-bottom-width:1.5px}
+.vf .af{position:absolute;left:50%;top:50%;width:54px;height:40px;transform:translate(-50%,-50%) scale(1.4);border:1.5px solid #C8A97E;opacity:0;border-radius:3px}
+#foto.on .vf .af{animation:af 1.3s .5s var(--ease) forwards}
+@keyframes af{0%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}50%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:.4}85%{opacity:1}100%{opacity:.9;transform:translate(-50%,-50%) scale(1)}}
+.vf .rec{position:absolute;right:30px;top:4px;font:500 10.5px/1 var(--sans);letter-spacing:.16em;display:flex;gap:7px;align-items:center;opacity:.85}
+.vf .rec::before{content:"";width:6px;height:6px;border-radius:50%;background:#C8A97E}
+#foto .kicker{font-family:var(--sans)}
+#foto h2{font-weight:300;font-size:clamp(44px,12.5vw,70px);line-height:.95;letter-spacing:-.01em;margin-top:14px}
+#foto h2 em{font-style:italic;color:#E2CBA6}
+#foto .lead{font-size:19px;line-height:1.45;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;font-family:var(--sans)}
+.chips span{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(251,250,247,.1);border:1px solid rgba(251,250,247,.14)}
+
+/* ═════ 4 · JAILR Prep ═════ */
+#prep{background:#11100F;color:#E9E4DA;
+  --lk-bg:rgba(233,228,218,.05);--lk-line:rgba(233,228,218,.12);--lk-hover:rgba(233,228,218,.09);--pri-bg:#E9E4DA;--pri-fg:#11100F}
+.deck{margin-top:22px;border-radius:18px;border:1px solid rgba(233,228,218,.12);background:linear-gradient(180deg,#191715,#121110);padding:14px 14px 12px;position:relative;overflow:hidden}
+.deck .row{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.deck .row b{font-weight:500;opacity:1}
+.wave{position:relative;height:74px;margin:12px 0 10px}
+.wave svg{width:100%;height:100%;display:block}
+.wave .ph{position:absolute;top:-4px;bottom:-4px;width:2px;background:#E9E4DA;left:0;box-shadow:0 0 10px #E9E4DA}
+.cues{display:flex;gap:6px}
+.cues span{flex:1;height:28px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#11100F}
+.energy{display:flex;align-items:flex-end;gap:3px;height:22px;margin-top:12px}
+.energy i{flex:1;border-radius:2px;background:rgba(233,228,218,.16)}
+.energy i.lit{background:linear-gradient(180deg,#FF6A3D,#FFB547)}
+#prep h2{font-weight:500;font-size:clamp(30px,9vw,44px);line-height:1;letter-spacing:-.03em;margin-top:14px}
+#prep h2 span{opacity:.45}
+
+/* ═════ 5 · Kontakt ═════ */
+#kontakt{background:#EDE7DF;color:#1A1613;
+  --lk-bg:rgba(26,22,19,.045);--lk-line:rgba(26,22,19,.1);--lk-hover:rgba(26,22,19,.08);--ic-bg:rgba(26,22,19,.07);--pri-bg:#1A1613;--pri-fg:#EDE7DF}
+#kontakt .lk.primary .ic{background:rgba(237,231,223,.14)}
+.vcard{position:relative;border-radius:24px;padding:22px;background:#1A1613;color:#EDE7DF;overflow:hidden;box-shadow:0 30px 60px -20px rgba(26,22,19,.45);margin-top:18px;transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.vcard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.09) 45%,transparent 60%);transform:translateX(var(--shine,-60%));transition:transform .5s var(--ease);pointer-events:none}
+.vcard .hd{display:flex;justify-content:space-between;gap:16px}
+.vcard h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.05}
+.vcard p{font-size:12.5px;opacity:.65;margin-top:6px;line-height:1.5}
+.vcard .qr{width:92px;height:92px;flex:0 0 92px;padding:8px;border-radius:12px;background:#EDE7DF;color:#1A1613}
+.vcard .qr svg{width:100%;height:100%;display:block}
+.vcard .tags{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap}
+.vcard .tags span{font-size:11px;padding:5px 9px;border-radius:999px;display:flex;gap:6px;align-items:center;background:rgba(237,231,223,.08)}
+.vcard .tags i{width:6px;height:6px;border-radius:50%}
+#kontakt h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,11vw,58px);line-height:1;letter-spacing:-.015em;margin-top:14px}
+#kontakt h2 em{font-style:italic}
+.legal{display:flex;gap:16px;justify-content:center;margin-top:22px;font-size:12px;opacity:.55}
+.legal a{text-decoration:underline;text-underline-offset:3px}
+
+/* ═════ Übersicht ═════ */
+.sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;visibility:hidden}
+.sheet.open{visibility:visible}
+.sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .35s}
+.sheet.open .bd{opacity:1}
+.panel{position:relative;width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;border-radius:26px 26px 0 0;background:#151311;color:#F1ECE4;
+  padding:10px 18px calc(env(safe-area-inset-bottom) + 24px);transform:translateY(100%);transition:transform .45s var(--ease)}
+.sheet.open .panel{transform:none}
+.grab{width:40px;height:4px;border-radius:4px;background:rgba(241,236,228,.25);margin:0 auto 14px}
+.panel h4{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;opacity:.55;margin:18px 2px 10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{position:relative;height:118px;border-radius:18px;padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.tile b{font-size:18px;font-weight:500;letter-spacing:-.01em}
+.tile small{font-size:12px;opacity:.7}
+.tile .g{position:absolute;right:-6px;bottom:-14px;font-size:64px;line-height:1;opacity:.18;font-family:var(--serif)}
+.acc{display:flex;flex-direction:column;border-top:1px solid rgba(241,236,228,.1)}
+.acc a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px;border-bottom:1px solid rgba(241,236,228,.1);font-size:15px}
+.acc a small{opacity:.5;font-size:12.5px}
+.acc a i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:10px}
+.close{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;background:rgba(241,236,228,.08);display:grid;place-items:center;font-size:18px}
+
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translate(-50%,20px);z-index:50;background:#F1ECE4;color:#0B0A09;font-size:13px;font-weight:500;padding:10px 16px;border-radius:999px;opacity:0;transition:.35s var(--ease);pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:900px){
+  .card>.scroll{padding-left:8vw;padding-right:8vw}
+  .inner{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .card .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="mono" href="#start" data-go="0" aria-label="Zum Start"><i>J</i><span>jamieriedel.com</span></a>
+  <button class="icon-btn" id="openOverview" aria-haspopup="dialog">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.6"/><rect x="9" y="9" width="6" height="6" rx="1.6"/></svg>
+    Übersicht
+  </button>
+</header>
+
+<main class="track" id="track" tabindex="-1">
+
+  <!-- ═════════ 0 · START ═════════ -->
+  <section class="card" id="start" data-ui="#0B0A09,#F1ECE4,#E8503A" aria-label="Start">
+    <div class="orbs fx" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll"><div class="inner">
+      <p class="kicker rv">Hi, ich bin Jamie</p>
+      <h1 class="hello rv">Jamie-Lee<br><em>Riedel</em></h1>
+      <div class="roles rv">
+        <span><i style="background:#C8FF2E"></i>DJ</span>
+        <span><i style="background:#E8503A"></i>Kaffee</span>
+        <span><i style="background:#C8A97E"></i>Fotografie</span>
+        <span><i style="background:#FFB547"></i>Apps</span>
+      </div>
+      <nav class="idx rv" aria-label="Projekte">
+        <button data-go="1"><span class="n">01</span><span class="t">JΛLR<small>Techno, laut und ohne Crossfader</small></span><span class="sw" style="background:#060607;box-shadow:inset 0 0 0 1px #2a2a2a, inset -16px 0 0 #C8FF2E"></span></button>
+        <button data-go="2"><span class="n">02</span><span class="t">hinoko®<small>Specialty Coffee, vier Jahreszeiten</small></span><span class="sw" style="background:linear-gradient(90deg,#603829,#5B83BB,#EFADAF,#E8A36E)"></span></button>
+        <button data-go="3"><span class="n">03</span><span class="t">Jamie's Lens<small>Hochzeiten &amp; Portraits in NRW</small></span><span class="sw" style="background:#FBFAF7;box-shadow:inset -16px 0 0 #C8A97E"></span></button>
+        <button data-go="4"><span class="n">04</span><span class="t">JAILR Prep<small>Meine DJ-App, im Browser</small></span><span class="sw" style="background:linear-gradient(90deg,#FF6A3D,#FFB547)"></span></button>
+      </nav>
+      <div class="hint rv" aria-hidden="true"><span class="bar"></span>Wisch dich durch</div>
+    </div></div>
+  </section>
+
+  <!-- ═════════ 1 · JΛLR ═════════ -->
+  <section class="card" id="jalr" data-ui="#060607,#EDEDE6,#C8FF2E" aria-label="JΛLR – DJ">
+    <canvas class="fx" id="fxJalr" aria-hidden="true"></canvas>
+    <svg class="lam" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 96 L50 6 L92 96" fill="none" stroke="#EDEDE6" stroke-width="2.2"/></svg>
+    <div class="scroll"><div class="inner">
+      <p class="kicker rv">DJ · Techno</p>
+      <h2 class="sr">JΛLR</h2>
+      <svg class="wordmark rv" viewBox="0 0 372 100" role="img" aria-label="JΛLR">
+        <path d="M60 8 V64 A27 27 0 0 1 6 64"/>
+        <path class="a" d="M96 94 L137 8 L178 94"/>
+        <path d="M216 8 V88 H264"/>
+        <path d="M298 94 V14 H334 A21 21 0 0 1 334 56 H304 M330 56 L366 94"/>
+      </svg>
+      <div class="bpm rv" aria-hidden="true"><span class="dot"></span><b>128</b><span>BPM · Kick auf jeder Eins</span></div>
+      <p class="lead rv">Ich lege Techno auf. Treibend, dunkel, ehrlich. Für Clubs, Keller und alles dazwischen.</p>
+      <div class="links rv">
+        <a class="lk primary" href="mailto:jamie.lee.riedel@gmail.com?subject=Booking%20J%CE%9BLR" data-cfg="bookingMail">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span class="tx"><b>Booking anfragen</b><small>Datum, Location, Vibe</small></span><span class="ar">→</span></a>
+        <a class="lk" data-cfg="jalr.instagram" hidden target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+          <span class="tx"><b>Instagram</b><small data-cfg-label="jalr.instagram"></small></span><span class="ar">↗</span></a>
+        <a class="lk" data-cfg="jalr.soundcloud" hidden target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 14h1v4H2zm2.5-2h1v6h-1zm2.5-1h1v7H7zm2.5-2h1v9h-1zM12 7.5c.6-.3 1.3-.5 2-.5a5 5 0 0 1 5 4.6A3 3 0 0 1 22 15a3 3 0 0 1-3 3h-7z"/></svg></span>
+          <span class="tx"><b>Sets &amp; Mixe</b><small>SoundCloud</small></span><span class="ar">↗</span></a>
+        <a class="lk" data-go="4" href="#prep">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+          <span class="tx"><b>Meine eigene DJ-App</b><small>JAILR Prep ansehen</small></span><span class="ar">→</span></a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ═════════ 2 · hinoko ═════════ -->
+  <section class="card" id="hinoko" data-ui="#110800,#FFFFF9,#E8503A" aria-label="hinoko Specialty Coffee">
+    <canvas class="fx" id="fxSpark" aria-hidden="true"></canvas>
+    <div class="tate" aria-hidden="true">ヒノコ</div>
+    <div class="scroll"><div class="inner">
+      <div class="sun rv" aria-hidden="true"></div>
+      <h2 class="brand rv">hinoko<sup>®</sup></h2>
+      <p class="claim rv">Dein Funke, dein Moment.</p>
+      <p class="lead rv">Specialty Coffee, in kleinen Chargen bei Rigano trommelgeröstet. Vier Blends, einer für jede Jahreszeit. Ich teile kein Produkt, ich teile ein Ritual.</p>
+      <div class="blends rv" id="blends">
+        <a class="blend" data-m="9,10,11" href="https://hinoko.coffee/products/goldstaub" target="_blank" rel="noopener" style="--c1:#603829;--c2:#C1623F;--c3:#EA9770"><span class="now">Jetzt</span><b>Gold&shy;staub</b><small>Herbst</small></a>
+        <a class="blend" data-m="12,1,2" href="https://hinoko.coffee/products/winterruhe" target="_blank" rel="noopener" style="--c1:#212E3F;--c2:#5B83BB;--c3:#D3E5F4"><span class="now">Jetzt</span><b>Winter&shy;ruhe</b><small>Winter</small></a>
+        <a class="blend" data-m="3,4,5" href="https://hinoko.coffee/products/bluetezeit" target="_blank" rel="noopener" style="--c1:#502622;--c2:#EFADAF;--c3:#FCE5E7"><span class="now">Jetzt</span><b>Blüte&shy;zeit</b><small>Frühling</small></a>
+        <a class="blend" data-m="6,7,8" href="https://hinoko.coffee/products/sonnenglanz" target="_blank" rel="noopener" style="--c1:#AC4228;--c2:#E8A36E;--c3:#F5E4B6"><span class="now">Jetzt</span><b>Sonnen&shy;glanz</b><small>Sommer</small></a>
+      </div>
+      <div class="links rv">
+        <a class="lk primary" href="https://hinoko.coffee" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span>
+          <span class="tx"><b>Zum Shop</b><small>hinoko.coffee</small></span><span class="ar">↗</span></a>
+        <a class="lk" href="https://hinoko.coffee/products/starter-kit" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
+          <span class="tx"><b>Starter Kit</b><small>Der leichteste Einstieg</small></span><span class="ar">↗</span></a>
+        <a class="lk" data-cfg="hinoko.instagram" hidden target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+          <span class="tx"><b>Instagram</b><small data-cfg-label="hinoko.instagram"></small></span><span class="ar">↗</span></a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ═════════ 3 · Fotografie ═════════ -->
+  <section class="card" id="foto" data-ui="#1F1C19,#FBFAF7,#C8A97E" aria-label="Jamie's Lens Fotografie">
+    <div class="photo" aria-hidden="true">
+      <img src="/images/r/hero-960.webp" srcset="/images/r/hero-640.webp 640w, /images/r/hero-960.webp 960w, /images/r/hero-1280.webp 1280w, /images/r/hero-1920.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="af"></span><span class="rec">AF·S</span></div>
+    <div class="scroll"><div class="inner">
+      <p class="kicker rv">Jamie's Lens · Fotografie</p>
+      <h2 class="rv">Momente,<br>die <em>bleiben</em></h2>
+      <p class="lead rv">Hochzeiten, Portraits, Events. Ohne Standardposen.</p>
+      <div class="chips rv"><span>Wuppertal</span><span>Düsseldorf</span><span>ganz NRW</span></div>
+      <div class="links rv">
+        <a class="lk primary" href="/portfolio/">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+          <span class="tx"><b>Portfolio ansehen</b><small>jamieriedel.com</small></span><span class="ar">→</span></a>
+        <a class="lk" href="https://wa.me/491771846741?text=Hey%20Jamie!%20Ich%20h%C3%A4tte%20Interesse%20an%20einem%20Shooting." target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg></span>
+          <span class="tx"><b>Shooting anfragen</b><small>Per WhatsApp, Antwort in 24 h</small></span><span class="ar">↗</span></a>
+        <a class="lk" href="/preise/">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span>
+          <span class="tx"><b>Preise &amp; Pakete</b><small>Hochzeit ab 300 €</small></span><span class="ar">→</span></a>
+        <a class="lk" href="https://instagram.com/jamieriedel" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+          <span class="tx"><b>Instagram</b><small>@jamieriedel</small></span><span class="ar">↗</span></a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ═════════ 4 · JAILR Prep ═════════ -->
+  <section class="card" id="prep" data-ui="#11100F,#E9E4DA,#FFB547" aria-label="JAILR Prep App">
+    <div class="scroll"><div class="inner">
+      <p class="kicker rv">App · Eigenbau</p>
+      <h2 class="rv">JAILR Prep<br><span>Cue &amp; Energy Lab</span></h2>
+      <p class="lead rv">Tracks vorbereiten, Cues setzen, Energie lesen. Direkt im Browser. Der erste Baustein für meine All-in-one-DJ-Plattform.</p>
+      <div class="deck rv" aria-hidden="true">
+        <div class="row"><b>Deck A</b><span id="bpmRead">128.00 BPM</span></div>
+        <div class="wave"><svg id="waveSvg" preserveAspectRatio="none"></svg><span class="ph" id="playhead"></span></div>
+        <div class="cues"><span style="background:#FF6A3D">A</span><span style="background:#FFB547">B</span><span style="background:#C8FF2E">C</span><span style="background:#7FB2FF">D</span></div>
+        <div class="energy" id="energy"></div>
+      </div>
+      <div class="links rv">
+        <a class="lk primary" href="/JAILR-Prep/">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="tx"><b>App öffnen</b><small>Läuft im Browser, auch auf dem iPad</small></span><span class="ar">→</span></a>
+        <a class="lk" href="https://github.com/Jamieriedel/jailr-prep" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></span>
+          <span class="tx"><b>Code auf GitHub</b><small>Jamieriedel/jailr-prep</small></span><span class="ar">↗</span></a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ═════════ 5 · Kontakt ═════════ -->
+  <section class="card" id="kontakt" data-ui="#EDE7DF,#1A1613,#A0220D" aria-label="Kontakt">
+    <div class="scroll"><div class="inner">
+      <p class="kicker rv">Visitenkarte</p>
+      <h2 class="rv">Lass uns<br><em>reden.</em></h2>
+      <div class="vcard rv" id="vcard">
+        <div class="hd">
+          <div><h3>Jamie-Lee<br>Riedel</h3><p>DJ als JΛLR · hinoko® · Jamie's Lens<br>Wuppertal</p></div>
+          <div class="qr" title="Diese Seite als QR-Code"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-label="QR-Code zu jamieriedel.com/links"><path stroke="currentColor" d="M0 0.5h7m1 0h2m1 0h1m1 0h3m1 0h4m1 0h7M0 1.5h1m5 0h1m1 0h1m1 0h4m2 0h3m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h3m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h5m1 0h6m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h1m3 0h6M0 8.5h1m1 0h2m1 0h3m3 0h3m1 0h1m1 0h3m2 0h1m2 0h1m1 0h2M2 9.5h4m3 0h2m2 0h3m1 0h8m3 0h1M6 10.5h1m4 0h3m2 0h3m1 0h2m4 0h2M0 11.5h1m2 0h2m3 0h2m1 0h2m3 0h1m3 0h3m1 0h1m3 0h1M2 12.5h2m1 0h3m6 0h2m1 0h1m1 0h1m5 0h2M2 13.5h3m5 0h3m1 0h1m1 0h1m2 0h4m3 0h3M1 14.5h1m1 0h2m1 0h2m4 0h2m1 0h2m2 0h1m2 0h2m2 0h3M0 15.5h1m3 0h2m2 0h2m4 0h1m1 0h1m3 0h4m3 0h1M0 16.5h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h3m1 0h4m1 0h3m1 0h1M1 17.5h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h3M0 18.5h1m1 0h2m2 0h3m1 0h1m1 0h6m2 0h5m1 0h1M5 19.5h1m2 0h1m1 0h1m1 0h3m2 0h1m3 0h1m1 0h1m2 0h1M1 20.5h1m1 0h1m1 0h5m3 0h2m1 0h11M8 21.5h3m1 0h1m2 0h4m1 0h1m3 0h5M0 22.5h7m1 0h1m2 0h2m1 0h2m3 0h2m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h3m2 0h3m2 0h1m1 0h1m3 0h2M0 24.5h1m1 0h3m1 0h1m3 0h2m5 0h1m2 0h5m1 0h1m1 0h1M0 25.5h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h2m1 0h2m1 0h3m1 0h1M0 26.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m6 0h1m2 0h1m3 0h1m4 0h1m1 0h1M0 28.5h7m1 0h1m4 0h1m1 0h1m3 0h3m1 0h2m2 0h1"/></svg></div>
+        </div>
+        <div class="tags"><span><i style="background:#C8FF2E"></i>Techno</span><span><i style="background:#E8503A"></i>Kaffee</span><span><i style="background:#C8A97E"></i>Foto</span><span><i style="background:#FFB547"></i>Code</span></div>
+      </div>
+      <div class="links rv">
+        <a class="lk primary" href="jamie-lee-riedel.vcf" download>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="3.5"/><path d="M3 20c.8-3.3 3.2-5 6-5s5.2 1.7 6 5M18 8v6M15 11h6"/></svg></span>
+          <span class="tx"><b>Kontakt speichern</b><small>Direkt ins Adressbuch</small></span><span class="ar">↓</span></a>
+        <a class="lk" href="mailto:jamie.lee.riedel@gmail.com">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span class="tx"><b>E-Mail</b><small>jamie.lee.riedel@gmail.com</small></span><span class="ar">↗</span></a>
+        <a class="lk" href="https://wa.me/491771846741" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg></span>
+          <span class="tx"><b>WhatsApp</b><small>Schnellster Weg zu mir</small></span><span class="ar">↗</span></a>
+        <button class="lk" id="shareBtn" type="button" style="width:100%;text-align:left">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span>
+          <span class="tx"><b>Seite teilen</b><small>jamieriedel.com/links</small></span><span class="ar">↗</span></button>
+      </div>
+      <div class="legal rv"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></div>
+    </div></div>
+  </section>
+</main>
+
+<nav class="rail" id="rail" aria-label="Karten">
+  <span class="pill" id="pill" aria-hidden="true"></span>
+  <button data-go="0">Start</button>
+  <button data-go="1">JΛLR</button>
+  <button data-go="2">hinoko</button>
+  <button data-go="3">Foto</button>
+  <button data-go="4">App</button>
+  <button data-go="5">Kontakt</button>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Übersicht">
+  <div class="bd" data-close></div>
+  <div class="panel">
+    <div class="grab"></div>
+    <button class="close" data-close aria-label="Schließen">×</button>
+    <h4>Projekte</h4>
+    <div class="tiles">
+      <button class="tile" data-go="1" style="background:#060607;color:#EDEDE6;box-shadow:inset 0 0 0 1px #262626"><b>JΛLR</b><small>DJ · Techno</small><span class="g" style="color:#C8FF2E;opacity:.6">Λ</span></button>
+      <button class="tile" data-go="2" style="background:#110800;color:#FFFFF9"><b>hinoko®</b><small>Specialty Coffee</small><span class="g" style="font-family:'Zen Old Mincho';color:#E8503A;opacity:.7">ヒ</span></button>
+      <button class="tile" data-go="3" style="background:#FBFAF7;color:#1F1C19"><b>Jamie's Lens</b><small>Fotografie</small><span class="g" style="font-style:italic;color:#C8A97E;opacity:.8">L</span></button>
+      <button class="tile" data-go="4" style="background:linear-gradient(135deg,#FF6A3D,#FFB547);color:#11100F"><b>JAILR Prep</b><small>DJ-App</small><span class="g">▶</span></button>
+    </div>
+    <h4>Alle Kanäle</h4>
+    <div class="acc" id="accList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   KONFIG – hier pflegst du deine Accounts.
+   Leere Einträge ("") werden einfach ausgeblendet.
+   ═══════════════════════════════════════════════ */
+const CONFIG = {
+  jalr:   { instagram: "", soundcloud: "" },   // z. B. "https://instagram.com/jalr.techno"
+  hinoko: { instagram: "" },                   // z. B. "https://instagram.com/hinoko.coffee"
+};
+const ACCOUNTS = [
+  { name: "JΛLR · Instagram",       url: CONFIG.jalr.instagram,   c: "#C8FF2E" },
+  { name: "JΛLR · SoundCloud",      url: CONFIG.jalr.soundcloud,  c: "#C8FF2E" },
+  { name: "hinoko® · Shop",         url: "https://hinoko.coffee", c: "#E8503A" },
+  { name: "hinoko® · Instagram",    url: CONFIG.hinoko.instagram, c: "#E8503A" },
+  { name: "Jamie's Lens · Website", url: "https://jamieriedel.com", c: "#C8A97E" },
+  { name: "Instagram",              url: "https://instagram.com/jamieriedel", c: "#C8A97E" },
+  { name: "JAILR Prep · App",       url: "https://jamieriedel.com/JAILR-Prep/", c: "#FFB547" },
+  { name: "GitHub",                 url: "https://github.com/Jamieriedel", c: "#E9E4DA" },
+];
+
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const get = (path) => path.split(".").reduce((o, k) => (o || {})[k], CONFIG);
+  const handle = (u) => { try { const p = new URL(u).pathname.replace(/\/$/, "").split("/").pop(); return p ? "@" + p : u; } catch { return u; } };
+
+  // Config-Links einsetzen
+  $$("[data-cfg]").forEach((a) => {
+    const v = get(a.dataset.cfg); if (v === undefined) return;
+    if (v) { a.href = v; a.hidden = false; const l = $(`[data-cfg-label="${a.dataset.cfg}"]`); if (l) l.textContent = handle(v); }
+  });
+  // Kanal-Liste in der Übersicht
+  $("#accList").innerHTML = ACCOUNTS.filter((a) => a.url).map((a) =>
+    `<a href="${a.url}" target="_blank" rel="noopener"><span><i style="background:${a.c}"></i>${a.name}</span><small>${a.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} ↗</small></a>`).join("");
+
+  // Aktueller Blend nach Jahreszeit
+  const m = new Date().getMonth() + 1;
+  $$(".blend").forEach((b) => b.dataset.m.split(",").map(Number).includes(m) && b.classList.add("is-now"));
+
+  // ── Navigation ──
+  const track = $("#track"), cards = $$(".card"), tabs = $$("#rail button"), pill = $("#pill");
+  let idx = 0;
+  const go = (i, smooth = true) => { i = Math.max(0, Math.min(cards.length - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !reduce ? "smooth" : "auto" }); };
+  const movePill = () => { const t = tabs[idx]; pill.style.left = t.offsetLeft + "px"; pill.style.width = t.offsetWidth + "px"; };
+  const setActive = (i) => {
+    if (i === idx && cards[i].classList.contains("on")) return;
+    idx = i;
+    cards.forEach((c, k) => c.classList.toggle("on", k === i));
+    tabs.forEach((t, k) => t.setAttribute("aria-current", k === i ? "true" : "false"));
+    const [bg, fg, ac] = cards[i].dataset.ui.split(",");
+    const r = document.documentElement.style;
+    r.setProperty("--ui-bg", bg); r.setProperty("--ui-fg", fg); r.setProperty("--ui-accent", ac);
+    $('meta[name="theme-color"]').content = bg;
+    movePill();
+    history.replaceState(null, "", i ? "#" + cards[i].id : location.pathname);
+    fx.forEach((f, k) => (k === i ? f.start() : f.stop()));
+  };
+  let raf;
+  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => setActive(Math.round(track.scrollLeft / track.clientWidth))); }, { passive: true });
+  document.addEventListener("click", (e) => {
+    const g = e.target.closest("[data-go]"); if (!g) return;
+    e.preventDefault(); closeSheet(); go(+g.dataset.go);
+  });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape") return closeSheet();
+    if (e.target.closest("input,textarea")) return;
+    if (e.key === "ArrowRight") go(idx + 1);
+    if (e.key === "ArrowLeft") go(idx - 1);
+  });
+  addEventListener("resize", () => { go(idx, false); movePill(); fx.forEach((f) => f.resize && f.resize()); });
+
+  // ── Übersicht ──
+  const sheet = $("#sheet");
+  $("#openOverview").addEventListener("click", () => { sheet.classList.add("open"); $(".close", sheet).focus(); });
+  function closeSheet() { sheet.classList.remove("open"); }
+  sheet.addEventListener("click", (e) => e.target.closest("[data-close]") && closeSheet());
+
+  // ── Teilen ──
+  const toast = (t) => { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1900); };
+  $("#shareBtn").addEventListener("click", async () => {
+    const data = { title: "Jamie-Lee Riedel", text: "JΛLR · hinoko · Jamie's Lens", url: "https://jamieriedel.com/links/" };
+    try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); toast("Link kopiert"); } } catch {}
+  });
+
+  // Visitenkarte kippt leicht mit dem Finger / der Maus
+  const vc = $("#vcard");
+  const tilt = (x, y) => { const r = vc.getBoundingClientRect(); const px = (x - r.left) / r.width - .5, py = (y - r.top) / r.height - .5;
+    vc.style.transform = `perspective(800px) rotateY(${px * 10}deg) rotateX(${-py * 10}deg)`; vc.style.setProperty("--shine", `${px * 160}%`); };
+  if (!reduce) {
+    vc.addEventListener("pointermove", (e) => tilt(e.clientX, e.clientY));
+    vc.addEventListener("pointerleave", () => { vc.style.transform = ""; vc.style.setProperty("--shine", "-60%"); });
+  }
+
+  // ═════ Effekte (laufen nur auf der aktiven Karte) ═════
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const loop = (draw, setup) => {
+    let id = 0, on = false, t0 = 0;
+    const tick = (t) => { if (!on) return; draw((t - t0) / 1000); id = requestAnimationFrame(tick); };
+    return { resize: setup, start() { if (on || reduce) { reduce && draw(0); return; } on = true; t0 = performance.now(); id = requestAnimationFrame(tick); }, stop() { on = false; cancelAnimationFrame(id); } };
+  };
+  const sizeCanvas = (c) => { const w = c.clientWidth, h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; const x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); return [x, w, h]; };
+
+  // JΛLR: Spektrum auf 128 BPM
+  const jc = $("#fxJalr"); let jx, jw, jh;
+  const jSetup = () => ([jx, jw, jh] = sizeCanvas(jc));
+  const BEAT = 60 / 128, N = 48, seeds = Array.from({ length: N }, (_, i) => Math.random());
+  const jalrFx = loop((t) => {
+    if (!jx) jSetup();
+    jx.clearRect(0, 0, jw, jh);
+    const ph = (t % BEAT) / BEAT, kick = Math.pow(1 - ph, 3);
+    const bw = jw / N, base = jh * .55;
+    for (let i = 0; i < N; i++) {
+      const f = i / N, s = seeds[i];
+      const low = Math.max(0, 1 - f * 2.2) * kick;
+      const mid = (Math.sin(t * (2 + s * 3) + i * .7) * .5 + .5) * .35 * (1 - Math.abs(f - .5));
+      const hat = f > .6 ? ((t / (BEAT / 2)) % 1 < .25 ? .45 * s : .08) : 0;
+      const v = Math.min(1, low * .9 + mid + hat + .03);
+      const h = v * jh * .32;
+      jx.fillStyle = `rgba(237,237,230,${.05 + v * .12})`;
+      jx.fillRect(i * bw + 1, base - h, bw - 2, h);
+      jx.fillStyle = `rgba(200,255,46,${.04 + v * .1})`;
+      jx.fillRect(i * bw + 1, base + 4, bw - 2, h * .35);
+    }
+    // Scanline
+    const y = ((t * .25) % 1) * jh;
+    jx.fillStyle = "rgba(200,255,46,.06)"; jx.fillRect(0, y, jw, 1);
+    // Strobe-Flash auf jeder vierten Zählzeit
+    if (Math.floor(t / BEAT) % 16 === 15 && ph < .12) { jx.fillStyle = "rgba(237,237,230,.05)"; jx.fillRect(0, 0, jw, jh); }
+  }, jSetup);
+
+  // hinoko: Funken (火の粉) steigen auf
+  const sc = $("#fxSpark"); let sx, sw, sh; let sparks = [];
+  const sSetup = () => { [sx, sw, sh] = sizeCanvas(sc); sparks = Array.from({ length: 46 }, () => mk(true)); };
+  const mk = (any) => ({ x: Math.random() * sw, y: any ? Math.random() * sh : sh + 10, r: .6 + Math.random() * 1.8, v: 12 + Math.random() * 30, w: Math.random() * 6.28, a: .25 + Math.random() * .6 });
+  let last = 0;
+  const sparkFx = loop((t) => {
+    if (!sx) sSetup();
+    const dt = Math.min(.05, t - last); last = t;
+    sx.clearRect(0, 0, sw, sh);
+    sx.globalCompositeOperation = "lighter";
+    for (const p of sparks) {
+      p.y -= p.v * dt; p.x += Math.sin(t * 1.3 + p.w) * .25;
+      if (p.y < -10) Object.assign(p, mk(false));
+      const fade = Math.min(1, p.y / sh * 1.4) * p.a * (.75 + .25 * Math.sin(t * 6 + p.w));
+      const g = sx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+      g.addColorStop(0, `rgba(255,190,140,${fade})`); g.addColorStop(.3, `rgba(232,80,58,${fade * .55})`); g.addColorStop(1, "rgba(232,80,58,0)");
+      sx.fillStyle = g; sx.beginPath(); sx.arc(p.x, p.y, p.r * 5, 0, 6.28); sx.fill();
+    }
+    sx.globalCompositeOperation = "source-over";
+    // warmer Glutschein von unten
+    const gl = sx.createLinearGradient(0, sh, 0, sh * .55);
+    gl.addColorStop(0, "rgba(232,80,58,.16)"); gl.addColorStop(1, "rgba(232,80,58,0)");
+    sx.fillStyle = gl; sx.fillRect(0, sh * .55, sw, sh * .45);
+  }, sSetup);
+
+  // JAILR Prep: Wellenform + Playhead
+  const wv = $("#waveSvg"), ph = $("#playhead"), en = $("#energy");
+  const W = 160; let pts = "";
+  for (let i = 0; i < W; i++) {
+    const sect = i / W, build = sect < .25 ? .45 : sect < .32 ? .2 : sect < .7 ? .95 : sect < .78 ? .3 : .8;
+    const h = (build * (.55 + .45 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .31)))) * 34;
+    pts += `<rect x="${i}" y="${37 - h}" width=".62" height="${h * 2}" fill="${sect < .25 || (sect > .32 && sect < .7) ? '#E9E4DA' : '#8b857c'}" opacity="${.35 + build * .55}"/>`;
+  }
+  [[.25, "#FF6A3D"], [.32, "#FFB547"], [.7, "#C8FF2E"], [.78, "#7FB2FF"]].forEach(([x, c]) => pts += `<rect x="${x * W}" y="0" width=".9" height="74" fill="${c}"/><polygon points="${x * W},0 ${x * W + 3},0 ${x * W},3" fill="${c}"/>`);
+  wv.setAttribute("viewBox", `0 0 ${W} 74`); wv.innerHTML = pts;
+  en.innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="height:${30 + (i / 24) * 70}%"></i>`).join("");
+  const bars = $$("i", en);
+  const prepFx = loop((t) => {
+    const p = (t / 24) % 1;
+    ph.style.left = (p * 100) + "%";
+    const lvl = p < .25 ? .45 : p < .32 ? .2 : p < .7 ? .95 : p < .78 ? .3 : .8;
+    const lit = Math.round(lvl * 24 * (.9 + .1 * Math.sin(t * 8)));
+    bars.forEach((b, i) => b.classList.toggle("lit", i < lit));
+  });
+
+  const idle = { start() {}, stop() {} };
+  const fx = [idle, jalrFx, sparkFx, idle, prepFx, idle];
+
+  // Start
+  const startAt = Math.max(0, cards.findIndex((c) => "#" + c.id === location.hash));
+  requestAnimationFrame(() => { go(startAt, false); idx = -1; setActive(startAt); });
+  document.fonts && document.fonts.ready.then(movePill);
+})();
+</script>
+</body>
+</html>
