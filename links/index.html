@@ -10,8 +10,26 @@
 <meta property="og:title" content="Jamie-Lee Riedel · JΛLR · hinoko · Jamie's Lens">
 <meta property="og:description" content="DJ, Kaffee, Fotografie, Apps. Einmal wischen, alles sehen.">
 <meta property="og:url" content="https://jamieriedel.com/links/">
-<meta property="og:image" content="https://jamieriedel.com/images/r/hero-1280.webp">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Jamie-Lee Riedel">
+<meta property="og:image" content="https://jamieriedel.com/links/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jamie-Lee Riedel – JΛLR, hinoko, Jamie's Lens und WAVR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jamie-Lee Riedel · JΛLR · hinoko · Jamie's Lens">
+<meta name="twitter:description" content="DJ, Kaffee, Fotografie, Apps. Einmal wischen, alles sehen.">
+<meta name="twitter:image" content="https://jamieriedel.com/links/share.jpg">
+<link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Jamie">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preload" href="fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -280,7 +298,22 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 .vcard .hd{display:flex;justify-content:space-between;gap:16px}
 .vcard h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.05}
 .vcard p{font-size:12.5px;opacity:.78;margin-top:6px;line-height:1.5}
-.vcard .qr{width:92px;height:92px;flex:0 0 92px;padding:8px;border-radius:12px;background:#EDE7DF;color:#1A1613}
+.vcard .qr{position:relative;width:92px;height:92px;flex:0 0 92px;padding:8px;border-radius:12px;background:#EDE7DF;color:#1A1613;cursor:zoom-in;transition:transform .25s var(--ease)}
+.vcard .qr:active{transform:scale(.95)}
+.qr-zoom{position:absolute;right:-7px;bottom:-7px;width:24px;height:24px;border-radius:50%;background:#1A1613;color:#EDE7DF;display:grid;place-items:center;box-shadow:0 0 0 2px #1A1613}
+.qr-zoom svg{width:11px;height:11px}
+.qrfull{position:fixed;inset:0;z-index:60;background:#F4EFE7;color:#1A1613;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;
+  padding-top:calc(env(safe-area-inset-top) + 24px);padding-bottom:calc(env(safe-area-inset-bottom) + 24px);opacity:0;transition:opacity .3s var(--ease)}
+.qrfull[hidden]{display:none}
+.qrfull.open{opacity:1}
+.qrfull-card{width:min(84vw,62vh,460px);padding:clamp(20px,6vw,30px);border-radius:28px;background:#fff;box-shadow:0 30px 80px -30px rgba(26,22,19,.35),0 0 0 1px rgba(26,22,19,.06);
+  transform:scale(.9) translateY(10px);transition:transform .45s cubic-bezier(.2,.9,.25,1.15);text-align:center}
+.qrfull.open .qrfull-card{transform:none}
+.qrfull-code svg{width:100%;height:auto;display:block;color:#0B0A09}
+.qrfull-name{font-family:var(--serif);font-size:22px;margin-top:18px}
+.qrfull-url{font-size:13px;letter-spacing:.04em;opacity:.55;margin-top:3px}
+.qrfull-hint{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.5}
+.qrfull-x{position:absolute;top:calc(env(safe-area-inset-top) + 16px);right:16px;width:42px;height:42px;border-radius:50%;background:rgba(26,22,19,.07);font-size:22px;display:grid;place-items:center}
 .vcard .qr svg{width:100%;height:100%;display:block}
 .vcard .tags{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap}
 .vcard .tags span{font-size:11px;padding:5px 9px;border-radius:999px;display:flex;gap:6px;align-items:center;background:rgba(237,231,223,.08)}
@@ -492,7 +525,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
       <div class="vcard rv" id="vcard">
         <div class="hd">
           <div><h3>Jamie-Lee<br>Riedel</h3><p>DJ als JΛLR · hinoko® · Jamie's Lens<br>Wuppertal</p></div>
-          <div class="qr" title="Diese Seite als QR-Code"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-label="QR-Code zu jamieriedel.com/links"><path stroke="currentColor" d="M0 0.5h7m1 0h2m1 0h1m1 0h3m1 0h4m1 0h7M0 1.5h1m5 0h1m1 0h1m1 0h4m2 0h3m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h3m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h5m1 0h6m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h1m3 0h6M0 8.5h1m1 0h2m1 0h3m3 0h3m1 0h1m1 0h3m2 0h1m2 0h1m1 0h2M2 9.5h4m3 0h2m2 0h3m1 0h8m3 0h1M6 10.5h1m4 0h3m2 0h3m1 0h2m4 0h2M0 11.5h1m2 0h2m3 0h2m1 0h2m3 0h1m3 0h3m1 0h1m3 0h1M2 12.5h2m1 0h3m6 0h2m1 0h1m1 0h1m5 0h2M2 13.5h3m5 0h3m1 0h1m1 0h1m2 0h4m3 0h3M1 14.5h1m1 0h2m1 0h2m4 0h2m1 0h2m2 0h1m2 0h2m2 0h3M0 15.5h1m3 0h2m2 0h2m4 0h1m1 0h1m3 0h4m3 0h1M0 16.5h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h3m1 0h4m1 0h3m1 0h1M1 17.5h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h3M0 18.5h1m1 0h2m2 0h3m1 0h1m1 0h6m2 0h5m1 0h1M5 19.5h1m2 0h1m1 0h1m1 0h3m2 0h1m3 0h1m1 0h1m2 0h1M1 20.5h1m1 0h1m1 0h5m3 0h2m1 0h11M8 21.5h3m1 0h1m2 0h4m1 0h1m3 0h5M0 22.5h7m1 0h1m2 0h2m1 0h2m3 0h2m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h3m2 0h3m2 0h1m1 0h1m3 0h2M0 24.5h1m1 0h3m1 0h1m3 0h2m5 0h1m2 0h5m1 0h1m1 0h1M0 25.5h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h2m1 0h2m1 0h3m1 0h1M0 26.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m6 0h1m2 0h1m3 0h1m4 0h1m1 0h1M0 28.5h7m1 0h1m4 0h1m1 0h1m3 0h3m1 0h2m2 0h1"/></svg></div>
+          <button class="qr" id="qrBtn" type="button" aria-label="QR-Code groß anzeigen"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-label="QR-Code zu jamieriedel.com/links"><path stroke="currentColor" d="M0 0.5h7m1 0h2m1 0h1m1 0h3m1 0h4m1 0h7M0 1.5h1m5 0h1m1 0h1m1 0h4m2 0h3m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h3m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h5m1 0h6m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h1m3 0h6M0 8.5h1m1 0h2m1 0h3m3 0h3m1 0h1m1 0h3m2 0h1m2 0h1m1 0h2M2 9.5h4m3 0h2m2 0h3m1 0h8m3 0h1M6 10.5h1m4 0h3m2 0h3m1 0h2m4 0h2M0 11.5h1m2 0h2m3 0h2m1 0h2m3 0h1m3 0h3m1 0h1m3 0h1M2 12.5h2m1 0h3m6 0h2m1 0h1m1 0h1m5 0h2M2 13.5h3m5 0h3m1 0h1m1 0h1m2 0h4m3 0h3M1 14.5h1m1 0h2m1 0h2m4 0h2m1 0h2m2 0h1m2 0h2m2 0h3M0 15.5h1m3 0h2m2 0h2m4 0h1m1 0h1m3 0h4m3 0h1M0 16.5h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h3m1 0h4m1 0h3m1 0h1M1 17.5h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h3M0 18.5h1m1 0h2m2 0h3m1 0h1m1 0h6m2 0h5m1 0h1M5 19.5h1m2 0h1m1 0h1m1 0h3m2 0h1m3 0h1m1 0h1m2 0h1M1 20.5h1m1 0h1m1 0h5m3 0h2m1 0h11M8 21.5h3m1 0h1m2 0h4m1 0h1m3 0h5M0 22.5h7m1 0h1m2 0h2m1 0h2m3 0h2m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h3m2 0h3m2 0h1m1 0h1m3 0h2M0 24.5h1m1 0h3m1 0h1m3 0h2m5 0h1m2 0h5m1 0h1m1 0h1M0 25.5h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h2m1 0h2m1 0h3m1 0h1M0 26.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m6 0h1m2 0h1m3 0h1m4 0h1m1 0h1M0 28.5h7m1 0h1m4 0h1m1 0h1m3 0h3m1 0h2m2 0h1"/></svg><span class="qr-zoom" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></span></button>
         </div>
         <div class="tags"><span><i style="background:#C8FF2E"></i>Techno</span><span><i style="background:#E8503A"></i>Kaffee</span><span><i style="background:#C8A97E"></i>Foto</span><span><i style="background:#FFB224"></i>Code</span></div>
       </div>
@@ -548,6 +581,15 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
   </div>
 </div>
 
+<div class="qrfull" id="qrFull" role="dialog" aria-modal="true" aria-label="QR-Code zu jamieriedel.com/links" hidden>
+  <button class="qrfull-x" id="qrClose" type="button" aria-label="Schließen">×</button>
+  <div class="qrfull-card">
+    <div class="qrfull-code"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"><path stroke="currentColor" d="M0 0.5h7m1 0h2m1 0h1m1 0h3m1 0h4m1 0h7M0 1.5h1m5 0h1m1 0h1m1 0h4m2 0h3m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h3m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h5m1 0h6m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h1m3 0h6M0 8.5h1m1 0h2m1 0h3m3 0h3m1 0h1m1 0h3m2 0h1m2 0h1m1 0h2M2 9.5h4m3 0h2m2 0h3m1 0h8m3 0h1M6 10.5h1m4 0h3m2 0h3m1 0h2m4 0h2M0 11.5h1m2 0h2m3 0h2m1 0h2m3 0h1m3 0h3m1 0h1m3 0h1M2 12.5h2m1 0h3m6 0h2m1 0h1m1 0h1m5 0h2M2 13.5h3m5 0h3m1 0h1m1 0h1m2 0h4m3 0h3M1 14.5h1m1 0h2m1 0h2m4 0h2m1 0h2m2 0h1m2 0h2m2 0h3M0 15.5h1m3 0h2m2 0h2m4 0h1m1 0h1m3 0h4m3 0h1M0 16.5h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h3m1 0h4m1 0h3m1 0h1M1 17.5h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h3M0 18.5h1m1 0h2m2 0h3m1 0h1m1 0h6m2 0h5m1 0h1M5 19.5h1m2 0h1m1 0h1m1 0h3m2 0h1m3 0h1m1 0h1m2 0h1M1 20.5h1m1 0h1m1 0h5m3 0h2m1 0h11M8 21.5h3m1 0h1m2 0h4m1 0h1m3 0h5M0 22.5h7m1 0h1m2 0h2m1 0h2m3 0h2m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h3m2 0h3m2 0h1m1 0h1m3 0h2M0 24.5h1m1 0h3m1 0h1m3 0h2m5 0h1m2 0h5m1 0h1m1 0h1M0 25.5h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h2m1 0h2m1 0h3m1 0h1M0 26.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m6 0h1m2 0h1m3 0h1m4 0h1m1 0h1M0 28.5h7m1 0h1m4 0h1m1 0h1m3 0h3m1 0h2m2 0h1"/></svg></div>
+    <p class="qrfull-name">Jamie-Lee Riedel</p>
+    <p class="qrfull-url">jamieriedel.com/links</p>
+  </div>
+  <p class="qrfull-hint">Zum Scannen hinhalten</p>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -556,16 +598,15 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
    Leere Einträge ("") werden einfach ausgeblendet.
    ═══════════════════════════════════════════════ */
 const CONFIG = {
-  jalr:   { instagram: "", soundcloud: "https://on.soundcloud.com/tYzQtxrBnJP6XV4FUr" },   // z. B. "https://instagram.com/jalr.techno"
-  hinoko: { instagram: "" },                   // z. B. "https://instagram.com/hinoko.coffee"
+  jalr:   { instagram: "https://instagram.com/jamieriedel", soundcloud: "https://on.soundcloud.com/tYzQtxrBnJP6XV4FUr" },   // z. B. "https://instagram.com/jalr.techno"
+  hinoko: { instagram: "https://instagram.com/hinoko.coffee" },                   // z. B. "https://instagram.com/hinoko.coffee"
 };
 const ACCOUNTS = [
-  { name: "JΛLR · Instagram",       url: CONFIG.jalr.instagram,   c: "#C8FF2E" },
+  { name: "Instagram",              url: CONFIG.jalr.instagram,   c: "#C8FF2E", d: "@jamieriedel" },
   { name: "JΛLR · SoundCloud",      url: CONFIG.jalr.soundcloud,  c: "#C8FF2E", d: "soundcloud.com" },
   { name: "hinoko® · Shop",         url: "https://hinoko.coffee", c: "#E8503A" },
-  { name: "hinoko® · Instagram",    url: CONFIG.hinoko.instagram, c: "#E8503A" },
+  { name: "hinoko® · Instagram",    url: CONFIG.hinoko.instagram, c: "#E8503A", d: "@hinoko.coffee" },
   { name: "Jamie's Lens · Website", url: "https://jamieriedel.com", c: "#C8A97E" },
-  { name: "Instagram",              url: "https://instagram.com/jamieriedel", c: "#C8A97E" },
   { name: "GitHub",                 url: "https://github.com/Jamieriedel", c: "#F4F0E8" },
 ];
 
@@ -619,7 +660,7 @@ const ACCOUNTS = [
     "Kontakt speichern": "Save contact", "Direkt ins Adressbuch": "Straight to your contacts",
     "E-Mail": "Email", "Schnellster Weg zu mir": "Fastest way to reach me", "Seite teilen": "Share this page",
     "Impressum": "Legal notice", "Datenschutz": "Privacy",
-    "Projekte": "Projects", "Alle Kanäle": "All channels",
+    "Projekte": "Projects", "Alle Kanäle": "All channels", "Zum Scannen hinhalten": "Hold up to scan",
   };
   const GREET = {
     de: { morning: "Moin, ich bin Jamie", day: "Grüß dich, ich bin Jamie", evening: "Salve, ich bin Jamie", night: "Salve, ich bin Jamie" },
@@ -723,6 +764,21 @@ const ACCOUNTS = [
     const data = { title: "Jamie-Lee Riedel", text: "JΛLR · hinoko · Jamie's Lens", url: "https://jamieriedel.com/links/" };
     try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); toast(lang === "en" ? "Link copied" : "Link kopiert"); } } catch {}
   });
+
+  // QR-Code groß: zum Scannen hinhalten, Display bleibt solange an
+  const qf = $("#qrFull"); let wake = null, lastFocus = null;
+  const openQR = async () => {
+    lastFocus = document.activeElement; qf.hidden = false;
+    requestAnimationFrame(() => qf.classList.add("open")); $("#qrClose").focus();
+    try { wake = await navigator.wakeLock?.request("screen"); } catch {}
+  };
+  const closeQR = () => {
+    qf.classList.remove("open"); setTimeout(() => (qf.hidden = true), 300);
+    try { wake && wake.release(); } catch {} wake = null; lastFocus && lastFocus.focus();
+  };
+  $("#qrBtn").addEventListener("click", (e) => { e.stopPropagation(); openQR(); });
+  qf.addEventListener("click", closeQR);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !qf.hidden) closeQR(); });
 
   // Visitenkarte kippt leicht mit dem Finger / der Maus
   const vc = $("#vcard");
