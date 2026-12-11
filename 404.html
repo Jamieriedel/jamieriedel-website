@@ -16,7 +16,8 @@
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0B0A09;--fg:#F1ECE4;--muted:rgba(241,236,228,.66);--line:rgba(241,236,228,.14);--ease:cubic-bezier(.2,.8,.2,1)}
-html,body{min-height:100%;background:var(--bg);color:var(--fg)}
+html{min-height:100%;background:var(--bg);color:var(--fg)}
+body{min-height:100%;color:var(--fg);isolation:isolate}
 body{font-family:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden;position:relative}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid #E8503A;outline-offset:3px;border-radius:8px}
@@ -34,33 +35,26 @@ header{display:flex;align-items:center;justify-content:space-between;padding:cal
 .mono i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:"Playfair Display",serif;font-size:15px;border:1px solid var(--line)}
 .mono span{opacity:.75}
 
-main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:560px;margin:0 auto;padding:40px 22px 24px}
+main{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:560px;margin:0 auto;padding:40px 22px 24px}
+.bignum{position:fixed;z-index:-1;right:-.06em;top:50%;transform:translateY(-62%);font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(220px,62vw,520px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(241,236,228,.09);pointer-events:none;user-select:none}
+.idx{margin-top:26px;border-top:1px solid var(--line)}
+.idx a{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;padding:12px 2px;border-bottom:1px solid var(--line);transition:background .3s}
+.idx a:active{background:rgba(241,236,228,.04)}
+.chip{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;overflow:hidden;background:#110800}
+.chip svg{width:26px;height:26px}.chip img{width:100%;height:100%;display:block}
+.idx .t{font-size:18px;font-weight:500;letter-spacing:-.01em}
+.idx .t small{display:block;font-size:12.5px;font-weight:400;opacity:.66;letter-spacing:0;margin-top:1px}
+.idx .ar{opacity:.4;font-size:17px;transition:transform .3s var(--ease),opacity .3s}
+.idx a:hover .ar{transform:translateX(3px);opacity:.8}
 
-.code{display:flex;align-items:center;gap:clamp(6px,2vw,14px);font-family:"Playfair Display",serif;font-size:clamp(96px,30vw,168px);line-height:.9;letter-spacing:-.03em}
-.code em{font-style:italic;color:#E9D9C2}
-.vinyl{position:relative;top:.17em;width:.78em;height:.78em;flex:0 0 auto;animation:spin 1.8s linear infinite;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
-@keyframes spin{to{transform:rotate(360deg)}}
 
-.kicker{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.8}
+.kicker{display:flex;align-items:center;gap:10px;margin-top:0;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.8}
 .kicker::before{content:"";width:18px;height:1px;background:currentColor;opacity:.7}
-h1{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(32px,9vw,46px);line-height:1.05;letter-spacing:-.015em;margin-top:12px;text-wrap:balance}
-h1 em{font-style:italic;color:#E8503A}
+h1{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(38px,11vw,58px);line-height:1.05;letter-spacing:-.015em;margin-top:12px;text-wrap:balance}
+h1 em{font-style:italic;color:#E9D9C2}
 .lead{margin-top:14px;font-size:16px;line-height:1.55;color:var(--muted);max-width:36ch}
 .path{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.02em;padding:6px 10px;border-radius:8px;background:rgba(241,236,228,.06);border:1px solid var(--line);color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.links{display:flex;flex-direction:column;gap:9px;margin-top:28px}
-.lk{display:flex;align-items:center;gap:14px;min-height:62px;padding:12px 16px 12px 14px;border-radius:18px;background:rgba(241,236,228,.06);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:transform .25s var(--ease),background .25s}
-.lk:hover{background:rgba(241,236,228,.1)}
-.lk:active{transform:scale(.985)}
-.lk.primary{background:#F1ECE4;color:#0B0A09;border-color:transparent;box-shadow:0 14px 34px -16px rgba(241,236,228,.6)}
-.lk .ic{width:36px;height:36px;flex:0 0 36px;border-radius:11px;display:grid;place-items:center;background:rgba(241,236,228,.1)}
-.lk.primary .ic{background:rgba(11,10,9,.08)}
-.lk .ic svg{width:18px;height:18px}
-.lk .tx{flex:1;min-width:0}
-.lk b{display:block;font-weight:500;font-size:15.5px;letter-spacing:-.01em}
-.lk small{display:block;font-size:12.5px;opacity:.7;margin-top:1px}
-.lk .ar{opacity:.5;font-size:18px;transition:transform .25s var(--ease)}
-.lk:hover .ar{transform:translateX(3px)}
 
 footer{display:flex;gap:18px;justify-content:center;padding:18px 22px calc(env(safe-area-inset-bottom) + 22px);font-size:12px;color:var(--muted)}
 footer a{text-decoration:underline;text-underline-offset:3px}
@@ -80,38 +74,17 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 </header>
 
 <main>
-  <div class="code rv" aria-label="404">
-    <span aria-hidden="true">4</span>
-    <svg class="vinyl" viewBox="0 0 100 100" aria-hidden="true">
-      <defs>
-        <radialGradient id="disc" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1b1a19"/><stop offset="1" stop-color="#050505"/></radialGradient>
-        <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient>
-        <linearGradient id="label" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8503A"/><stop offset="1" stop-color="#A0220D"/></linearGradient>
-      </defs>
-      <circle cx="50" cy="50" r="49" fill="url(#disc)" stroke="rgba(241,236,228,.12)" stroke-width=".6"/>
-      <g fill="none" stroke="rgba(241,236,228,.07)" stroke-width=".5">
-        <circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="36.5"/><circle cx="50" cy="50" r="33"/><circle cx="50" cy="50" r="29.5"/><circle cx="50" cy="50" r="26"/>
-      </g>
-      <circle cx="50" cy="50" r="49" fill="url(#shine)"/>
-      <circle cx="50" cy="50" r="17" fill="url(#label)"/>
-      <path d="M41 56 L50 38 L59 56" fill="none" stroke="#C8FF2E" stroke-width="2.2" stroke-linecap="square"/>
-      <circle cx="50" cy="50" r="2" fill="#0B0A09"/>
-    </svg>
-    <em aria-hidden="true">4</em>
-  </div>
-
-  <p class="kicker rv" id="k">Seite nicht gefunden</p>
-  <h1 class="rv" id="h">Hier läuft gerade <em>nichts.</em></h1>
-  <p class="lead rv" id="l">Diese Seite gibt's nicht oder nicht mehr. Vielleicht umbenannt, vielleicht nie da gewesen.</p>
+  <div class="bignum" aria-hidden="true">404</div>
+  <p class="kicker rv" id="k">Fehler 404</p>
+  <h1 class="rv" id="h">Diese Seite gibt's <em>nicht.</em></h1>
+  <p class="lead rv" id="l">Vielleicht umbenannt, vielleicht nie da gewesen. Hier geht's weiter:</p>
   <span class="path rv" id="p" aria-hidden="true"></span>
 
-  <nav class="links rv" aria-label="Weiter">
-    <a class="lk primary" href="/links/">
-      <span class="ic"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.6"/><rect x="9" y="9" width="6" height="6" rx="1.6"/></svg></span>
-      <span class="tx"><b id="b1">Alle Projekte</b><small id="s1">JΛLR · hinoko · Fotografie · WAVR</small></span><span class="ar" aria-hidden="true">→</span></a>
-    <a class="lk" href="/">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5a2 2 0 0 1 2-2h2.8l1.6-2.2h5.2l1.6 2.2H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.8"/></svg></span>
-      <span class="tx"><b id="b2">Zur Startseite</b><small id="s2">Jamie's Lens · Fotografie</small></span><span class="ar" aria-hidden="true">→</span></a>
+  <nav class="idx rv" aria-label="Weiter">
+    <a href="/links/#jalr"><span class="chip" style="background:#060607;box-shadow:inset 0 0 0 1px rgba(237,237,230,.14)"><svg viewBox="0 0 40 40"><path d="M8 34 L20 7 L32 34" fill="none" stroke="#C8FF2E" stroke-width="3.4" stroke-linecap="square"/></svg></span><span class="t">JΛLR<small id="s1">DJ · Techno</small></span><span class="ar">→</span></a>
+    <a href="/links/#hinoko"><span class="chip"><img src="/links/hinoko-logo.png" alt="" width="44" height="44"></span><span class="t">hinoko®<small>Specialty Coffee</small></span><span class="ar">→</span></a>
+    <a href="/"><span class="chip" style="background:#FBFAF7"><svg viewBox="0 0 40 40" fill="none" stroke="#B8955F" stroke-width="2.2" stroke-linejoin="round"><path d="M6 14.5a3 3 0 0 1 3-3h4.2l2.3-3.2h9l2.3 3.2H31a3 3 0 0 1 3 3V29a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><circle cx="20" cy="21.5" r="6.4"/><circle cx="29.4" cy="15.6" r="1.1" fill="#B8955F" stroke="none"/></svg></span><span class="t">Jamie's Lens<small id="s3">Fotografie · Startseite</small></span><span class="ar">→</span></a>
+    <a href="/links/"><span class="chip" style="background:rgba(241,236,228,.08);box-shadow:inset 0 0 0 1px rgba(241,236,228,.14)"><svg viewBox="0 0 16 16" fill="#F1ECE4" style="width:18px;height:18px"><rect x="1" y="1" width="6" height="6" rx="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.6"/><rect x="9" y="9" width="6" height="6" rx="1.6"/></svg></span><span class="t" id="b1">Alle Projekte<small>jamieriedel.com/links</small></span><span class="ar">→</span></a>
   </nav>
 </main>
 
@@ -128,9 +101,10 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   if (!/^de\b/i.test(navigator.language || "de")) {
     document.documentElement.lang = "en";
     document.title = "Page not found · Jamie-Lee Riedel";
-    const t = { k: "Page not found", l: "This page doesn't exist, or not anymore. Maybe renamed, maybe never here.", b1: "All projects", b2: "Home", s2: "Jamie's Lens · Photography", f1: "Legal notice", f2: "Privacy" };
+    const t = { k: "Error 404", l: "Maybe renamed, maybe never here. Keep going:", s3: "Photography · Home", f1: "Legal notice", f2: "Privacy" };
     for (const id in t) document.getElementById(id).textContent = t[id];
-    document.getElementById("h").innerHTML = "Nothing's <em>playing</em> here.";
+    document.getElementById("h").innerHTML = "This page doesn't <em>exist.</em>";
+    document.getElementById("b1").firstChild.textContent = "All projects";
   }
 })();
 </script>
