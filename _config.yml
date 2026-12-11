@@ -1,0 +1,10 @@
+# GitHub Pages: diese Dateien sind nur Werkzeug/Quelle und werden nicht öffentlich ausgeliefert.
+exclude:
+  - src
+  - scripts
+  - build.mjs
+  - ANLEITUNG.md
+  - README.md
+  - package.json
+  - package-lock.json
+  - node_modules
