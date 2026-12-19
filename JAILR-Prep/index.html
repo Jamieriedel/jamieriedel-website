@@ -1,1 +1,27 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0; url=/links/#wavr"><link rel="canonical" href="https://jamieriedel.com/links/"><title>WAVR · Coming soon</title><script>location.replace("/links/#wavr")</script></head><body style="background:#0B0A09;color:#F1ECE4;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0"><p><a href="/links/#wavr" style="color:inherit">Weiter zu WAVR</a></p></body></html>
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zQrReWw/boq8ysVkwphyQ/B+T8hpJTkM25sikId+i6o='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>JAILR Prep · Sicherung retten</title>
+<style>:root{color-scheme:dark}body{margin:0;background:#0B0A09;color:#F1ECE4;font:16px/1.6 system-ui,-apple-system,sans-serif;min-height:100vh;display:grid;place-items:center}main{max-width:34rem;padding:28px 20px}h1{font-size:1.7rem;line-height:1.15;margin:0 0 .6rem}p{color:#C9C2B6;margin:.5rem 0}button{font:inherit;font-weight:600;border:1px solid #F1ECE4;border-radius:12px;padding:12px 18px;background:#F1ECE4;color:#0B0A09;cursor:pointer;margin-top:14px}#ok{color:#4CD07D}a{color:inherit}.s{color:#8D867B;font-size:.85rem;margin-top:26px}[hidden]{display:none!important}</style></head>
+<body><main>
+<p id="wait"><a href="/links/#wavr">Weiter zu WAVR</a></p>
+<div id="data" hidden><h1>JAILR Prep gibt es hier nicht mehr</h1>
+<p>In diesem Browser liegen noch <b id="n"></b> aus der alten Seite. Speichere sie einmal als Datei und lade sie in WAVR unter <b>Einstellungen → Sicherung laden</b>.</p>
+<button id="save">Sicherung speichern</button><p id="ok" role="status"></p>
+<p><a href="/links/#wavr">Weiter zu WAVR</a></p></div>
+<p class="s"><a href="/impressum.html">Impressum</a> · <a href="/wavr/datenschutz.html">Datenschutz</a></p>
+</main>
+<script>const $=i=>document.getElementById(i),GO='/links/#wavr';
+function openDb(){return new Promise(async res=>{try{if(indexedDB.databases){const l=await indexedDB.databases();if(!l.some(d=>d.name==='jailr-prep'))return res(null)}
+const q=indexedDB.open('jailr-prep');q.onupgradeneeded=()=>{q.transaction.abort()};q.onsuccess=()=>res(q.result);q.onerror=()=>res(null);q.onblocked=()=>res(null)}catch(e){res(null)}})}
+function all(db,st){return new Promise(res=>{const o={};if(!db||!db.objectStoreNames.contains(st))return res(o);try{const q=db.transaction(st).objectStore(st).openCursor();q.onsuccess=()=>{const c=q.result;if(c){o[c.key]=c.value;c.continue()}else res(o)};q.onerror=()=>res(o)}catch(e){res(o)}})}
+(async()=>{
+const db=await openDb(),tracks=await all(db,'manual'),sets=await all(db,'sets');let settings=null;try{settings=JSON.parse(localStorage.getItem('jailr-prep-settings')||'null')}catch(e){}
+if(db)db.close();
+const nt=Object.keys(tracks).length,named=Object.keys(sets).filter(k=>k!=='__cur').length,ns=named+(!named&&sets.__cur&&sets.__cur.tracks&&sets.__cur.tracks.length?1:0);
+if(!nt&&!ns){location.replace(GO);return}
+const parts=[];if(nt)parts.push(nt+(nt===1?' bearbeiteter Track':' bearbeitete Tracks'));if(ns)parts.push(ns+(ns===1?' Set':' Sets'));
+$('n').textContent=parts.join(' und ');$('wait').hidden=true;$('data').hidden=false;
+$('save').onclick=()=>{const b=new Blob([JSON.stringify({app:'JAILR Prep',v:1,date:new Date().toISOString(),settings,tracks,sets})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='WAVR Sicherung (alte Seite).json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),120000);$('ok').textContent='Gespeichert im Download-Ordner.'};
+})();
+</script></body></html>
