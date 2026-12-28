@@ -84,7 +84,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 .rail{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);z-index:20;
   display:flex;gap:2px;padding:5px;border-radius:999px;max-width:calc(100vw - 24px);
-  background:color-mix(in srgb,var(--ui-bg) 62%,transparent);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
+  background:color-mix(in srgb,var(--ui-bg) 84%,transparent);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
   border:1px solid color-mix(in srgb,var(--ui-fg) 14%,transparent);box-shadow:0 10px 40px rgba(0,0,0,.25)}
 .rail button{position:relative;z-index:1;height:40px;padding:0 13px;border-radius:999px;font-size:12.5px;font-weight:500;letter-spacing:.01em;white-space:nowrap;opacity:.72;transition:opacity .3s,color .3s}
 .rail button[aria-current="true"]{opacity:1;color:var(--ui-bg)}
@@ -269,28 +269,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;font-family:var(--sans)}
 .chips span{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(251,250,247,.1);border:1px solid rgba(251,250,247,.14)}
 
-/* ═════ 4 · WAVR ═════ */
-#wavr{background:#11100F;color:#F4F0E8;
-  --lk-bg:rgba(244,240,232,.05);--lk-line:rgba(244,240,232,.12);--lk-hover:rgba(244,240,232,.09);--pri-bg:#F4F0E8;--pri-fg:#11100F}
-.soon-btn{cursor:default}
-.soon-btn .pulse{width:9px;height:9px;border-radius:50%;background:#F0443A;box-shadow:0 0 0 0 #F0443A88;animation:pulse 1.8s ease-out infinite;margin-right:6px}
-@keyframes pulse{to{box-shadow:0 0 0 12px #F0443A00}}
-.deck{margin-top:22px;border-radius:18px;border:1px solid #2A2825;background:linear-gradient(180deg,#1F1D1B,#171614);padding:14px 14px 12px;position:relative;overflow:hidden}
-.deck .row{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.72}
-.deck .row b{font-weight:500;opacity:1}
-.wave{position:relative;height:74px;margin:12px 0 10px}
-.wave svg{width:100%;height:100%;display:block}
-.wave .ph{position:absolute;top:-4px;bottom:-4px;width:2px;background:#F4F0E8;left:0;box-shadow:0 0 10px #F4F0E8}
-.cues{display:flex;gap:6px}
-.cues span{flex:1;height:28px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#11100F}
-.energy{display:flex;align-items:flex-end;gap:3px;height:22px;margin-top:12px}
-.energy i{flex:1;border-radius:2px;background:rgba(244,240,232,.16)}
-.energy i.lit{background:linear-gradient(180deg,#F0443A,#FFB224)}
-#wavr h2.wavr{letter-spacing:.02em}
-#wavr h2{font-weight:500;font-size:clamp(30px,9vw,44px);line-height:1;letter-spacing:-.03em;margin-top:14px}
-#wavr h2 span{opacity:.55}
-
-/* ═════ 5 · Apps ═════ */
+/* ═════ 4 · Apps ═════ */
 #apps{background:#14101B;color:#F6EEE4}
 #apps h2{font-weight:500;font-size:clamp(30px,9vw,44px);line-height:1.04;letter-spacing:-.03em;margin-top:14px;text-wrap:balance}
 .apps{display:flex;flex-direction:column;gap:10px;margin-top:24px}
@@ -303,24 +282,34 @@ a.app[href]:active{transform:scale(.985)}
 .app[href] .go{padding:7px 12px;border-radius:999px;background:var(--a-fg);color:var(--a-on)}
 .app[href] .go i{display:none}
 .app .art{position:absolute;right:8px;bottom:0;width:112px;height:112px}
-.app.rec{--a-bg:#2A2238;--a-fg:#F6EEE4;--a-on:#17131F;--a-dot:#FF9A6B}
-.app.rec .art{right:-22px;bottom:auto;top:50%;width:140px;height:140px;margin-top:-70px}
+.app.rec{--a-bg:#17131F;box-shadow:inset 0 0 0 1px rgba(246,238,228,.16);--a-fg:#F6EEE4;--a-on:#17131F;--a-dot:#FF9A6B}
+.app.rec .art{right:16px;bottom:auto;top:50%;width:92px;height:92px;margin-top:-46px;overflow:visible}
+.app .or-word{display:block;height:27px;width:auto;margin:-2px 0 9px}
+.app.fri,.app.wav{padding:16px 18px 14px 136px}
+.app.fri .art{right:auto;left:10px}
+.app.wav{--a-bg:linear-gradient(135deg,#F0443A,#FFB224);--a-fg:#11100F;--a-on:#FFB224;--a-dot:#11100F}
+.app.wav b{font-weight:700;letter-spacing:.06em}
+.app.wav .art{right:auto;left:18px;bottom:auto;top:50%;width:96px;height:96px;margin-top:-48px}
 .app.fri{--a-bg:#FFCB2E;--a-fg:#2B1840;--a-on:#FFCB2E;--a-dot:#2B1840}
 .app.cou{--a-bg:linear-gradient(150deg,#FFD6CC 0%,#FBC3CF 48%,#F0B2D0 100%);--a-fg:#3B1A2A;--a-on:#FFD6CC;--a-dot:#C2305F}
-.app .spin,.app .heart{transform-box:fill-box;transform-origin:center}
+.app .bars rect,.app .heart{transform-box:fill-box;transform-origin:center}
 .app .pu{animation:look 6s ease-in-out infinite}
-.card.on .app .spin{animation:spin 9s linear infinite}
+.app .arm{transform-origin:89px 12px}
+.card.on .app .art .arm{animation:arm 1.1s .35s var(--ease) both}
+.card.on .app .bars rect{animation:bar .9375s ease-in-out infinite alternate}
+.card.on .app .bars rect:nth-child(3n+2){animation-delay:-.3s}.card.on .app .bars rect:nth-child(3n){animation-delay:-.62s}
 .card.on .app .heart{animation:hb 1.8s ease-in-out infinite}
 .card:not(.on) .app .pu{animation-play-state:paused}
-@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes arm{from{transform:rotate(-24deg)}to{transform:none}}
+@keyframes bar{from{transform:none}to{transform:scaleY(.55)}}
 @keyframes look{0%,40%,100%{transform:none}48%,72%{transform:translateX(-2.200px)}80%{transform:none}}
 @keyframes hb{0%,40%,100%{transform:none}15%{transform:scale(1.09)}28%{transform:scale(1.02)}}
-.tile.wide{grid-column:1/-1;height:104px}
-.tile.wide .trio{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}
-.trio span{width:44px;height:44px;border-radius:13px;overflow:hidden;display:block}
+.trio{position:absolute;right:12px;bottom:12px;display:flex;gap:5px}
+.trio .pad{padding:4px}
+.trio span{width:30px;height:30px;border-radius:9px;overflow:hidden;display:block}
 .trio svg,.chip .art{width:100%;height:100%;display:block}
 
-/* ═════ 6 · Kontakt ═════ */
+/* ═════ 5 · Kontakt ═════ */
 #kontakt{background:#EDE7DF;color:#1A1613;
   --lk-bg:rgba(26,22,19,.045);--lk-line:rgba(26,22,19,.1);--lk-hover:rgba(26,22,19,.08);--ic-bg:rgba(26,22,19,.07);--pri-bg:#1A1613;--pri-fg:#EDE7DF}
 #kontakt .lk.primary .ic{background:rgba(237,231,223,.14)}
@@ -426,8 +415,7 @@ a.app[href]:active{transform:scale(.985)}
         <button data-go="jalr"><span class="chip" style="background:#060607;box-shadow:inset 0 0 0 1px rgba(237,237,230,.14)"><svg class="gl" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34 L20 7 L32 34" fill="none" stroke="#C8FF2E" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/></svg></span><span class="t">JΛLR<small>Hard Techno · Bounce · Groove · Schranz</small></span><span class="ar" aria-hidden="true">→</span></button>
         <button data-go="hinoko"><span class="chip" style="background:#110800"><img src="hinoko-logo.png" alt="" width="44" height="44"></span></span><span class="t">hinoko®<small>Specialty Coffee, vier Jahreszeiten</small></span><span class="ar" aria-hidden="true">→</span></button>
         <button data-go="foto"><span class="chip" style="background:#FBFAF7"><svg class="gl" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#B8955F" stroke-width="2" stroke-linejoin="round"><path d="M6 14.5a3 3 0 0 1 3-3h4.2l2.3-3.2h9l2.3 3.2H31a3 3 0 0 1 3 3V29a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><circle cx="20" cy="21.5" r="6.4"/><circle cx="20" cy="21.5" r="2.6" fill="#B8955F" stroke="none" opacity=".45"/><circle cx="29.4" cy="15.6" r="1.1" fill="#B8955F" stroke="none"/></svg></span><span class="t">Jamie's Lens<small>Hochzeiten &amp; Portraits in NRW</small></span><span class="ar" aria-hidden="true">→</span></button>
-        <button data-go="wavr"><span class="chip" style="background:linear-gradient(135deg,#F0443A,#FFB224)"><svg class="gl" viewBox="0 0 40 40" aria-hidden="true"><g fill="#11100F"><rect x="6" y="16.0" width="2.4" height="8" rx="1.2"/><rect x="10" y="12.0" width="2.4" height="16" rx="1.2"/><rect x="14" y="7.0" width="2.4" height="26" rx="1.2"/><rect x="18" y="13.0" width="2.4" height="14" rx="1.2"/><rect x="22" y="5.0" width="2.4" height="30" rx="1.2"/><rect x="26" y="10.0" width="2.4" height="20" rx="1.2"/><rect x="30" y="15.0" width="2.4" height="10" rx="1.2"/><rect x="34" y="11.0" width="2.4" height="18" rx="1.2"/><rect x="38" y="17.0" width="2.4" height="6" rx="1.2"/></g></svg></span><span class="t">WAVR<small>Meine DJ-App · Coming soon</small></span><span class="ar" aria-hidden="true">→</span></button>
-        <button data-go="apps"><span class="chip" style="background:#FFCB2E"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M35 120V55a25 25 0 0 1 50 0v65z" fill="#FF7A59"/><g class="eyes"><g fill="#fff"><circle cx="52" cy="54" r="5.6"/><circle cx="68" cy="54" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="53.5" cy="55.2" r="3.1"/><circle cx="69.5" cy="55.2" r="3.1"/></g></g><path d="M0 120V87a25 25 0 0 1 50 0v33z" fill="#2B1840"/><g class="eyes"><g fill="#fff"><circle cx="19" cy="87" r="5.6"/><circle cx="35" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="20.5" cy="88.2" r="3.1"/><circle cx="36.5" cy="88.2" r="3.1"/></g></g><path d="M70 120V87a25 25 0 0 1 50 0v33z" fill="#6B9BFF"/><g class="eyes"><g fill="#fff"><circle cx="84" cy="87" r="5.6"/><circle cx="100" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="82.5" cy="88.2" r="3.1"/><circle cx="98.5" cy="88.2" r="3.1"/></g></g></svg></span><span class="t">Apps<small>On Record · Friends · Couple</small></span><span class="ar" aria-hidden="true">→</span></button>
+        <button data-go="apps"><span class="chip" style="background:#FFCB2E"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M35 120V55a25 25 0 0 1 50 0v65z" fill="#FF7A59"/><g class="eyes"><g fill="#fff"><circle cx="52" cy="54" r="5.6"/><circle cx="68" cy="54" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="53.5" cy="55.2" r="3.1"/><circle cx="69.5" cy="55.2" r="3.1"/></g></g><path d="M0 120V87a25 25 0 0 1 50 0v33z" fill="#2B1840"/><g class="eyes"><g fill="#fff"><circle cx="19" cy="87" r="5.6"/><circle cx="35" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="20.5" cy="88.2" r="3.1"/><circle cx="36.5" cy="88.2" r="3.1"/></g></g><path d="M70 120V87a25 25 0 0 1 50 0v33z" fill="#6B9BFF"/><g class="eyes"><g fill="#fff"><circle cx="84" cy="87" r="5.6"/><circle cx="100" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="82.5" cy="88.2" r="3.1"/><circle cx="98.5" cy="88.2" r="3.1"/></g></g></svg></span><span class="t">Apps<small>On Record · Friends · Couple · WAVR</small></span><span class="ar" aria-hidden="true">→</span></button>
       </nav>
     </div></div>
   </section>
@@ -458,9 +446,6 @@ a.app[href]:active{transform:scale(.985)}
         <a class="lk" data-cfg="jalr.soundcloud" hidden target="_blank" rel="noopener">
           <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 14h1v4H2zm2.5-2h1v6h-1zm2.5-1h1v7H7zm2.5-2h1v9h-1zM12 7.5c.6-.3 1.3-.5 2-.5a5 5 0 0 1 5 4.6A3 3 0 0 1 22 15a3 3 0 0 1-3 3h-7z"/></svg></span>
           <span class="tx"><b>SoundCloud</b><small>Sets &amp; Mixe hören</small></span><span class="ar">↗</span></a>
-        <a class="lk" data-go="wavr" href="#wavr">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg></span>
-          <span class="tx"><b>Meine eigene DJ-App</b><small>WAVR · Coming soon</small></span><span class="ar">→</span></a>
       </div>
     </div></div>
   </section>
@@ -526,44 +511,22 @@ a.app[href]:active{transform:scale(.985)}
     </div></div>
   </section>
 
-  <!-- ═════════ 4 · WAVR ═════════ -->
-  <section class="card" id="wavr" data-ui="#11100F,#F4F0E8,#FFB224" aria-label="WAVR App">
-    <div class="scroll"><div class="inner">
-      <p class="kicker rv">App · Coming soon</p>
-      <h2 class="rv wavr">WAVR<br><span>Cue &amp; Energy Lab</span></h2>
-      <p class="lead rv">Tracks vorbereiten, Cues setzen, Energie lesen. Direkt im Browser. Der erste Baustein für meine All-in-one-DJ-Plattform.</p>
-      <div class="deck rv" aria-hidden="true">
-        <div class="row"><b>Deck A</b><span id="bpmRead">128.00 BPM</span></div>
-        <div class="wave"><svg id="waveSvg" preserveAspectRatio="none"></svg><span class="ph" id="playhead"></span></div>
-        <div class="cues"><span style="background:#F0443A">A</span><span style="background:#FFB224">B</span><span style="background:#4CD07D">C</span><span style="background:#7FB2FF">D</span></div>
-        <div class="energy" id="energy"></div>
-      </div>
-      <div class="links rv">
-        <div class="lk primary soon-btn" aria-disabled="true">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <span class="tx"><b>Coming soon</b><small>Ich baue noch dran</small></span><span class="pulse" aria-hidden="true"></span></div>
-        <a class="lk" href="https://github.com/Jamieriedel/jailr-prep" target="_blank" rel="noopener">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></span>
-          <span class="tx"><b>Code auf GitHub</b><small>Work in progress</small></span><span class="ar">↗</span></a>
-      </div>
-    </div></div>
-  </section>
-
-  <!-- ═════════ 5 · Apps ═════════ -->
+  <!-- ═════════ 4 · Apps ═════════ -->
   <!-- Links kommen aus CONFIG.apps (unten im Script). Ohne Link steht dort "Coming soon". -->
-  <section class="card" id="apps" data-ui="#14101B,#F6EEE4,#FF9A6B" aria-label="Apps: On Record, Friends-App, Couple-App">
+  <section class="card" id="apps" data-ui="#14101B,#F6EEE4,#FF9A6B" aria-label="Apps: On Record, Friends-App, Couple-App, WAVR">
     <div class="scroll"><div class="inner">
       <p class="kicker rv">Eigene Apps</p>
-      <h2 class="rv">Gemacht für gemeinsame Zeit</h2>
+      <h2 class="rv">Selbst ausgedacht, selbst gebaut</h2>
       <div class="apps rv">
-        <a class="app rec" data-app="onrecord"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><g class="spin"><circle cx="60" cy="60" r="58" fill="#0D0A12"/><g fill="none" stroke="#F6EEE4" stroke-width="1"><circle cx="60" cy="60" r="51" opacity=".2"/><circle cx="60" cy="60" r="44" opacity=".14"/><circle cx="60" cy="60" r="37" opacity=".2"/><circle cx="60" cy="60" r="30" opacity=".14"/></g><path d="M60 9a51 51 0 0 1 36 15M60 111a51 51 0 0 1-36-15" fill="none" stroke="#FF9A6B" stroke-width="2.4" stroke-linecap="round"/><circle cx="60" cy="60" r="21" fill="#FF9A6B"/><path d="M48 55h24M52 63h16" stroke="#17131F" stroke-width="2.6" stroke-linecap="round"/><circle cx="60" cy="60" r="3" fill="#0D0A12"/></g></svg><b>On Record</b><p>Das Gästebuch, das zur Schallplatte wird. Für Hochzeit, Party und Geburtstag.</p><span class="go"><i></i><span>Coming soon</span></span></a>
+        <a class="app rec" data-app="onrecord"><svg class="art" viewBox="-2 -1 104 104" aria-hidden="true"><g><mask id="ors1" maskUnits="userSpaceOnUse" x="-2.00" y="16.00" width="84.00" height="84.00"><rect x="-2.00" y="16.00" width="84.00" height="84.00" fill="#fff"/><g fill="none" stroke="#000"><path stroke-width="18.05" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="24.70" d="M76.29 73.44L49.64 89.04"/></g></mask><g mask="url(#ors1)"><path fill="#F6EEE4" fill-rule="evenodd" d="M0.00 58.00a40.00 40.00 0 1 0 80.00 0a40.00 40.00 0 1 0 -80.00 0ZM23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0Z"/><path fill="#FF9A6B" fill-rule="evenodd" d="M23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0ZM34.80 58.00a5.20 5.20 0 1 0 10.40 0a5.20 5.20 0 1 0 -10.40 0Z"/></g><g class="arm"><g fill="none" stroke="#F6EEE4" stroke-linejoin="round"><path stroke-width="9.50" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="16.15" d="M72.60 75.60L53.33 86.88"/></g><circle cx="89.00" cy="12.00" r="11.40" fill="#F6EEE4"/></g></g></svg><b><svg class="or-word" viewBox="0 0 444.31 92.50" role="img" aria-label="On Record"><path fill="none" stroke="currentColor" stroke-width="7.4" d="M3.70 65.00a23.30 23.30 0 1 0 46.60 0a23.30 23.30 0 1 0 -46.60 0Z"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M67.70 38V92M67.70 62.70a21 21 0 0 1 42 0V92"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M144.10 38V92M144.10 61.70a20 20 0 0 1 20 -20h1.5"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M172.30 65H218.90A23.30 23.30 0 1 0 213.45 79.98"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M272.92 80.59A23.30 23.30 0 1 1 272.92 49.41"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M287.80 65.00a23.30 23.30 0 1 0 46.60 0a23.30 23.30 0 1 0 -46.60 0Z"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M351.80 38V92M351.80 61.70a20 20 0 0 1 20 -20h1.5"/><mask id="orw" maskUnits="userSpaceOnUse" x="376.30" y="36.00" width="58.00" height="58.00"><rect x="376.30" y="36.00" width="58.00" height="58.00" fill="#fff"/><g fill="none" stroke="#000"><path stroke-width="11.25" d="M436.50 10.00V70.40L421.77 80.12"/><path stroke-width="16.03" d="M428.81 75.47L413.09 85.85"/></g></mask><g mask="url(#orw)"><path fill="currentColor" fill-rule="evenodd" d="M378.30 65.00a27.00 27.00 0 1 0 54.00 0a27.00 27.00 0 1 0 -54.00 0ZM385.59 65.00a19.71 19.71 0 1 0 39.42 0a19.71 19.71 0 1 0 -39.42 0ZM387.07 65.00a18.23 18.23 0 1 0 36.45 0a18.23 18.23 0 1 0 -36.45 0ZM394.50 65.00a10.80 10.80 0 1 0 21.60 0a10.80 10.80 0 1 0 -21.60 0Z"/><path fill="#FF9A6B" fill-rule="evenodd" d="M394.50 65.00a10.80 10.80 0 1 0 21.60 0a10.80 10.80 0 1 0 -21.60 0ZM402.87 65.00a2.43 2.43 0 1 0 4.86 0a2.43 2.43 0 1 0 -4.86 0Z"/></g><g class="arm"><g fill="none" stroke="currentColor" stroke-linejoin="round"><path stroke-width="5.62" d="M436.50 10.00V70.40L421.77 80.12"/><path stroke-width="10.40" d="M426.46 77.02L415.43 84.30"/></g><circle cx="436.50" cy="10.00" r="7.31" fill="currentColor"/></g></svg></b><p>Das Gästebuch, das zur Schallplatte wird. Für Hochzeit, Party und Geburtstag.</p><span class="go"><i></i><span>Coming soon</span></span></a>
         <a class="app fri" data-app="friends"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M35 120V55a25 25 0 0 1 50 0v65z" fill="#FF7A59"/><g class="eyes"><g fill="#fff"><circle cx="52" cy="54" r="5.6"/><circle cx="68" cy="54" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="53.5" cy="55.2" r="3.1"/><circle cx="69.5" cy="55.2" r="3.1"/></g></g><path d="M0 120V87a25 25 0 0 1 50 0v33z" fill="#2B1840"/><g class="eyes"><g fill="#fff"><circle cx="19" cy="87" r="5.6"/><circle cx="35" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="20.5" cy="88.2" r="3.1"/><circle cx="36.5" cy="88.2" r="3.1"/></g></g><path d="M70 120V87a25 25 0 0 1 50 0v33z" fill="#6B9BFF"/><g class="eyes"><g fill="#fff"><circle cx="84" cy="87" r="5.6"/><circle cx="100" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="82.5" cy="88.2" r="3.1"/><circle cx="98.5" cy="88.2" r="3.1"/></g></g></svg><b>Friends-App</b><p>Findet den Termin, an dem alle können. Mit Umfragen und geteilten Kosten.</p><span class="go"><i></i><span>Coming soon</span></span></a>
         <a class="app cou" data-app="couple"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path class="heart" d="M60 58C46 46 34 38 34 26a13 13 0 0 1 26-3 13 13 0 0 1 26 3c0 12-12 20-26 32z" fill="#C2305F"/><path d="M16 120V84a21 21 0 0 1 42 0v36z" fill="#FF8D8D"/><g class="eyes"><g fill="#fff"><circle cx="30" cy="85" r="4.9"/><circle cx="44" cy="85" r="4.9"/></g><g class="pu" fill="#2B1840"><circle cx="30.8" cy="85.6" r="2.8"/><circle cx="44.8" cy="85.6" r="2.8"/></g></g><path d="M33.500 95q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/><path d="M63 120V91a19.500 19.500 0 0 1 39 0v29z" fill="#C98BBD"/><g class="eyes"><g fill="#fff"><circle cx="76" cy="92" r="4.6"/><circle cx="89" cy="92" r="4.6"/></g><g class="pu" fill="#2B1840"><circle cx="75.2" cy="92.6" r="2.6"/><circle cx="88.2" cy="92.6" r="2.6"/></g></g><path d="M79 101q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/></svg><b>Couple-App</b><p>Kalender, Listen und wichtige Tage für zwei. Ende-zu-Ende verschlüsselt.</p><span class="go"><i></i><span>Coming soon</span></span></a>
+        <a class="app wav" data-app="wavr"><svg class="art" viewBox="3 0 40 40" aria-hidden="true"><g class="bars" fill="#11100F"><rect x="6" y="16.0" width="2.4" height="8" rx="1.2"/><rect x="10" y="12.0" width="2.4" height="16" rx="1.2"/><rect x="14" y="7.0" width="2.4" height="26" rx="1.2"/><rect x="18" y="13.0" width="2.4" height="14" rx="1.2"/><rect x="22" y="5.0" width="2.4" height="30" rx="1.2"/><rect x="26" y="10.0" width="2.4" height="20" rx="1.2"/><rect x="30" y="15.0" width="2.4" height="10" rx="1.2"/><rect x="34" y="11.0" width="2.4" height="18" rx="1.2"/><rect x="38" y="17.0" width="2.4" height="6" rx="1.2"/></g></svg><b>WAVR</b><p>Tracks vorbereiten, Cues setzen, Energie lesen. Direkt im Browser.</p><span class="go"><i></i><span>Coming soon</span></span></a>
       </div>
     </div></div>
   </section>
 
-  <!-- ═════════ 6 · Kontakt ═════════ -->
+  <!-- ═════════ 5 · Kontakt ═════════ -->
   <section class="card" id="kontakt" data-ui="#EDE7DF,#1A1613,#A0220D" aria-label="Kontakt">
     <div class="scroll"><div class="inner">
       <p class="kicker rv">Visitenkarte</p>
@@ -603,10 +566,9 @@ a.app[href]:active{transform:scale(.985)}
 <nav class="rail" id="rail" aria-label="Karten">
   <span class="pill" id="pill" aria-hidden="true"></span>
   <button data-go="start">Start</button>
-  <button data-go="jalr">JΛLR</button>
-  <button data-go="hinoko">hinoko</button>
-  <button data-go="foto">Foto</button>
-  <button data-go="wavr">WAVR</button>
+  <button data-go="jalr">DJing</button>
+  <button data-go="hinoko">Kaffee</button>
+  <button data-go="foto">Fotografie</button>
   <button data-go="apps">Apps</button>
   <button data-go="kontakt">Kontakt</button>
 </nav>
@@ -621,8 +583,7 @@ a.app[href]:active{transform:scale(.985)}
       <button class="tile" data-go="jalr" style="background:#060607;color:#EDEDE6;box-shadow:inset 0 0 0 1px #262626"><b style="letter-spacing:.06em">JΛLR</b><small>DJ · Techno</small><svg class="gl" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34 L20 7 L32 34" fill="none" stroke="#C8FF2E" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
       <button class="tile" data-go="hinoko" style="background:#110800;color:#FFFFF9;box-shadow:inset 0 0 0 1px rgba(255,255,249,.08)"><b style="font-family:var(--serif);font-weight:400;font-size:22px">hinoko<sup style="font-size:9px;font-family:var(--sans);vertical-align:top">®</sup></b><small>Specialty Coffee</small><span class="gl gl-t" lang="ja" aria-hidden="true" style="font-family:'Zen Old Mincho',serif;color:#E8503A">ヒ</span></button>
       <button class="tile" data-go="foto" style="background:#FBFAF7;color:#1F1C19"><b style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:24px;letter-spacing:0">Jamie's Lens</b><small>Fotografie</small><svg class="gl" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#B8955F" stroke-width="2" stroke-linejoin="round"><path d="M6 14.5a3 3 0 0 1 3-3h4.2l2.3-3.2h9l2.3 3.2H31a3 3 0 0 1 3 3V29a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><circle cx="20" cy="21.5" r="6.4"/><circle cx="20" cy="21.5" r="2.6" fill="#B8955F" stroke="none" opacity=".45"/><circle cx="29.4" cy="15.6" r="1.1" fill="#B8955F" stroke="none"/></svg></button>
-      <button class="tile" data-go="wavr" style="background:linear-gradient(135deg,#F0443A,#FFB224);color:#11100F"><b style="font-weight:700;letter-spacing:.06em">WAVR</b><small>Coming soon</small><svg class="gl" viewBox="0 0 40 40" aria-hidden="true"><g fill="#11100F"><rect x="6" y="16.0" width="2.4" height="8" rx="1.2"/><rect x="10" y="12.0" width="2.4" height="16" rx="1.2"/><rect x="14" y="7.0" width="2.4" height="26" rx="1.2"/><rect x="18" y="13.0" width="2.4" height="14" rx="1.2"/><rect x="22" y="5.0" width="2.4" height="30" rx="1.2"/><rect x="26" y="10.0" width="2.4" height="20" rx="1.2"/><rect x="30" y="15.0" width="2.4" height="10" rx="1.2"/><rect x="34" y="11.0" width="2.4" height="18" rx="1.2"/><rect x="38" y="17.0" width="2.4" height="6" rx="1.2"/></g></svg></button>
-      <button class="tile wide" data-go="apps" style="background:#2A2238;color:#F6EEE4"><b>Apps</b><small>On Record · Friends · Couple</small><span class="trio" aria-hidden="true"><span style="background:#17131F"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><g class="spin"><circle cx="60" cy="60" r="58" fill="#0D0A12"/><g fill="none" stroke="#F6EEE4" stroke-width="1"><circle cx="60" cy="60" r="51" opacity=".2"/><circle cx="60" cy="60" r="44" opacity=".14"/><circle cx="60" cy="60" r="37" opacity=".2"/><circle cx="60" cy="60" r="30" opacity=".14"/></g><path d="M60 9a51 51 0 0 1 36 15M60 111a51 51 0 0 1-36-15" fill="none" stroke="#FF9A6B" stroke-width="2.4" stroke-linecap="round"/><circle cx="60" cy="60" r="21" fill="#FF9A6B"/><path d="M48 55h24M52 63h16" stroke="#17131F" stroke-width="2.6" stroke-linecap="round"/><circle cx="60" cy="60" r="3" fill="#0D0A12"/></g></svg></span><span style="background:#FFCB2E"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M35 120V55a25 25 0 0 1 50 0v65z" fill="#FF7A59"/><g class="eyes"><g fill="#fff"><circle cx="52" cy="54" r="5.6"/><circle cx="68" cy="54" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="53.5" cy="55.2" r="3.1"/><circle cx="69.5" cy="55.2" r="3.1"/></g></g><path d="M0 120V87a25 25 0 0 1 50 0v33z" fill="#2B1840"/><g class="eyes"><g fill="#fff"><circle cx="19" cy="87" r="5.6"/><circle cx="35" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="20.5" cy="88.2" r="3.1"/><circle cx="36.5" cy="88.2" r="3.1"/></g></g><path d="M70 120V87a25 25 0 0 1 50 0v33z" fill="#6B9BFF"/><g class="eyes"><g fill="#fff"><circle cx="84" cy="87" r="5.6"/><circle cx="100" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="82.5" cy="88.2" r="3.1"/><circle cx="98.5" cy="88.2" r="3.1"/></g></g></svg></span><span style="background:#FBC3CF"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path class="heart" d="M60 58C46 46 34 38 34 26a13 13 0 0 1 26-3 13 13 0 0 1 26 3c0 12-12 20-26 32z" fill="#C2305F"/><path d="M16 120V84a21 21 0 0 1 42 0v36z" fill="#FF8D8D"/><g class="eyes"><g fill="#fff"><circle cx="30" cy="85" r="4.9"/><circle cx="44" cy="85" r="4.9"/></g><g class="pu" fill="#2B1840"><circle cx="30.8" cy="85.6" r="2.8"/><circle cx="44.8" cy="85.6" r="2.8"/></g></g><path d="M33.500 95q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/><path d="M63 120V91a19.500 19.500 0 0 1 39 0v29z" fill="#C98BBD"/><g class="eyes"><g fill="#fff"><circle cx="76" cy="92" r="4.6"/><circle cx="89" cy="92" r="4.6"/></g><g class="pu" fill="#2B1840"><circle cx="75.2" cy="92.6" r="2.6"/><circle cx="88.2" cy="92.6" r="2.6"/></g></g><path d="M79 101q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/></svg></span></span></button>
+      <button class="tile" data-go="apps" style="background:#2A2238;color:#F6EEE4"><b>Apps</b><small>Selbst gebaut</small><span class="trio" aria-hidden="true"><span class="pad" style="background:#17131F"><svg class="art" viewBox="-2 -1 104 104" aria-hidden="true"><g><mask id="ors2" maskUnits="userSpaceOnUse" x="-2.00" y="16.00" width="84.00" height="84.00"><rect x="-2.00" y="16.00" width="84.00" height="84.00" fill="#fff"/><g fill="none" stroke="#000"><path stroke-width="18.05" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="24.70" d="M76.29 73.44L49.64 89.04"/></g></mask><g mask="url(#ors2)"><path fill="#F6EEE4" fill-rule="evenodd" d="M0.00 58.00a40.00 40.00 0 1 0 80.00 0a40.00 40.00 0 1 0 -80.00 0ZM23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0Z"/><path fill="#FF9A6B" fill-rule="evenodd" d="M23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0ZM34.80 58.00a5.20 5.20 0 1 0 10.40 0a5.20 5.20 0 1 0 -10.40 0Z"/></g><g class="arm"><g fill="none" stroke="#F6EEE4" stroke-linejoin="round"><path stroke-width="9.50" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="16.15" d="M72.60 75.60L53.33 86.88"/></g><circle cx="89.00" cy="12.00" r="11.40" fill="#F6EEE4"/></g></g></svg></span><span style="background:#FFCB2E"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M35 120V55a25 25 0 0 1 50 0v65z" fill="#FF7A59"/><g class="eyes"><g fill="#fff"><circle cx="52" cy="54" r="5.6"/><circle cx="68" cy="54" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="53.5" cy="55.2" r="3.1"/><circle cx="69.5" cy="55.2" r="3.1"/></g></g><path d="M0 120V87a25 25 0 0 1 50 0v33z" fill="#2B1840"/><g class="eyes"><g fill="#fff"><circle cx="19" cy="87" r="5.6"/><circle cx="35" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="20.5" cy="88.2" r="3.1"/><circle cx="36.5" cy="88.2" r="3.1"/></g></g><path d="M70 120V87a25 25 0 0 1 50 0v33z" fill="#6B9BFF"/><g class="eyes"><g fill="#fff"><circle cx="84" cy="87" r="5.6"/><circle cx="100" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="82.5" cy="88.2" r="3.1"/><circle cx="98.5" cy="88.2" r="3.1"/></g></g></svg></span><span style="background:#FBC3CF"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path class="heart" d="M60 58C46 46 34 38 34 26a13 13 0 0 1 26-3 13 13 0 0 1 26 3c0 12-12 20-26 32z" fill="#C2305F"/><path d="M16 120V84a21 21 0 0 1 42 0v36z" fill="#FF8D8D"/><g class="eyes"><g fill="#fff"><circle cx="30" cy="85" r="4.9"/><circle cx="44" cy="85" r="4.9"/></g><g class="pu" fill="#2B1840"><circle cx="30.8" cy="85.6" r="2.8"/><circle cx="44.8" cy="85.6" r="2.8"/></g></g><path d="M33.500 95q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/><path d="M63 120V91a19.500 19.500 0 0 1 39 0v29z" fill="#C98BBD"/><g class="eyes"><g fill="#fff"><circle cx="76" cy="92" r="4.6"/><circle cx="89" cy="92" r="4.6"/></g><g class="pu" fill="#2B1840"><circle cx="75.2" cy="92.6" r="2.6"/><circle cx="88.2" cy="92.6" r="2.6"/></g></g><path d="M79 101q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/></svg></span><span style="background:linear-gradient(135deg,#F0443A,#FFB224)"><svg class="art" viewBox="3 0 40 40" aria-hidden="true"><g class="bars" fill="#11100F"><rect x="6" y="16.0" width="2.4" height="8" rx="1.2"/><rect x="10" y="12.0" width="2.4" height="16" rx="1.2"/><rect x="14" y="7.0" width="2.4" height="26" rx="1.2"/><rect x="18" y="13.0" width="2.4" height="14" rx="1.2"/><rect x="22" y="5.0" width="2.4" height="30" rx="1.2"/><rect x="26" y="10.0" width="2.4" height="20" rx="1.2"/><rect x="30" y="15.0" width="2.4" height="10" rx="1.2"/><rect x="34" y="11.0" width="2.4" height="18" rx="1.2"/><rect x="38" y="17.0" width="2.4" height="6" rx="1.2"/></g></svg></span></span></button>
     </div>
     <h4>Alle Kanäle</h4>
     <div class="acc" id="accList"></div>
@@ -650,7 +611,7 @@ const CONFIG = {
   hinoko: { instagram: "https://instagram.com/hinoko.coffee" },                   // z. B. "https://instagram.com/hinoko.coffee"
   // Apps: Link eintragen = Knopf "App öffnen". Leer = "Coming soon".
   // On Record: https://getonrecord.de/ · Couple-App: https://couple-app.jamie-lee-riedel.workers.dev/
-  apps: { onrecord: "", friends: "https://jamieriedel.github.io/lange-leitung/", couple: "" },
+  apps: { onrecord: "", friends: "https://jamieriedel.github.io/lange-leitung/", couple: "", wavr: "" },
 };
 const ACCOUNTS = [
   { name: "Instagram",              url: CONFIG.jalr.instagram,   c: "#C8FF2E", d: "@jamieriedel" },
@@ -690,10 +651,8 @@ const ACCOUNTS = [
     "Übersicht": "Overview", "Kaffee": "Coffee", "Fotografie": "Photography", "Foto": "Photo", "Kontakt": "Contact",
     "Specialty Coffee, vier Jahreszeiten": "Specialty coffee, four seasons",
     "Hochzeiten & Portraits in NRW": "Weddings & portraits in NRW",
-    "Meine DJ-App · Coming soon": "My DJ app · Coming soon",
         "Booking anfragen": "Booking request", "Datum, Location, Vibe": "Date, venue, vibe",
     "Sets & Mixe hören": "Listen to sets & mixes",
-    "Meine eigene DJ-App": "My own DJ app",
     "Dein": "Your", "Funke": "spark", "dein Moment": "your moment",
     "Specialty Coffee, inspiriert vom Geschmack der vier Jahreszeiten. Für alle, die den Moment schätzen.":
       "Specialty coffee inspired by the taste of the four seasons. For everyone who values the moment.",
@@ -707,13 +666,11 @@ const ACCOUNTS = [
     "ganz NRW": "all of NRW",
     "Portfolio ansehen": "View portfolio", "Shooting anfragen": "Book a shoot", "Per WhatsApp, Antwort in 24 h": "Via WhatsApp, reply within 24 h",
     "Preise & Pakete": "Prices & packages", "Hochzeit ab 300 €": "Weddings from €300",
-    "Tracks vorbereiten, Cues setzen, Energie lesen. Direkt im Browser. Der erste Baustein für meine All-in-one-DJ-Plattform.":
-      "Prep tracks, set cues, read the energy. Right in the browser. The first building block of my all-in-one DJ platform.",
-    "Eigene Apps": "My own apps", "Gemacht für gemeinsame Zeit": "Made for time together", "App öffnen": "Open app",
+    "Tracks vorbereiten, Cues setzen, Energie lesen. Direkt im Browser.": "Prep tracks, set cues, read the energy. Right in the browser.",
+    "Eigene Apps": "My own apps", "Selbst ausgedacht, selbst gebaut": "My ideas, built by me", "Selbst gebaut": "Built by me", "App öffnen": "Open app",
     "Das Gästebuch, das zur Schallplatte wird. Für Hochzeit, Party und Geburtstag.": "The guest book that turns into a record. For weddings, parties and birthdays.",
     "Findet den Termin, an dem alle können. Mit Umfragen und geteilten Kosten.": "Finds the date that works for everyone. With polls and shared costs.",
     "Kalender, Listen und wichtige Tage für zwei. Ende-zu-Ende verschlüsselt.": "Calendar, lists and big days for two. End-to-end encrypted.",
-    "Ich baue noch dran": "Still building it", "Code auf GitHub": "Code on GitHub",
     "Visitenkarte": "Business card", "Lass uns": "Let's", "reden.": "talk.",
     "DJ als JΛLR · hinoko® · Jamie's Lens": "DJ as JΛLR · hinoko® · Jamie's Lens",
     "Kontakt speichern": "Save contact", "Direkt ins Adressbuch": "Straight to your contacts",
@@ -750,7 +707,7 @@ const ACCOUNTS = [
 
   // ── Tageszeit: Begrüßung + Reihenfolge ──
   // Morgens steht hinoko vorn, sonst JΛLR
-  const ORDER = tod === "morning" ? ["start", "hinoko", "jalr", "foto", "wavr", "apps", "kontakt"] : ["start", "jalr", "hinoko", "foto", "wavr", "apps", "kontakt"];
+  const ORDER = tod === "morning" ? ["start", "hinoko", "jalr", "foto", "apps", "kontakt"] : ["start", "jalr", "hinoko", "foto", "apps", "kontakt"];
   const sortBy = (parent, sel, key) => { const els = $$(sel, parent); els.sort((a, b) => ORDER.indexOf(key(a)) - ORDER.indexOf(key(b))).forEach((el) => parent.appendChild(el)); };
   sortBy($("#track"), ":scope > .card", (el) => el.id);
   sortBy($("#rail"), ":scope > button", (el) => el.dataset.go);
@@ -910,30 +867,10 @@ const ACCOUNTS = [
     sx.fillStyle = gl; sx.fillRect(0, sh * .55, sw, sh * .45);
   }, sSetup);
 
-  // WAVR: Wellenform + Playhead
-  const wv = $("#waveSvg"), ph = $("#playhead"), en = $("#energy");
-  const W = 160; let pts = "";
-  for (let i = 0; i < W; i++) {
-    const sect = i / W, build = sect < .25 ? .45 : sect < .32 ? .2 : sect < .7 ? .95 : sect < .78 ? .3 : .8;
-    const h = (build * (.55 + .45 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .31)))) * 34;
-    pts += `<rect x="${i}" y="${37 - h}" width=".62" height="${h * 2}" fill="${sect < .25 || (sect > .32 && sect < .7) ? '#F4F0E8' : '#9A9387'}" opacity="${.35 + build * .55}"/>`;
-  }
-  [[.25, "#F0443A"], [.32, "#FFB224"], [.7, "#4CD07D"], [.78, "#7FB2FF"]].forEach(([x, c]) => pts += `<rect x="${x * W}" y="0" width=".9" height="74" fill="${c}"/><polygon points="${x * W},0 ${x * W + 3},0 ${x * W},3" fill="${c}"/>`);
-  wv.setAttribute("viewBox", `0 0 ${W} 74`); wv.innerHTML = pts;
-  en.innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="height:${30 + (i / 24) * 70}%"></i>`).join("");
-  const bars = $$("i", en);
-  const prepFx = loop((t) => {
-    const p = (t / 24) % 1;
-    ph.style.left = (p * 100) + "%";
-    const lvl = p < .25 ? .45 : p < .32 ? .2 : p < .7 ? .95 : p < .78 ? .3 : .8;
-    const lit = Math.round(lvl * 24 * (.9 + .1 * Math.sin(t * 8)));
-    bars.forEach((b, i) => b.classList.toggle("lit", i < lit));
-  });
-
-  const FX = { jalr: jalrFx, hinoko: sparkFx, wavr: prepFx };
+  const FX = { jalr: jalrFx, hinoko: sparkFx };
 
   // Start
-  const startAt = Math.max(0, cards.findIndex((c) => "#" + c.id === location.hash));
+  const startAt = Math.max(0, cards.findIndex((c) => "#" + c.id === (location.hash === "#wavr" ? "#apps" : location.hash)));
   requestAnimationFrame(() => { go(startAt, false); idx = -1; setActive(startAt); });
   afterLang = movePill;
   $("#edgePrev").addEventListener("click", () => go(idx - 1));
