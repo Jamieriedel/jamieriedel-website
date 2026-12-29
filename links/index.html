@@ -203,43 +203,43 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 #jalr h2 em{font-style:normal;color:var(--acid)}
 
 /* ═════ 2 · hinoko ═════ */
-#hinoko{background:#110800;color:#FFFFF9;
+/* --h1 dunkel, --h2 mittel, --h3 hell: Farben des gewählten Blends, gesetzt im Script */
+@property --h1{syntax:"<color>";inherits:true;initial-value:#212E3F}
+@property --h2{syntax:"<color>";inherits:true;initial-value:#5B83BB}
+@property --h3{syntax:"<color>";inherits:true;initial-value:#D3E5F4}
+#hinoko{color:#FFFFF9;transition:--h1 .9s,--h2 .9s,--h3 .9s;
+  background:radial-gradient(130% 72% at 50% 20%,var(--h1),color-mix(in srgb,var(--h1) 72%,#110800) 38%,#110800 84%);
   --lk-bg:rgba(255,255,249,.05);--lk-line:rgba(255,255,249,.12);--lk-hover:rgba(255,255,249,.09);--pri-bg:#E8503A;--pri-fg:#110800}
-#hinoko .tate{position:absolute;z-index:-1;right:max(4vw,14px);top:calc(var(--top) + 6px);writing-mode:vertical-rl;font-family:"Zen Old Mincho",serif;font-size:clamp(84px,24vw,150px);line-height:1;color:#FFFFF9;opacity:.07;-webkit-mask:linear-gradient(180deg,#000 40%,transparent 85%);mask:linear-gradient(180deg,#000 40%,transparent 85%);letter-spacing:.06em}
-#hinoko .asanoha{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.075;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='62.35'%3E%3Cpath d='M0 0 L36 0 L18 31.18ZM0 0 L18 10.39M36 0 L18 10.39M18 31.18 L18 10.39M0 0 L18 31.18 L-18 31.18ZM0 0 L0 20.78M18 31.18 L0 20.78M-18 31.18 L0 20.78M36 0 L54 31.18 L18 31.18ZM36 0 L36 20.78M54 31.18 L36 20.78M18 31.18 L36 20.78M18 31.18 L0 62.35 L36 62.35ZM18 31.18 L18 51.96M0 62.35 L18 51.96M36 62.35 L18 51.96M-18 31.18 L18 31.18 L0 62.35ZM-18 31.18 L0 41.57M18 31.18 L0 41.57M0 62.35 L0 41.57M18 31.18 L54 31.18 L36 62.35ZM18 31.18 L36 41.57M54 31.18 L36 41.57M36 62.35 L36 41.57' fill='none' stroke='%23FFFFF9' stroke-width='.6'/%3E%3C/svg%3E");background-size:36px auto;
-  -webkit-mask:radial-gradient(120% 70% at 100% 0%,#000 0%,rgba(0,0,0,.5) 35%,transparent 70%);mask:radial-gradient(120% 70% at 100% 0%,#000 0%,rgba(0,0,0,.5) 35%,transparent 70%)}
-#hinoko .tate-sub{position:absolute;z-index:-1;right:5px;top:calc(var(--top) + 24px);writing-mode:vertical-rl;font-size:9px;letter-spacing:.32em;opacity:.38}
+#hinoko .fx{-webkit-mask:linear-gradient(180deg,#000 38%,transparent 66%);mask:linear-gradient(180deg,#000 38%,transparent 66%)}
+#hinoko .inner{flex:1 0 auto;margin:0 auto}
+#hinoko .sol{flex:1 1 0;min-height:128px;margin-bottom:22px;container-type:size;display:grid;place-items:center}
+#hinoko .sun{position:relative;width:min(100cqh,76cqw,340px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:var(--h1);
+  background:radial-gradient(circle at 36% 28%,var(--h3),color-mix(in srgb,var(--h3) 45%,var(--h2)) 48%,var(--h2) 100%);
+  box-shadow:0 0 110px -8px color-mix(in srgb,var(--h2) 75%,transparent),0 0 34px -6px color-mix(in srgb,var(--h3) 55%,transparent)}
+#hinoko .sun span{font-family:"Zen Old Mincho",serif;font-size:min(62cqh,47cqw,211px);line-height:1;transform:translateY(-2%)}
+.card.on#hinoko .sun{animation:rise 1.3s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(34%) scale(.86)}to{opacity:1;transform:none}}
 #hinoko .mark{display:flex;align-items:center;gap:12px}
-#hinoko .wm{font-family:var(--serif);font-size:24px;letter-spacing:.01em;line-height:1}
+#hinoko .wm{font-family:var(--serif);font-size:23px;letter-spacing:.01em;line-height:1}
 #hinoko .wm sup{font-family:var(--sans);font-size:9px;vertical-align:top;opacity:.7;margin-left:1px}
-#hinoko .rule{flex:0 0 28px;height:1px;background:rgba(255,255,249,.35)}
-#hinoko .jp{font-family:"Zen Old Mincho",serif;font-size:13px;letter-spacing:.24em;opacity:.7}
-#hinoko .title{font-family:var(--serif);font-weight:400;font-size:clamp(44px,12.5vw,66px);line-height:1.02;letter-spacing:-.015em;margin-top:26px;text-wrap:balance}
-#hinoko .title em{font-style:italic;color:#E8503A}
-#hinoko .lead{font-family:var(--serif);font-size:16.5px;opacity:.88}
-#hinoko .seasons{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
-#hinoko .seasons span:first-child{font-family:"Zen Old Mincho",serif;font-size:13px;letter-spacing:.2em;text-transform:none}
-#hinoko .seasons::after{content:"";flex:1;height:1px;background:rgba(255,255,249,.2)}
-#hinoko .seasons + .blends{margin-top:12px}
-.blends{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:24px}
-.blend{position:relative;aspect-ratio:3/4.5;border-radius:14px;overflow:hidden;padding:10px 9px 9px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;
-  background:radial-gradient(120% 70% at 100% 0%,color-mix(in srgb,var(--c3) 16%,transparent),transparent 60%),var(--c1);color:#FFFFF9;
-  box-shadow:inset 0 1px 0 rgba(255,255,249,.08),inset 0 0 0 1px rgba(255,255,249,.06);transition:transform .3s var(--ease)}
-.blend:active{transform:scale(.97)}
-.blend .kj{position:absolute;top:-.1em;right:-.02em;font-family:"Zen Old Mincho",serif;font-size:clamp(58px,17vw,92px);line-height:1;color:var(--c3);opacity:.2;pointer-events:none;transition:opacity .6s,transform 1.2s var(--ease)}
-.card.on .blend .kj{animation:kj 1.4s .35s var(--ease) both}
-@keyframes kj{from{opacity:0;transform:translateY(-8%)}to{opacity:.2;transform:none}}
-.blend .ss{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--c3);font-weight:500}
-.blend b{font-family:var(--serif);font-weight:400;font-size:14.5px;line-height:1.08;hyphens:manual}
-.blend .st{margin-top:7px;padding-top:6px;border-top:1px solid color-mix(in srgb,var(--c3) 40%,transparent);font-size:10px;letter-spacing:.02em;display:flex;align-items:center;gap:5px;color:rgba(255,255,249,.86)}
-.blend .st i{width:5px;height:5px;border-radius:50%;background:var(--c3)}
-.blend.soon .st{color:rgba(255,255,249,.62)}
-.blend.soon .st i{background:transparent;box-shadow:inset 0 0 0 1px var(--c3)}
-.blend .now{position:absolute;top:8px;left:8px;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;border-radius:999px;background:#FFFFF9;color:var(--c1);font-weight:700;display:none}
-.blend.is-now{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c3) 70%,transparent),0 12px 30px -12px color-mix(in srgb,var(--c2) 70%,transparent)}
-.blend.is-now .now{display:block}
-@media (hover:hover){.blend:hover .kj{opacity:.34;transform:translateY(4%) scale(1.04)}}
+#hinoko .mark small{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.82;display:flex;align-items:center;gap:12px}
+#hinoko .mark small::before{content:"";width:18px;height:1px;background:currentColor;opacity:.7}
+#hinoko .title{font-family:var(--serif);font-weight:400;font-size:clamp(42px,12.5vw,66px);line-height:1.02;letter-spacing:-.015em;margin-top:14px;text-wrap:balance}
+#hinoko .title em{font-style:italic;color:#FF6A50}
+#hinoko .lead{margin-top:12px}
+.pick{display:flex;gap:8px;margin-top:18px}
+.pick button{display:flex;align-items:center;height:44px;min-width:44px;padding:0 10px;border-radius:999px;color:#FFFFF9;background:rgba(255,255,249,.07);box-shadow:inset 0 0 0 1px rgba(255,255,249,.14);transition:background .4s,color .4s}
+.pick button i{font:400 21px/24px "Zen Old Mincho",serif;width:24px;text-align:center}
+.pick button b{font-family:var(--serif);font-weight:400;font-size:16px;white-space:nowrap;overflow:hidden;max-width:0;opacity:0;transition:max-width .5s var(--ease),opacity .35s,margin .5s var(--ease)}
+.pick button[aria-pressed="true"]{background:var(--h3);color:color-mix(in srgb,var(--h1) 70%,#110800)}
+.pick button[aria-pressed="true"] b{max-width:120px;opacity:1;margin:0 7px 0 8px}
+#hinoko .links{margin-top:18px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.duo .lk{gap:10px;padding:12px}
+.duo .lk small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duo .ic{width:32px;height:32px;flex-basis:32px}
+@media (max-width:359px){.duo .ic,.pick button[aria-pressed="true"] i{display:none}.pick button[aria-pressed="true"] b{margin:0 5px}}
+@media (max-height:700px){#hinoko .sol{min-height:118px;margin-bottom:14px}#hinoko .lead{display:none}}
 
 /* ═════ 3 · Fotografie ═════ */
 #foto{background:#1F1C19;color:#FBFAF7;font-family:"Cormorant Garamond",Georgia,serif;
@@ -415,7 +415,7 @@ a.app[href]:active{transform:scale(.985)}
         <button data-go="jalr"><span class="chip" style="background:#060607;box-shadow:inset 0 0 0 1px rgba(237,237,230,.14)"><svg class="gl" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34 L20 7 L32 34" fill="none" stroke="#C8FF2E" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/></svg></span><span class="t">JΛLR<small>Hard Techno · Bounce · Groove · Schranz</small></span><span class="ar" aria-hidden="true">→</span></button>
         <button data-go="hinoko"><span class="chip" style="background:#110800"><img src="hinoko-logo.png" alt="" width="44" height="44"></span></span><span class="t">hinoko®<small>Specialty Coffee, vier Jahreszeiten</small></span><span class="ar" aria-hidden="true">→</span></button>
         <button data-go="foto"><span class="chip" style="background:#FBFAF7"><svg class="gl" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#B8955F" stroke-width="2" stroke-linejoin="round"><path d="M6 14.5a3 3 0 0 1 3-3h4.2l2.3-3.2h9l2.3 3.2H31a3 3 0 0 1 3 3V29a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><circle cx="20" cy="21.5" r="6.4"/><circle cx="20" cy="21.5" r="2.6" fill="#B8955F" stroke="none" opacity=".45"/><circle cx="29.4" cy="15.6" r="1.1" fill="#B8955F" stroke="none"/></svg></span><span class="t">Jamie's Lens<small>Hochzeiten &amp; Portraits in NRW</small></span><span class="ar" aria-hidden="true">→</span></button>
-        <button data-go="apps"><span class="chip" style="background:#FFCB2E"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M35 120V55a25 25 0 0 1 50 0v65z" fill="#FF7A59"/><g class="eyes"><g fill="#fff"><circle cx="52" cy="54" r="5.6"/><circle cx="68" cy="54" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="53.5" cy="55.2" r="3.1"/><circle cx="69.5" cy="55.2" r="3.1"/></g></g><path d="M0 120V87a25 25 0 0 1 50 0v33z" fill="#2B1840"/><g class="eyes"><g fill="#fff"><circle cx="19" cy="87" r="5.6"/><circle cx="35" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="20.5" cy="88.2" r="3.1"/><circle cx="36.5" cy="88.2" r="3.1"/></g></g><path d="M70 120V87a25 25 0 0 1 50 0v33z" fill="#6B9BFF"/><g class="eyes"><g fill="#fff"><circle cx="84" cy="87" r="5.6"/><circle cx="100" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="82.5" cy="88.2" r="3.1"/><circle cx="98.5" cy="88.2" r="3.1"/></g></g></svg></span><span class="t">Apps<small>On Record · Friends · Couple · WAVR</small></span><span class="ar" aria-hidden="true">→</span></button>
+        <button data-go="apps"><span class="chip" style="background:#FFCB2E"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M35 120V55a25 25 0 0 1 50 0v65z" fill="#FF7A59"/><g class="eyes"><g fill="#fff"><circle cx="52" cy="54" r="5.6"/><circle cx="68" cy="54" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="53.5" cy="55.2" r="3.1"/><circle cx="69.5" cy="55.2" r="3.1"/></g></g><path d="M0 120V87a25 25 0 0 1 50 0v33z" fill="#2B1840"/><g class="eyes"><g fill="#fff"><circle cx="19" cy="87" r="5.6"/><circle cx="35" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="20.5" cy="88.2" r="3.1"/><circle cx="36.5" cy="88.2" r="3.1"/></g></g><path d="M70 120V87a25 25 0 0 1 50 0v33z" fill="#6B9BFF"/><g class="eyes"><g fill="#fff"><circle cx="84" cy="87" r="5.6"/><circle cx="100" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="82.5" cy="88.2" r="3.1"/><circle cx="98.5" cy="88.2" r="3.1"/></g></g></svg></span><span class="t">Apps<small>Couple · Friends · On Record · WAVR</small></span><span class="ar" aria-hidden="true">→</span></button>
       </nav>
     </div></div>
   </section>
@@ -453,31 +453,25 @@ a.app[href]:active{transform:scale(.985)}
   <!-- ═════════ 2 · hinoko ═════════ -->
   <section class="card" id="hinoko" data-ui="#110800,#FFFFF9,#E8503A" aria-label="hinoko Specialty Coffee">
     <canvas class="fx" id="fxSpark" aria-hidden="true"></canvas>
-    <div class="asanoha" aria-hidden="true"></div>
-    <div class="tate" aria-hidden="true">ヒノコ</div>
-    <div class="tate-sub" aria-hidden="true">HI · NO · KO — SPARK</div>
     <div class="scroll"><div class="inner">
-      <div class="mark rv"><span class="wm">hinoko<sup>®</sup></span><span class="rule" aria-hidden="true"></span><span class="jp" lang="ja">火の粉</span></div>
+      <!-- Die Sonne zeigt den Blend der aktuellen Jahreszeit. Antippen: nächster Blend. Daten: CONFIG.hinoko.blends -->
+      <div class="sol"><button class="sun" id="sun" type="button"><span lang="ja" aria-hidden="true">冬</span></button></div>
+      <div class="mark rv"><span class="wm">hinoko<sup>®</sup></span><small>Specialty Coffee</small></div>
       <h2 class="title rv">Dein <em>Funke</em>,<br>dein Moment</h2>
-      <p class="lead rv">Specialty Coffee, inspiriert vom Geschmack der vier Jahreszeiten. Für alle, die den Moment schätzen.</p>
-      <p class="seasons rv"><span lang="ja">四季</span><span>Vier Jahreszeiten</span></p>
-      <div class="blends rv" id="blends">
-        <!-- Status von Hand pflegen: Klasse "soon" + Text, solange ein Blend nicht lieferbar ist -->
-        <a class="blend" data-m="12,1,2" href="https://hinoko.coffee/products/winterruhe" target="_blank" rel="noopener" style="--c1:#212E3F;--c2:#5B83BB;--c3:#D3E5F4"><span class="kj" lang="ja" aria-hidden="true">冬</span><span class="now">Jetzt</span><span class="ss">Winter</span><b>Winter&shy;ruhe</b><span class="st"><i></i>Lieferbar</span></a>
-        <a class="blend" data-m="9,10,11" href="https://hinoko.coffee/products/goldstaub" target="_blank" rel="noopener" style="--c1:#603829;--c2:#C1623F;--c3:#EA9770"><span class="kj" lang="ja" aria-hidden="true">秋</span><span class="now">Jetzt</span><span class="ss">Herbst</span><b>Gold&shy;staub</b><span class="st"><i></i>Lieferbar</span></a>
-        <a class="blend soon" data-m="3,4,5" href="https://hinoko.coffee/products/bluetezeit" target="_blank" rel="noopener" style="--c1:#502622;--c2:#EFADAF;--c3:#FCE5E7"><span class="kj" lang="ja" aria-hidden="true">春</span><span class="now">Jetzt</span><span class="ss">Frühling</span><b>Blüte&shy;zeit</b><span class="st"><i></i>2027</span></a>
-        <a class="blend soon" data-m="6,7,8" href="https://hinoko.coffee/products/sonnenglanz" target="_blank" rel="noopener" style="--c1:#AC4228;--c2:#E8A36E;--c3:#F5E4B6"><span class="kj" lang="ja" aria-hidden="true">夏</span><span class="now">Jetzt</span><span class="ss">Sommer</span><b>Sonnen&shy;glanz</b><span class="st"><i></i>2027</span></a>
-      </div>
+      <p class="lead rv">Ein Blend für jede Jahreszeit.</p>
+      <div class="pick rv" id="pick" role="group" aria-label="Blends"></div>
       <div class="links rv">
-        <a class="lk primary" href="https://hinoko.coffee" target="_blank" rel="noopener">
+        <a class="lk primary" id="blendLink" href="https://hinoko.coffee" target="_blank" rel="noopener">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span>
-          <span class="tx"><b>Zum Shop</b><small>hinoko.coffee</small></span><span class="ar">↗</span></a>
-        <a class="lk" href="https://hinoko.coffee/products/geschenkset" target="_blank" rel="noopener">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
-          <span class="tx"><b>Geschenkset</b><small>Kaffee, Becher &amp; Journal</small></span><span class="ar">↗</span></a>
+          <span class="tx"><b></b><small></small></span><span class="ar">↗</span></a>
+        <div class="duo">
+        <a class="lk" href="https://hinoko.coffee" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l1 12H4z"/><path d="M9 10.500V7a3 3 0 0 1 6 0v3.500" stroke-linecap="round"/></svg></span>
+          <span class="tx"><b>Shop</b><small>Alle Blends</small></span></a>
         <a class="lk" data-cfg="hinoko.instagram" hidden target="_blank" rel="noopener">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
-          <span class="tx"><b>Instagram</b><small data-cfg-label="hinoko.instagram"></small></span><span class="ar">↗</span></a>
+          <span class="tx"><b>Instagram</b><small data-cfg-label="hinoko.instagram"></small></span></a>
+        </div>
       </div>
     </div></div>
   </section>
@@ -513,14 +507,14 @@ a.app[href]:active{transform:scale(.985)}
 
   <!-- ═════════ 4 · Apps ═════════ -->
   <!-- Links kommen aus CONFIG.apps (unten im Script). Ohne Link steht dort "Coming soon". -->
-  <section class="card" id="apps" data-ui="#14101B,#F6EEE4,#FF9A6B" aria-label="Apps: On Record, Friends-App, Couple-App, WAVR">
+  <section class="card" id="apps" data-ui="#14101B,#F6EEE4,#FF9A6B" aria-label="Apps: Couple-App, Friends-App, On Record, WAVR">
     <div class="scroll"><div class="inner">
       <p class="kicker rv">Eigene Apps</p>
       <h2 class="rv">Selbst ausgedacht, selbst gebaut</h2>
       <div class="apps rv">
-        <a class="app rec" data-app="onrecord"><svg class="art" viewBox="-2 -1 104 104" aria-hidden="true"><g><mask id="ors1" maskUnits="userSpaceOnUse" x="-2.00" y="16.00" width="84.00" height="84.00"><rect x="-2.00" y="16.00" width="84.00" height="84.00" fill="#fff"/><g fill="none" stroke="#000"><path stroke-width="18.05" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="24.70" d="M76.29 73.44L49.64 89.04"/></g></mask><g mask="url(#ors1)"><path fill="#F6EEE4" fill-rule="evenodd" d="M0.00 58.00a40.00 40.00 0 1 0 80.00 0a40.00 40.00 0 1 0 -80.00 0ZM23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0Z"/><path fill="#FF9A6B" fill-rule="evenodd" d="M23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0ZM34.80 58.00a5.20 5.20 0 1 0 10.40 0a5.20 5.20 0 1 0 -10.40 0Z"/></g><g class="arm"><g fill="none" stroke="#F6EEE4" stroke-linejoin="round"><path stroke-width="9.50" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="16.15" d="M72.60 75.60L53.33 86.88"/></g><circle cx="89.00" cy="12.00" r="11.40" fill="#F6EEE4"/></g></g></svg><b><svg class="or-word" viewBox="0 0 444.31 92.50" role="img" aria-label="On Record"><path fill="none" stroke="currentColor" stroke-width="7.4" d="M3.70 65.00a23.30 23.30 0 1 0 46.60 0a23.30 23.30 0 1 0 -46.60 0Z"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M67.70 38V92M67.70 62.70a21 21 0 0 1 42 0V92"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M144.10 38V92M144.10 61.70a20 20 0 0 1 20 -20h1.5"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M172.30 65H218.90A23.30 23.30 0 1 0 213.45 79.98"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M272.92 80.59A23.30 23.30 0 1 1 272.92 49.41"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M287.80 65.00a23.30 23.30 0 1 0 46.60 0a23.30 23.30 0 1 0 -46.60 0Z"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M351.80 38V92M351.80 61.70a20 20 0 0 1 20 -20h1.5"/><mask id="orw" maskUnits="userSpaceOnUse" x="376.30" y="36.00" width="58.00" height="58.00"><rect x="376.30" y="36.00" width="58.00" height="58.00" fill="#fff"/><g fill="none" stroke="#000"><path stroke-width="11.25" d="M436.50 10.00V70.40L421.77 80.12"/><path stroke-width="16.03" d="M428.81 75.47L413.09 85.85"/></g></mask><g mask="url(#orw)"><path fill="currentColor" fill-rule="evenodd" d="M378.30 65.00a27.00 27.00 0 1 0 54.00 0a27.00 27.00 0 1 0 -54.00 0ZM385.59 65.00a19.71 19.71 0 1 0 39.42 0a19.71 19.71 0 1 0 -39.42 0ZM387.07 65.00a18.23 18.23 0 1 0 36.45 0a18.23 18.23 0 1 0 -36.45 0ZM394.50 65.00a10.80 10.80 0 1 0 21.60 0a10.80 10.80 0 1 0 -21.60 0Z"/><path fill="#FF9A6B" fill-rule="evenodd" d="M394.50 65.00a10.80 10.80 0 1 0 21.60 0a10.80 10.80 0 1 0 -21.60 0ZM402.87 65.00a2.43 2.43 0 1 0 4.86 0a2.43 2.43 0 1 0 -4.86 0Z"/></g><g class="arm"><g fill="none" stroke="currentColor" stroke-linejoin="round"><path stroke-width="5.62" d="M436.50 10.00V70.40L421.77 80.12"/><path stroke-width="10.40" d="M426.46 77.02L415.43 84.30"/></g><circle cx="436.50" cy="10.00" r="7.31" fill="currentColor"/></g></svg></b><p>Das Gästebuch, das zur Schallplatte wird. Für Hochzeit, Party und Geburtstag.</p><span class="go"><i></i><span>Coming soon</span></span></a>
-        <a class="app fri" data-app="friends"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M35 120V55a25 25 0 0 1 50 0v65z" fill="#FF7A59"/><g class="eyes"><g fill="#fff"><circle cx="52" cy="54" r="5.6"/><circle cx="68" cy="54" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="53.5" cy="55.2" r="3.1"/><circle cx="69.5" cy="55.2" r="3.1"/></g></g><path d="M0 120V87a25 25 0 0 1 50 0v33z" fill="#2B1840"/><g class="eyes"><g fill="#fff"><circle cx="19" cy="87" r="5.6"/><circle cx="35" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="20.5" cy="88.2" r="3.1"/><circle cx="36.5" cy="88.2" r="3.1"/></g></g><path d="M70 120V87a25 25 0 0 1 50 0v33z" fill="#6B9BFF"/><g class="eyes"><g fill="#fff"><circle cx="84" cy="87" r="5.6"/><circle cx="100" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="82.5" cy="88.2" r="3.1"/><circle cx="98.5" cy="88.2" r="3.1"/></g></g></svg><b>Friends-App</b><p>Findet den Termin, an dem alle können. Mit Umfragen und geteilten Kosten.</p><span class="go"><i></i><span>Coming soon</span></span></a>
         <a class="app cou" data-app="couple"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path class="heart" d="M60 58C46 46 34 38 34 26a13 13 0 0 1 26-3 13 13 0 0 1 26 3c0 12-12 20-26 32z" fill="#C2305F"/><path d="M16 120V84a21 21 0 0 1 42 0v36z" fill="#FF8D8D"/><g class="eyes"><g fill="#fff"><circle cx="30" cy="85" r="4.9"/><circle cx="44" cy="85" r="4.9"/></g><g class="pu" fill="#2B1840"><circle cx="30.8" cy="85.6" r="2.8"/><circle cx="44.8" cy="85.6" r="2.8"/></g></g><path d="M33.500 95q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/><path d="M63 120V91a19.500 19.500 0 0 1 39 0v29z" fill="#C98BBD"/><g class="eyes"><g fill="#fff"><circle cx="76" cy="92" r="4.6"/><circle cx="89" cy="92" r="4.6"/></g><g class="pu" fill="#2B1840"><circle cx="75.2" cy="92.6" r="2.6"/><circle cx="88.2" cy="92.6" r="2.6"/></g></g><path d="M79 101q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/></svg><b>Couple-App</b><p>Kalender, Listen und wichtige Tage für zwei. Ende-zu-Ende verschlüsselt.</p><span class="go"><i></i><span>Coming soon</span></span></a>
+        <a class="app fri" data-app="friends"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M35 120V55a25 25 0 0 1 50 0v65z" fill="#FF7A59"/><g class="eyes"><g fill="#fff"><circle cx="52" cy="54" r="5.6"/><circle cx="68" cy="54" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="53.5" cy="55.2" r="3.1"/><circle cx="69.5" cy="55.2" r="3.1"/></g></g><path d="M0 120V87a25 25 0 0 1 50 0v33z" fill="#2B1840"/><g class="eyes"><g fill="#fff"><circle cx="19" cy="87" r="5.6"/><circle cx="35" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="20.5" cy="88.2" r="3.1"/><circle cx="36.5" cy="88.2" r="3.1"/></g></g><path d="M70 120V87a25 25 0 0 1 50 0v33z" fill="#6B9BFF"/><g class="eyes"><g fill="#fff"><circle cx="84" cy="87" r="5.6"/><circle cx="100" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="82.5" cy="88.2" r="3.1"/><circle cx="98.5" cy="88.2" r="3.1"/></g></g></svg><b>Friends-App</b><p>Findet den Termin, an dem alle können. Mit Umfragen und geteilten Kosten.</p><span class="go"><i></i><span>Coming soon</span></span></a>
+        <a class="app rec" data-app="onrecord"><svg class="art" viewBox="-2 -1 104 104" aria-hidden="true"><g><mask id="ors1" maskUnits="userSpaceOnUse" x="-2.00" y="16.00" width="84.00" height="84.00"><rect x="-2.00" y="16.00" width="84.00" height="84.00" fill="#fff"/><g fill="none" stroke="#000"><path stroke-width="18.05" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="24.70" d="M76.29 73.44L49.64 89.04"/></g></mask><g mask="url(#ors1)"><path fill="#F6EEE4" fill-rule="evenodd" d="M0.00 58.00a40.00 40.00 0 1 0 80.00 0a40.00 40.00 0 1 0 -80.00 0ZM23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0Z"/><path fill="#FF9A6B" fill-rule="evenodd" d="M23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0ZM34.80 58.00a5.20 5.20 0 1 0 10.40 0a5.20 5.20 0 1 0 -10.40 0Z"/></g><g class="arm"><g fill="none" stroke="#F6EEE4" stroke-linejoin="round"><path stroke-width="9.50" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="16.15" d="M72.60 75.60L53.33 86.88"/></g><circle cx="89.00" cy="12.00" r="11.40" fill="#F6EEE4"/></g></g></svg><b><svg class="or-word" viewBox="0 0 444.31 92.50" role="img" aria-label="On Record"><path fill="none" stroke="currentColor" stroke-width="7.4" d="M3.70 65.00a23.30 23.30 0 1 0 46.60 0a23.30 23.30 0 1 0 -46.60 0Z"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M67.70 38V92M67.70 62.70a21 21 0 0 1 42 0V92"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M144.10 38V92M144.10 61.70a20 20 0 0 1 20 -20h1.5"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M172.30 65H218.90A23.30 23.30 0 1 0 213.45 79.98"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M272.92 80.59A23.30 23.30 0 1 1 272.92 49.41"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M287.80 65.00a23.30 23.30 0 1 0 46.60 0a23.30 23.30 0 1 0 -46.60 0Z"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M351.80 38V92M351.80 61.70a20 20 0 0 1 20 -20h1.5"/><mask id="orw" maskUnits="userSpaceOnUse" x="376.30" y="36.00" width="58.00" height="58.00"><rect x="376.30" y="36.00" width="58.00" height="58.00" fill="#fff"/><g fill="none" stroke="#000"><path stroke-width="11.25" d="M436.50 10.00V70.40L421.77 80.12"/><path stroke-width="16.03" d="M428.81 75.47L413.09 85.85"/></g></mask><g mask="url(#orw)"><path fill="currentColor" fill-rule="evenodd" d="M378.30 65.00a27.00 27.00 0 1 0 54.00 0a27.00 27.00 0 1 0 -54.00 0ZM385.59 65.00a19.71 19.71 0 1 0 39.42 0a19.71 19.71 0 1 0 -39.42 0ZM387.07 65.00a18.23 18.23 0 1 0 36.45 0a18.23 18.23 0 1 0 -36.45 0ZM394.50 65.00a10.80 10.80 0 1 0 21.60 0a10.80 10.80 0 1 0 -21.60 0Z"/><path fill="#FF9A6B" fill-rule="evenodd" d="M394.50 65.00a10.80 10.80 0 1 0 21.60 0a10.80 10.80 0 1 0 -21.60 0ZM402.87 65.00a2.43 2.43 0 1 0 4.86 0a2.43 2.43 0 1 0 -4.86 0Z"/></g><g class="arm"><g fill="none" stroke="currentColor" stroke-linejoin="round"><path stroke-width="5.62" d="M436.50 10.00V70.40L421.77 80.12"/><path stroke-width="10.40" d="M426.46 77.02L415.43 84.30"/></g><circle cx="436.50" cy="10.00" r="7.31" fill="currentColor"/></g></svg></b><p>Das Gästebuch, das zur Schallplatte wird. Für Hochzeit, Party und Geburtstag.</p><span class="go"><i></i><span>Coming soon</span></span></a>
         <a class="app wav" data-app="wavr"><svg class="art" viewBox="3 0 40 40" aria-hidden="true"><g class="bars" fill="#11100F"><rect x="6" y="16.0" width="2.4" height="8" rx="1.2"/><rect x="10" y="12.0" width="2.4" height="16" rx="1.2"/><rect x="14" y="7.0" width="2.4" height="26" rx="1.2"/><rect x="18" y="13.0" width="2.4" height="14" rx="1.2"/><rect x="22" y="5.0" width="2.4" height="30" rx="1.2"/><rect x="26" y="10.0" width="2.4" height="20" rx="1.2"/><rect x="30" y="15.0" width="2.4" height="10" rx="1.2"/><rect x="34" y="11.0" width="2.4" height="18" rx="1.2"/><rect x="38" y="17.0" width="2.4" height="6" rx="1.2"/></g></svg><b>WAVR</b><p>Tracks vorbereiten, Cues setzen, Energie lesen. Direkt im Browser.</p><span class="go"><i></i><span>Coming soon</span></span></a>
       </div>
     </div></div>
@@ -583,7 +577,7 @@ a.app[href]:active{transform:scale(.985)}
       <button class="tile" data-go="jalr" style="background:#060607;color:#EDEDE6;box-shadow:inset 0 0 0 1px #262626"><b style="letter-spacing:.06em">JΛLR</b><small>DJ · Techno</small><svg class="gl" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34 L20 7 L32 34" fill="none" stroke="#C8FF2E" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
       <button class="tile" data-go="hinoko" style="background:#110800;color:#FFFFF9;box-shadow:inset 0 0 0 1px rgba(255,255,249,.08)"><b style="font-family:var(--serif);font-weight:400;font-size:22px">hinoko<sup style="font-size:9px;font-family:var(--sans);vertical-align:top">®</sup></b><small>Specialty Coffee</small><span class="gl gl-t" lang="ja" aria-hidden="true" style="font-family:'Zen Old Mincho',serif;color:#E8503A">ヒ</span></button>
       <button class="tile" data-go="foto" style="background:#FBFAF7;color:#1F1C19"><b style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:24px;letter-spacing:0">Jamie's Lens</b><small>Fotografie</small><svg class="gl" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#B8955F" stroke-width="2" stroke-linejoin="round"><path d="M6 14.5a3 3 0 0 1 3-3h4.2l2.3-3.2h9l2.3 3.2H31a3 3 0 0 1 3 3V29a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><circle cx="20" cy="21.5" r="6.4"/><circle cx="20" cy="21.5" r="2.6" fill="#B8955F" stroke="none" opacity=".45"/><circle cx="29.4" cy="15.6" r="1.1" fill="#B8955F" stroke="none"/></svg></button>
-      <button class="tile" data-go="apps" style="background:#2A2238;color:#F6EEE4"><b>Apps</b><small>Selbst gebaut</small><span class="trio" aria-hidden="true"><span class="pad" style="background:#17131F"><svg class="art" viewBox="-2 -1 104 104" aria-hidden="true"><g><mask id="ors2" maskUnits="userSpaceOnUse" x="-2.00" y="16.00" width="84.00" height="84.00"><rect x="-2.00" y="16.00" width="84.00" height="84.00" fill="#fff"/><g fill="none" stroke="#000"><path stroke-width="18.05" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="24.70" d="M76.29 73.44L49.64 89.04"/></g></mask><g mask="url(#ors2)"><path fill="#F6EEE4" fill-rule="evenodd" d="M0.00 58.00a40.00 40.00 0 1 0 80.00 0a40.00 40.00 0 1 0 -80.00 0ZM23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0Z"/><path fill="#FF9A6B" fill-rule="evenodd" d="M23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0ZM34.80 58.00a5.20 5.20 0 1 0 10.40 0a5.20 5.20 0 1 0 -10.40 0Z"/></g><g class="arm"><g fill="none" stroke="#F6EEE4" stroke-linejoin="round"><path stroke-width="9.50" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="16.15" d="M72.60 75.60L53.33 86.88"/></g><circle cx="89.00" cy="12.00" r="11.40" fill="#F6EEE4"/></g></g></svg></span><span style="background:#FFCB2E"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M35 120V55a25 25 0 0 1 50 0v65z" fill="#FF7A59"/><g class="eyes"><g fill="#fff"><circle cx="52" cy="54" r="5.6"/><circle cx="68" cy="54" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="53.5" cy="55.2" r="3.1"/><circle cx="69.5" cy="55.2" r="3.1"/></g></g><path d="M0 120V87a25 25 0 0 1 50 0v33z" fill="#2B1840"/><g class="eyes"><g fill="#fff"><circle cx="19" cy="87" r="5.6"/><circle cx="35" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="20.5" cy="88.2" r="3.1"/><circle cx="36.5" cy="88.2" r="3.1"/></g></g><path d="M70 120V87a25 25 0 0 1 50 0v33z" fill="#6B9BFF"/><g class="eyes"><g fill="#fff"><circle cx="84" cy="87" r="5.6"/><circle cx="100" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="82.5" cy="88.2" r="3.1"/><circle cx="98.5" cy="88.2" r="3.1"/></g></g></svg></span><span style="background:#FBC3CF"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path class="heart" d="M60 58C46 46 34 38 34 26a13 13 0 0 1 26-3 13 13 0 0 1 26 3c0 12-12 20-26 32z" fill="#C2305F"/><path d="M16 120V84a21 21 0 0 1 42 0v36z" fill="#FF8D8D"/><g class="eyes"><g fill="#fff"><circle cx="30" cy="85" r="4.9"/><circle cx="44" cy="85" r="4.9"/></g><g class="pu" fill="#2B1840"><circle cx="30.8" cy="85.6" r="2.8"/><circle cx="44.8" cy="85.6" r="2.8"/></g></g><path d="M33.500 95q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/><path d="M63 120V91a19.500 19.500 0 0 1 39 0v29z" fill="#C98BBD"/><g class="eyes"><g fill="#fff"><circle cx="76" cy="92" r="4.6"/><circle cx="89" cy="92" r="4.6"/></g><g class="pu" fill="#2B1840"><circle cx="75.2" cy="92.6" r="2.6"/><circle cx="88.2" cy="92.6" r="2.6"/></g></g><path d="M79 101q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/></svg></span><span style="background:linear-gradient(135deg,#F0443A,#FFB224)"><svg class="art" viewBox="3 0 40 40" aria-hidden="true"><g class="bars" fill="#11100F"><rect x="6" y="16.0" width="2.4" height="8" rx="1.2"/><rect x="10" y="12.0" width="2.4" height="16" rx="1.2"/><rect x="14" y="7.0" width="2.4" height="26" rx="1.2"/><rect x="18" y="13.0" width="2.4" height="14" rx="1.2"/><rect x="22" y="5.0" width="2.4" height="30" rx="1.2"/><rect x="26" y="10.0" width="2.4" height="20" rx="1.2"/><rect x="30" y="15.0" width="2.4" height="10" rx="1.2"/><rect x="34" y="11.0" width="2.4" height="18" rx="1.2"/><rect x="38" y="17.0" width="2.4" height="6" rx="1.2"/></g></svg></span></span></button>
+      <button class="tile" data-go="apps" style="background:#2A2238;color:#F6EEE4"><b>Apps</b><small>Selbst gebaut</small><span class="trio" aria-hidden="true"><span style="background:#FBC3CF"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path class="heart" d="M60 58C46 46 34 38 34 26a13 13 0 0 1 26-3 13 13 0 0 1 26 3c0 12-12 20-26 32z" fill="#C2305F"/><path d="M16 120V84a21 21 0 0 1 42 0v36z" fill="#FF8D8D"/><g class="eyes"><g fill="#fff"><circle cx="30" cy="85" r="4.9"/><circle cx="44" cy="85" r="4.9"/></g><g class="pu" fill="#2B1840"><circle cx="30.8" cy="85.6" r="2.8"/><circle cx="44.8" cy="85.6" r="2.8"/></g></g><path d="M33.500 95q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/><path d="M63 120V91a19.500 19.500 0 0 1 39 0v29z" fill="#C98BBD"/><g class="eyes"><g fill="#fff"><circle cx="76" cy="92" r="4.6"/><circle cx="89" cy="92" r="4.6"/></g><g class="pu" fill="#2B1840"><circle cx="75.2" cy="92.6" r="2.6"/><circle cx="88.2" cy="92.6" r="2.6"/></g></g><path d="M79 101q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/></svg></span><span style="background:#FFCB2E"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M35 120V55a25 25 0 0 1 50 0v65z" fill="#FF7A59"/><g class="eyes"><g fill="#fff"><circle cx="52" cy="54" r="5.6"/><circle cx="68" cy="54" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="53.5" cy="55.2" r="3.1"/><circle cx="69.5" cy="55.2" r="3.1"/></g></g><path d="M0 120V87a25 25 0 0 1 50 0v33z" fill="#2B1840"/><g class="eyes"><g fill="#fff"><circle cx="19" cy="87" r="5.6"/><circle cx="35" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="20.5" cy="88.2" r="3.1"/><circle cx="36.5" cy="88.2" r="3.1"/></g></g><path d="M70 120V87a25 25 0 0 1 50 0v33z" fill="#6B9BFF"/><g class="eyes"><g fill="#fff"><circle cx="84" cy="87" r="5.6"/><circle cx="100" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="82.5" cy="88.2" r="3.1"/><circle cx="98.5" cy="88.2" r="3.1"/></g></g></svg></span><span class="pad" style="background:#17131F"><svg class="art" viewBox="-2 -1 104 104" aria-hidden="true"><g><mask id="ors2" maskUnits="userSpaceOnUse" x="-2.00" y="16.00" width="84.00" height="84.00"><rect x="-2.00" y="16.00" width="84.00" height="84.00" fill="#fff"/><g fill="none" stroke="#000"><path stroke-width="18.05" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="24.70" d="M76.29 73.44L49.64 89.04"/></g></mask><g mask="url(#ors2)"><path fill="#F6EEE4" fill-rule="evenodd" d="M0.00 58.00a40.00 40.00 0 1 0 80.00 0a40.00 40.00 0 1 0 -80.00 0ZM23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0Z"/><path fill="#FF9A6B" fill-rule="evenodd" d="M23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0ZM34.80 58.00a5.20 5.20 0 1 0 10.40 0a5.20 5.20 0 1 0 -10.40 0Z"/></g><g class="arm"><g fill="none" stroke="#F6EEE4" stroke-linejoin="round"><path stroke-width="9.50" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="16.15" d="M72.60 75.60L53.33 86.88"/></g><circle cx="89.00" cy="12.00" r="11.40" fill="#F6EEE4"/></g></g></svg></span><span style="background:linear-gradient(135deg,#F0443A,#FFB224)"><svg class="art" viewBox="3 0 40 40" aria-hidden="true"><g class="bars" fill="#11100F"><rect x="6" y="16.0" width="2.4" height="8" rx="1.2"/><rect x="10" y="12.0" width="2.4" height="16" rx="1.2"/><rect x="14" y="7.0" width="2.4" height="26" rx="1.2"/><rect x="18" y="13.0" width="2.4" height="14" rx="1.2"/><rect x="22" y="5.0" width="2.4" height="30" rx="1.2"/><rect x="26" y="10.0" width="2.4" height="20" rx="1.2"/><rect x="30" y="15.0" width="2.4" height="10" rx="1.2"/><rect x="34" y="11.0" width="2.4" height="18" rx="1.2"/><rect x="38" y="17.0" width="2.4" height="6" rx="1.2"/></g></svg></span></span></button>
     </div>
     <h4>Alle Kanäle</h4>
     <div class="acc" id="accList"></div>
@@ -608,7 +602,16 @@ a.app[href]:active{transform:scale(.985)}
    ═══════════════════════════════════════════════ */
 const CONFIG = {
   jalr:   { instagram: "https://instagram.com/jamieriedel", soundcloud: "https://on.soundcloud.com/tYzQtxrBnJP6XV4FUr" },   // z. B. "https://instagram.com/jalr.techno"
-  hinoko: { instagram: "https://instagram.com/hinoko.coffee" },                   // z. B. "https://instagram.com/hinoko.coffee"
+  hinoko: {
+    instagram: "https://instagram.com/hinoko.coffee",
+    // live: true = "Jetzt lieferbar". Sonst steht dort der Text aus "soon".
+    blends: [
+      { id: "winterruhe",  name: "Winterruhe",  kanji: "冬", months: [12, 1, 2],  live: true,  de: "Winterblend",   en: "Winter blend", c: ["#212E3F", "#5B83BB", "#D3E5F4"] },
+      { id: "bluetezeit",  name: "Blütezeit",   kanji: "春", months: [3, 4, 5],   live: false, soon: "2027", de: "Frühlingsblend", en: "Spring blend", c: ["#502622", "#EFADAF", "#FCE5E7"] },
+      { id: "sonnenglanz", name: "Sonnenglanz", kanji: "夏", months: [6, 7, 8],   live: false, soon: "2027", de: "Sommerblend",   en: "Summer blend", c: ["#AC4228", "#E8A36E", "#F5E4B6"] },
+      { id: "goldstaub",   name: "Goldstaub",   kanji: "秋", months: [9, 10, 11], live: true,  de: "Herbstblend",   en: "Autumn blend", c: ["#603829", "#C1623F", "#EA9770"] },
+    ],
+  },                   // z. B. "https://instagram.com/hinoko.coffee"
   // Apps: Link eintragen = Knopf "App öffnen". Leer = "Coming soon".
   // On Record: https://getonrecord.de/ · Couple-App: https://couple-app.jamie-lee-riedel.workers.dev/
   apps: { onrecord: "", friends: "https://jamieriedel.github.io/lange-leitung/", couple: "", wavr: "" },
@@ -654,12 +657,7 @@ const ACCOUNTS = [
         "Booking anfragen": "Booking request", "Datum, Location, Vibe": "Date, venue, vibe",
     "Sets & Mixe hören": "Listen to sets & mixes",
     "Dein": "Your", "Funke": "spark", "dein Moment": "your moment",
-    "Specialty Coffee, inspiriert vom Geschmack der vier Jahreszeiten. Für alle, die den Moment schätzen.":
-      "Specialty coffee inspired by the taste of the four seasons. For everyone who values the moment.",
-    "Vier Jahreszeiten": "Four seasons",
-    "Herbst": "Autumn", "Frühling": "Spring", "Sommer": "Summer", "Lieferbar": "Available", "Jetzt": "Now",
-    "Zum Shop": "Visit the shop", "hinoko.coffee": "hinoko.coffee · ships within Germany",
-    "Geschenkset": "Gift set", "Kaffee, Becher & Journal": "Coffee, mug & journal",
+    "Ein Blend für jede Jahreszeit.": "One blend for every season.", "Alle Blends": "All blends",
     "Jamie's Lens · Fotografie": "Jamie's Lens · Photography",
     "Momente,": "Moments", "die": "that", "bleiben": "stay",
     "Hochzeiten, Portraits, Events.": "Weddings, portraits, events.",
@@ -700,10 +698,6 @@ const ACCOUNTS = [
   const wanted = (new URLSearchParams(location.search).get("lang") || saved || (navigator.language || "de")).slice(0, 2).toLowerCase();
   setLang(wanted === "de" ? "de" : "en");
   $("#langBtn").addEventListener("click", () => setLang(lang === "de" ? "en" : "de", true));
-
-  // Aktueller Blend nach Jahreszeit
-  const m = new Date().getMonth() + 1;
-  $$(".blend").forEach((b) => b.dataset.m.split(",").map(Number).includes(m) && b.classList.add("is-now"));
 
   // ── Tageszeit: Begrüßung + Reihenfolge ──
   // Morgens steht hinoko vorn, sonst JΛLR
@@ -842,37 +836,61 @@ const ACCOUNTS = [
     if (Math.floor(t / BEAT) % 16 === 15 && ph < .12) { jx.fillStyle = "rgba(237,237,230,.05)"; jx.fillRect(0, 0, jw, jh); }
   }, jSetup);
 
-  // hinoko: Funken (火の粉) steigen auf
-  const sc = $("#fxSpark"); let sx, sw, sh; let sparks = [];
-  const sSetup = () => { [sx, sw, sh] = sizeCanvas(sc); sparks = Array.from({ length: 46 }, () => mk(true)); };
-  const mk = (any) => ({ x: Math.random() * sw, y: any ? Math.random() * sh : sh + 10, r: .6 + Math.random() * 1.8, v: 12 + Math.random() * 30, w: Math.random() * 6.28, a: .25 + Math.random() * .6 });
-  let last = 0;
+  // hinoko: Blend wählen – Sonne, Farben, Teilchen und Link ziehen mit
+  const BL = CONFIG.hinoko.blends, month = new Date().getMonth() + 1;
+  const hk = $("#hinoko"), sun = $("#sun"), pick = $("#pick"), now = Math.max(0, BL.findIndex((b) => b.months.includes(month)));
+  let bi = now;
+  const order = BL.map((_, k) => (now + k) % BL.length);   // aktuelle Jahreszeit steht vorn
+  pick.innerHTML = order.map((k) => `<button type="button" data-b="${k}" aria-label="${BL[k].name}"><i lang="ja" aria-hidden="true">${BL[k].kanji}</i><b>${BL[k].name}</b></button>`).join("");
+  const paintBlend = () => {
+    const b = BL[bi], en = lang === "en";
+    b.c.forEach((c, k) => hk.style.setProperty(`--h${k + 1}`, c));
+    $("span", sun).textContent = b.kanji;
+    sun.setAttribute("aria-label", `${b.name}. ${en ? "Next blend" : "Nächster Blend"}`);
+    $$("button", pick).forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.b === bi)));
+    const l = $("#blendLink"); l.href = "https://hinoko.coffee/products/" + b.id;
+    $("b", l).textContent = en ? `Discover ${b.name}` : `${b.name} entdecken`;
+    $("small", l).textContent = `${en ? b.en : b.de} · ${b.live ? (en ? "available now" : "jetzt lieferbar") : (en ? "coming " : "kommt ") + b.soon}`;
+  };
+  const setBlend = (k) => {
+    if (k === bi) return; bi = k; paintBlend(); parts = []; if (reduce) return sparkFx.start();
+    sun.animate([{ transform: "scale(.9)" }, { transform: "scale(1.04)", offset: .55 }, { transform: "none" }], { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)" });
+    $("span", sun).animate([{ opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(0)" }], { duration: 600, easing: "ease-out" });
+  };
+  pick.addEventListener("click", (e) => { const x = e.target.closest("[data-b]"); if (x) setBlend(+x.dataset.b); });
+  sun.addEventListener("click", () => setBlend((bi + 1) % BL.length));
+  // Winter: Schnee · Frühling: Blütenblätter · Sommer: Lichtpunkte · Herbst: Funken (火の粉)
+  const KIND = { winterruhe: ["211,229,244", 1, 46], bluetezeit: ["252,205,212", 1, 26], sonnenglanz: ["245,228,182", -1, 40], goldstaub: ["255,170,110", -1, 54] };
+  const sc = $("#fxSpark"); let sx, sw, sh, parts = [], last = 0;
+  const sSetup = () => { [sx, sw, sh] = sizeCanvas(sc); parts = []; };
   const sparkFx = loop((t) => {
     if (!sx) sSetup();
-    const dt = Math.min(.05, t - last); last = t;
+    const id = BL[bi].id, [rgb, dir, n] = KIND[id], H = sh * .7;
+    const mk = (any) => ({ x: Math.random() * sw, y: any ? Math.random() * H : dir > 0 ? -12 : H, r: .8 + Math.random() * 1.8, v: 12 + Math.random() * 26, w: Math.random() * 6.28, a: .3 + Math.random() * .6 });
+    if (!parts.length) parts = Array.from({ length: n }, () => mk(true));
+    const dt = Math.max(0, Math.min(.05, t - last)); last = t;
     sx.clearRect(0, 0, sw, sh);
-    sx.globalCompositeOperation = "lighter";
-    for (const p of sparks) {
-      p.y -= p.v * dt; p.x += Math.sin(t * 1.3 + p.w) * .25;
-      if (p.y < -10) Object.assign(p, mk(false));
-      const fade = Math.min(1, p.y / sh * 1.4) * p.a * (.75 + .25 * Math.sin(t * 6 + p.w));
-      const g = sx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
-      g.addColorStop(0, `rgba(255,190,140,${fade})`); g.addColorStop(.3, `rgba(232,80,58,${fade * .55})`); g.addColorStop(1, "rgba(232,80,58,0)");
-      sx.fillStyle = g; sx.beginPath(); sx.arc(p.x, p.y, p.r * 5, 0, 6.28); sx.fill();
+    for (const p of parts) {
+      p.y += dir * p.v * dt; p.x += Math.sin(t * 1.1 + p.w) * (id === "bluetezeit" ? .5 : .22);
+      if (p.y > H + 2 || p.y < -14) Object.assign(p, mk(false));
+      if (id === "bluetezeit") {
+        sx.save(); sx.translate(p.x, p.y); sx.rotate(p.w + t * .7); sx.scale(1, .45 + .4 * Math.abs(Math.sin(t + p.w)));
+        sx.fillStyle = `rgba(${rgb},${p.a * .85})`; sx.beginPath(); sx.ellipse(0, 0, p.r * 2.6, p.r * 1.7, 0, 0, 6.28); sx.fill(); sx.restore(); continue;
+      }
+      const a = p.a * (dir > 0 ? .85 : .7 + .3 * Math.sin(t * 5 + p.w)), R = p.r * (dir > 0 ? 2 : 4);
+      const g = sx.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);
+      g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(.4, `rgba(${rgb},${a * .45})`); g.addColorStop(1, `rgba(${rgb},0)`);
+      sx.fillStyle = g; sx.beginPath(); sx.arc(p.x, p.y, R, 0, 6.28); sx.fill();
     }
-    sx.globalCompositeOperation = "source-over";
-    // warmer Glutschein von unten
-    const gl = sx.createLinearGradient(0, sh, 0, sh * .55);
-    gl.addColorStop(0, "rgba(232,80,58,.16)"); gl.addColorStop(1, "rgba(232,80,58,0)");
-    sx.fillStyle = gl; sx.fillRect(0, sh * .55, sw, sh * .45);
   }, sSetup);
+  paintBlend();
 
   const FX = { jalr: jalrFx, hinoko: sparkFx };
 
   // Start
   const startAt = Math.max(0, cards.findIndex((c) => "#" + c.id === (location.hash === "#wavr" ? "#apps" : location.hash)));
   requestAnimationFrame(() => { go(startAt, false); idx = -1; setActive(startAt); });
-  afterLang = movePill;
+  afterLang = () => { movePill(); paintBlend(); };
   $("#edgePrev").addEventListener("click", () => go(idx - 1));
   $("#edgeNext").addEventListener("click", () => go(idx + 1));
   // Einmal pro Besuch kurz antäuschen, solange noch niemand gewischt hat
