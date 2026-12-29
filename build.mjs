@@ -432,6 +432,7 @@ function sectionTestimonials() {
         <figcaption class="bubble-author"><span class="bubble-name">${esc(t.name)}</span><span class="bubble-event">${esc(t.event)}</span></figcaption>
       </figure>`).join('\n      ')}
     </div>
+    <p class="voices-note">Alle Stimmen stammen von Menschen, die ich fotografiert habe. Sie haben sie mir persönlich geschickt und der Veröffentlichung zugestimmt.</p>
   </div>
 </section>`;
 }
