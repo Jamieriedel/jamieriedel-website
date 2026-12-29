@@ -242,14 +242,14 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 @media (max-height:700px){#hinoko .sol{min-height:118px;margin-bottom:14px}#hinoko .lead{display:none}}
 
 /* ═════ 3 · Fotografie ═════ */
-#foto{background:#1F1C19;color:#FBFAF7;font-family:"Cormorant Garamond",Georgia,serif;
+#foto{background:#100E0C;color:#FBFAF7;font-family:"Cormorant Garamond",Georgia,serif;
   --lk-bg:rgba(251,250,247,.08);--lk-line:rgba(251,250,247,.16);--lk-hover:rgba(251,250,247,.14);--pri-bg:#FBFAF7;--pri-fg:#1F1C19}
 #foto .lk,#foto .kicker,#foto .chips{font-family:"DM Sans",system-ui,sans-serif}
 #foto .lk b{font-weight:500}
 #foto .photo{position:absolute;inset:0;z-index:-2;overflow:hidden}
-#foto .photo img{width:100%;height:68%;object-fit:cover;object-position:50% 22%;transform:scale(1.08);transition:transform 9s ease-out}
+#foto .photo img{width:100%;height:68%;object-fit:cover;object-position:50% 22%;filter:brightness(.84);transform:scale(1.08);transition:transform 9s ease-out}
 #foto.on .photo img{transform:scale(1)}
-#foto .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(31,28,25,.4) 0%,rgba(31,28,25,0) 18%,rgba(31,28,25,.35) 32%,rgba(31,28,25,.88) 46%,#1F1C19 60%)}
+#foto .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,14,12,.4) 0%,rgba(16,14,12,0) 18%,rgba(16,14,12,.35) 32%,rgba(16,14,12,.88) 46%,#100E0C 60%)}
 .vf{position:absolute;z-index:-1;inset:calc(var(--top) + 8px) 18px auto;height:24%;pointer-events:none}
 .vf i{position:absolute;width:22px;height:22px;border-color:rgba(251,250,247,.75);border-style:solid;border-width:0}
 .vf i:nth-child(1){left:0;top:0;border-left-width:1.5px;border-top-width:1.5px}
@@ -262,7 +262,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 .vf .rec{position:absolute;left:30px;top:4px;font:500 10.5px/1 "DM Sans",sans-serif;letter-spacing:.16em;display:flex;gap:7px;align-items:center;opacity:.85}
 .vf .rec::before{content:"";width:6px;height:6px;border-radius:50%;background:#C8A97E}
 #foto .kicker{text-shadow:0 1px 12px rgba(0,0,0,.5)}
-#foto h2,#foto .lead{text-shadow:0 2px 24px rgba(31,28,25,.55)}
+#foto h2,#foto .lead{text-shadow:0 2px 24px rgba(16,14,12,.55)}
 #foto h2{font-weight:300;font-size:clamp(44px,12.5vw,70px);line-height:.95;letter-spacing:-.01em;margin-top:14px}
 #foto h2 em{font-style:italic;color:#E2CBA6}
 #foto .lead{font-size:19px;line-height:1.45;opacity:.9}
@@ -308,10 +308,6 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 @keyframes bar{from{transform:none}to{transform:scaleY(.55)}}
 @keyframes look{0%,40%,100%{transform:none}48%,72%{transform:translateX(-2.200px)}80%{transform:none}}
 @keyframes hb{0%,40%,100%{transform:none}15%{transform:scale(1.09)}28%{transform:scale(1.02)}}
-.trio{position:absolute;right:12px;bottom:12px;display:flex;gap:5px}
-.trio .pad{padding:4px}
-.trio span{width:30px;height:30px;border-radius:9px;overflow:hidden;display:block}
-.trio svg,.chip .art{width:100%;height:100%;display:block}
 
 /* ═════ 5 · Kontakt ═════ */
 #kontakt{background:#EDE7DF;color:#1A1613;
@@ -362,28 +358,57 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 .inst .ask[hidden]{display:none}
 
 /* ═════ Übersicht ═════ */
-.sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;visibility:hidden}
+.sheet{position:fixed;inset:0 0 calc(-1*var(--gap,0px));z-index:40;display:flex;align-items:flex-end;justify-content:center;visibility:hidden}
 .sheet.open{visibility:visible}
 .sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .35s}
 .sheet.open .bd{opacity:1}
-.panel{position:relative;width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;border-radius:26px 26px 0 0;background:#151311;color:#F1ECE4;
-  padding:10px 18px calc(env(safe-area-inset-bottom) + 24px);transform:translateY(100%);transition:transform .45s var(--ease)}
+.panel{position:relative;width:100%;max-width:560px;max-height:calc(90dvh + var(--gap,0px));overscroll-behavior:contain;overflow-y:auto;border-radius:26px 26px 0 0;background:#151311;color:#F1ECE4;
+  padding:10px 16px calc(env(safe-area-inset-bottom) + 20px + var(--gap,0px));transform:translateY(100%);transition:transform .45s var(--ease)}
 .sheet.open .panel{transform:none}
 .grab{width:40px;height:4px;border-radius:4px;background:rgba(241,236,228,.25);margin:0 auto 14px}
-.panel h4{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;opacity:.55;margin:18px 2px 10px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tile{position:relative;height:118px;border-radius:18px;padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;gap:5px;overflow:hidden}
-.tile b{font-size:19px;font-weight:500;letter-spacing:-.01em;line-height:1.1}
-.tile small{font-size:12px;opacity:.72}
-.tile .gl{position:absolute;right:14px;bottom:12px;width:40px;height:40px}
-.tile .gl-t{width:auto;height:auto;font-size:44px;line-height:1;bottom:8px}
-.tile:active{transform:scale(.98)}
-.tile{transition:transform .25s var(--ease)}
-.acc{display:flex;flex-direction:column;border-top:1px solid rgba(241,236,228,.1)}
-.acc a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px;border-bottom:1px solid rgba(241,236,228,.1);font-size:15px}
-.acc a small{opacity:.5;font-size:12.5px;white-space:nowrap}
-.acc a span{white-space:nowrap}
-.acc a i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:10px}
+.panel h4{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;opacity:.6;margin:22px 2px 10px}
+#sheet h3{font-weight:500;font-size:25px;letter-spacing:-.025em;line-height:1.15;margin:8px 48px 18px 2px}
+#sheet h3 em{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;font-size:1.06em}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+/* Jede Kachel ist eine kleine Bühne ihrer Karte: Motiv oben, Name unten links */
+.tile{position:relative;isolation:isolate;height:158px;border-radius:22px;padding:15px 16px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;overflow:hidden;color:#F6F2EA;transition:transform .25s var(--ease)}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);pointer-events:none}
+.tile:active{transform:scale(.97)}
+.tile b{font-size:21px;font-weight:500;letter-spacing:-.01em;line-height:1.1}
+.tile small{font-size:12.5px;opacity:.78}
+.tile>svg,.tile>span,.tile>img{z-index:-1}
+.t-jalr{background:radial-gradient(90% 80% at 78% 18%,rgba(200,255,46,.2),transparent 70%),#060607}
+.t-jalr b{letter-spacing:.07em}
+.t-jalr .lam{position:absolute;right:14px;top:14px;width:76px;height:76px;filter:drop-shadow(0 0 14px rgba(200,255,46,.45))}
+.eq{position:absolute;left:0;right:0;bottom:0;height:56%;display:flex;align-items:flex-end;gap:3px;padding:0 10px;opacity:.14}
+.eq i{flex:1;height:var(--h);background:#C8FF2E;border-radius:2px 2px 0 0;transform-origin:bottom}
+.sheet.open .eq i{animation:bar .9375s var(--d) ease-in-out infinite alternate}
+.t-hin{background:radial-gradient(120% 100% at 74% 22%,color-mix(in srgb,var(--h1) 92%,#110800),#110800 82%)}
+.t-hin b{font-family:var(--serif);font-weight:400;font-size:24px}
+.t-hin sup{font:400 9px/1 var(--sans);vertical-align:top;margin-left:1px;opacity:.75}
+.moon{position:absolute;right:14px;top:14px;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font:400 46px/1 "Zen Old Mincho",serif;color:var(--h1);background:radial-gradient(circle at 36% 28%,var(--h3),color-mix(in srgb,var(--h3) 45%,var(--h2)) 48%,var(--h2));box-shadow:0 0 38px -4px color-mix(in srgb,var(--h2) 80%,transparent)}
+.t-foto{background:#0E0C0A}
+.t-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 16%;filter:brightness(.74) saturate(.92)}
+.t-foto::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,12,10,.1) 25%,rgba(14,12,10,.62) 62%,#0E0C0A 96%)}
+.t-foto>img{z-index:-2}
+.t-foto b{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;letter-spacing:0;line-height:1}
+.t-foto small{color:#E2CBA6;opacity:1}
+.cr{position:absolute;right:14px;top:14px;width:16px;height:16px;border:solid #E2CBA6;border-width:1.5px 1.5px 0 0;opacity:.9}
+.t-apps{background:radial-gradient(110% 90% at 80% 10%,#46346B,transparent 72%),#171222}
+.trio{position:absolute;right:14px;top:14px;display:grid;grid-template-columns:36px 36px;gap:6px}
+.trio>span{width:36px;height:36px;border-radius:11px;overflow:hidden;display:block}
+.trio .pad{padding:5px}
+.trio svg,.chip .art{width:100%;height:100%;display:block}
+.acc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.acc a{min-width:0;display:flex;flex-direction:column;padding:12px 12px 11px;border-radius:18px;background:rgba(241,236,228,.05);box-shadow:inset 0 0 0 1px rgba(241,236,228,.07);transition:background .2s}
+.acc a:active{background:rgba(241,236,228,.11)}
+.acc svg{width:21px;height:21px;margin-bottom:11px}
+.acc b{font-size:14px;font-weight:500;line-height:1.2}
+.acc small{font-size:11.5px;opacity:.64;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:350px){.acc a{padding:11px 9px 10px}.acc b{font-size:12.5px}.acc small{font-size:10.5px}.t-foto b{font-size:22px}}
+@media (prefers-reduced-motion:no-preference){#sheet .tile,#sheet .acc a{opacity:0}}
+#sheet.open .tile,#sheet.open .acc a{animation:pop .5s calc(.08s + var(--i,0)*.035s) var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .close{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;background:rgba(241,236,228,.08);display:grid;place-items:center;font-size:18px}
 
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translate(-50%,20px);z-index:50;background:#F1ECE4;color:#0B0A09;font-size:13px;font-weight:500;padding:10px 16px;border-radius:999px;opacity:0;transition:.35s var(--ease);pointer-events:none}
@@ -432,7 +457,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
       <nav class="idx rv" aria-label="Projekte">
         <button data-go="jalr"><span class="chip" style="background:#060607;box-shadow:inset 0 0 0 1px rgba(237,237,230,.14)"><svg class="gl" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34 L20 7 L32 34" fill="none" stroke="#C8FF2E" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/></svg></span><span class="t">JΛLR<small>Hard Techno · Bounce · Groove · Schranz</small></span><span class="ar" aria-hidden="true">→</span></button>
         <button data-go="hinoko"><span class="chip" style="background:#110800"><img src="hinoko-logo.png" alt="" width="44" height="44"></span></span><span class="t">hinoko®<small>Specialty Coffee, vier Jahreszeiten</small></span><span class="ar" aria-hidden="true">→</span></button>
-        <button data-go="foto"><span class="chip" style="background:#FBFAF7"><svg class="gl" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#B8955F" stroke-width="2" stroke-linejoin="round"><path d="M6 14.5a3 3 0 0 1 3-3h4.2l2.3-3.2h9l2.3 3.2H31a3 3 0 0 1 3 3V29a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><circle cx="20" cy="21.5" r="6.4"/><circle cx="20" cy="21.5" r="2.6" fill="#B8955F" stroke="none" opacity=".45"/><circle cx="29.4" cy="15.6" r="1.1" fill="#B8955F" stroke="none"/></svg></span><span class="t">Jamie's Lens<small>Hochzeiten &amp; Portraits in NRW</small></span><span class="ar" aria-hidden="true">→</span></button>
+        <button data-go="foto"><span class="chip" style="background:#1A1613"><svg class="gl" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#E2CBA6" stroke-width="2" stroke-linejoin="round"><path d="M6 14.5a3 3 0 0 1 3-3h4.2l2.3-3.2h9l2.3 3.2H31a3 3 0 0 1 3 3V29a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><circle cx="20" cy="21.5" r="6.4"/><circle cx="20" cy="21.5" r="2.6" fill="#E2CBA6" stroke="none" opacity=".45"/><circle cx="29.4" cy="15.6" r="1.1" fill="#E2CBA6" stroke="none"/></svg></span><span class="t">Jamie's Lens<small>Hochzeiten &amp; Portraits in NRW</small></span><span class="ar" aria-hidden="true">→</span></button>
         <button data-go="apps"><span class="chip" style="background:#FFCB2E"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M35 120V55a25 25 0 0 1 50 0v65z" fill="#FF7A59"/><g class="eyes"><g fill="#fff"><circle cx="52" cy="54" r="5.6"/><circle cx="68" cy="54" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="53.5" cy="55.2" r="3.1"/><circle cx="69.5" cy="55.2" r="3.1"/></g></g><path d="M0 120V87a25 25 0 0 1 50 0v33z" fill="#2B1840"/><g class="eyes"><g fill="#fff"><circle cx="19" cy="87" r="5.6"/><circle cx="35" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="20.5" cy="88.2" r="3.1"/><circle cx="36.5" cy="88.2" r="3.1"/></g></g><path d="M70 120V87a25 25 0 0 1 50 0v33z" fill="#6B9BFF"/><g class="eyes"><g fill="#fff"><circle cx="84" cy="87" r="5.6"/><circle cx="100" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="82.5" cy="88.2" r="3.1"/><circle cx="98.5" cy="88.2" r="3.1"/></g></g></svg></span><span class="t">Apps<small>Couple · Friends · On Record · WAVR</small></span><span class="ar" aria-hidden="true">→</span></button>
       </nav>
     </div></div>
@@ -495,7 +520,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
   </section>
 
   <!-- ═════════ 3 · Fotografie ═════════ -->
-  <section class="card" id="foto" data-ui="#1F1C19,#FBFAF7,#C8A97E" aria-label="Jamie's Lens Fotografie">
+  <section class="card" id="foto" data-ui="#100E0C,#FBFAF7,#C8A97E" aria-label="Jamie's Lens Fotografie">
     <div class="photo" aria-hidden="true">
       <img src="/images/r/hero-960.webp" srcset="/images/r/hero-640.webp 640w, /images/r/hero-960.webp 960w, /images/r/hero-1280.webp 1280w, /images/r/hero-1920.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async">
     </div>
@@ -604,12 +629,12 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
   <div class="panel">
     <div class="grab"></div>
     <button class="close" data-close aria-label="Schließen">×</button>
-    <h4>Projekte</h4>
+    <h3>Alles auf einen <em>Blick</em></h3>
     <div class="tiles">
-      <button class="tile" data-go="jalr" style="background:#060607;color:#EDEDE6;box-shadow:inset 0 0 0 1px #262626"><b style="letter-spacing:.06em">JΛLR</b><small>DJ · Techno</small><svg class="gl" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34 L20 7 L32 34" fill="none" stroke="#C8FF2E" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
-      <button class="tile" data-go="hinoko" style="background:#110800;color:#FFFFF9;box-shadow:inset 0 0 0 1px rgba(255,255,249,.08)"><b style="font-family:var(--serif);font-weight:400;font-size:22px">hinoko<sup style="font-size:9px;font-family:var(--sans);vertical-align:top">®</sup></b><small>Specialty Coffee</small><span class="gl gl-t" lang="ja" aria-hidden="true" style="font-family:'Zen Old Mincho',serif;color:#E8503A">ヒ</span></button>
-      <button class="tile" data-go="foto" style="background:#FBFAF7;color:#1F1C19"><b style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:24px;letter-spacing:0">Jamie's Lens</b><small>Fotografie</small><svg class="gl" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#B8955F" stroke-width="2" stroke-linejoin="round"><path d="M6 14.5a3 3 0 0 1 3-3h4.2l2.3-3.2h9l2.3 3.2H31a3 3 0 0 1 3 3V29a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><circle cx="20" cy="21.5" r="6.4"/><circle cx="20" cy="21.5" r="2.6" fill="#B8955F" stroke="none" opacity=".45"/><circle cx="29.4" cy="15.6" r="1.1" fill="#B8955F" stroke="none"/></svg></button>
-      <button class="tile" data-go="apps" style="background:#2A2238;color:#F6EEE4"><b>Apps</b><small>Selbst gebaut</small><span class="trio" aria-hidden="true"><span style="background:#FBC3CF"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path class="heart" d="M60 58C46 46 34 38 34 26a13 13 0 0 1 26-3 13 13 0 0 1 26 3c0 12-12 20-26 32z" fill="#C2305F"/><path d="M16 120V84a21 21 0 0 1 42 0v36z" fill="#FF8D8D"/><g class="eyes"><g fill="#fff"><circle cx="30" cy="85" r="4.9"/><circle cx="44" cy="85" r="4.9"/></g><g class="pu" fill="#2B1840"><circle cx="30.8" cy="85.6" r="2.8"/><circle cx="44.8" cy="85.6" r="2.8"/></g></g><path d="M33.500 95q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/><path d="M63 120V91a19.500 19.500 0 0 1 39 0v29z" fill="#C98BBD"/><g class="eyes"><g fill="#fff"><circle cx="76" cy="92" r="4.6"/><circle cx="89" cy="92" r="4.6"/></g><g class="pu" fill="#2B1840"><circle cx="75.2" cy="92.6" r="2.6"/><circle cx="88.2" cy="92.6" r="2.6"/></g></g><path d="M79 101q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/></svg></span><span style="background:#FFCB2E"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M35 120V55a25 25 0 0 1 50 0v65z" fill="#FF7A59"/><g class="eyes"><g fill="#fff"><circle cx="52" cy="54" r="5.6"/><circle cx="68" cy="54" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="53.5" cy="55.2" r="3.1"/><circle cx="69.5" cy="55.2" r="3.1"/></g></g><path d="M0 120V87a25 25 0 0 1 50 0v33z" fill="#2B1840"/><g class="eyes"><g fill="#fff"><circle cx="19" cy="87" r="5.6"/><circle cx="35" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="20.5" cy="88.2" r="3.1"/><circle cx="36.5" cy="88.2" r="3.1"/></g></g><path d="M70 120V87a25 25 0 0 1 50 0v33z" fill="#6B9BFF"/><g class="eyes"><g fill="#fff"><circle cx="84" cy="87" r="5.6"/><circle cx="100" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="82.5" cy="88.2" r="3.1"/><circle cx="98.5" cy="88.2" r="3.1"/></g></g></svg></span><span class="pad" style="background:#17131F"><svg class="art" viewBox="-2 -1 104 104" aria-hidden="true"><g><mask id="ors2" maskUnits="userSpaceOnUse" x="-2.00" y="16.00" width="84.00" height="84.00"><rect x="-2.00" y="16.00" width="84.00" height="84.00" fill="#fff"/><g fill="none" stroke="#000"><path stroke-width="18.05" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="24.70" d="M76.29 73.44L49.64 89.04"/></g></mask><g mask="url(#ors2)"><path fill="#F6EEE4" fill-rule="evenodd" d="M0.00 58.00a40.00 40.00 0 1 0 80.00 0a40.00 40.00 0 1 0 -80.00 0ZM23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0Z"/><path fill="#FF9A6B" fill-rule="evenodd" d="M23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0ZM34.80 58.00a5.20 5.20 0 1 0 10.40 0a5.20 5.20 0 1 0 -10.40 0Z"/></g><g class="arm"><g fill="none" stroke="#F6EEE4" stroke-linejoin="round"><path stroke-width="9.50" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="16.15" d="M72.60 75.60L53.33 86.88"/></g><circle cx="89.00" cy="12.00" r="11.40" fill="#F6EEE4"/></g></g></svg></span><span style="background:linear-gradient(135deg,#F0443A,#FFB224)"><svg class="art" viewBox="3 0 40 40" aria-hidden="true"><g class="bars" fill="#11100F"><rect x="6" y="16.0" width="2.4" height="8" rx="1.2"/><rect x="10" y="12.0" width="2.4" height="16" rx="1.2"/><rect x="14" y="7.0" width="2.4" height="26" rx="1.2"/><rect x="18" y="13.0" width="2.4" height="14" rx="1.2"/><rect x="22" y="5.0" width="2.4" height="30" rx="1.2"/><rect x="26" y="10.0" width="2.4" height="20" rx="1.2"/><rect x="30" y="15.0" width="2.4" height="10" rx="1.2"/><rect x="34" y="11.0" width="2.4" height="18" rx="1.2"/><rect x="38" y="17.0" width="2.4" height="6" rx="1.2"/></g></svg></span></span></button>
+      <button class="tile t-jalr" data-go="jalr"><svg class="lam" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 92 L50 12 L86 92" fill="none" stroke="#C8FF2E" stroke-width="7" stroke-linecap="square"/></svg><span class="eq" aria-hidden="true"><i style="--h:34%;--d:-0.1s"></i><i style="--h:58%;--d:-0.5s"></i><i style="--h:46%;--d:-0.9s"></i><i style="--h:82%;--d:-0.3s"></i><i style="--h:64%;--d:-0.7s"></i><i style="--h:100%;--d:-0.2s"></i><i style="--h:72%;--d:-0.6s"></i><i style="--h:90%;--d:-1s"></i><i style="--h:52%;--d:-0.4s"></i><i style="--h:68%;--d:-0.8s"></i><i style="--h:40%;--d:-0.15s"></i><i style="--h:28%;--d:-0.55s"></i></span><b>JΛLR</b><small>DJ · Techno</small></button>
+      <button class="tile t-hin" data-go="hinoko"><span class="moon" lang="ja" aria-hidden="true">冬</span><b>hinoko<sup>®</sup></b><small>Specialty Coffee</small></button>
+      <button class="tile t-foto" data-go="foto"><img src="/images/r/hero-640.webp" alt="" decoding="async"><span class="cr" aria-hidden="true"></span><b>Jamie's Lens</b><small>Fotografie</small></button>
+      <button class="tile t-apps" data-go="apps"><span class="trio" aria-hidden="true"><span style="background:#FBC3CF"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path class="heart" d="M60 58C46 46 34 38 34 26a13 13 0 0 1 26-3 13 13 0 0 1 26 3c0 12-12 20-26 32z" fill="#C2305F"/><path d="M16 120V84a21 21 0 0 1 42 0v36z" fill="#FF8D8D"/><g class="eyes"><g fill="#fff"><circle cx="30" cy="85" r="4.9"/><circle cx="44" cy="85" r="4.9"/></g><g class="pu" fill="#2B1840"><circle cx="30.8" cy="85.6" r="2.8"/><circle cx="44.8" cy="85.6" r="2.8"/></g></g><path d="M33.500 95q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/><path d="M63 120V91a19.500 19.500 0 0 1 39 0v29z" fill="#C98BBD"/><g class="eyes"><g fill="#fff"><circle cx="76" cy="92" r="4.6"/><circle cx="89" cy="92" r="4.6"/></g><g class="pu" fill="#2B1840"><circle cx="75.2" cy="92.6" r="2.6"/><circle cx="88.2" cy="92.6" r="2.6"/></g></g><path d="M79 101q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/></svg></span><span style="background:#FFCB2E"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M35 120V55a25 25 0 0 1 50 0v65z" fill="#FF7A59"/><g class="eyes"><g fill="#fff"><circle cx="52" cy="54" r="5.6"/><circle cx="68" cy="54" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="53.5" cy="55.2" r="3.1"/><circle cx="69.5" cy="55.2" r="3.1"/></g></g><path d="M0 120V87a25 25 0 0 1 50 0v33z" fill="#2B1840"/><g class="eyes"><g fill="#fff"><circle cx="19" cy="87" r="5.6"/><circle cx="35" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="20.5" cy="88.2" r="3.1"/><circle cx="36.5" cy="88.2" r="3.1"/></g></g><path d="M70 120V87a25 25 0 0 1 50 0v33z" fill="#6B9BFF"/><g class="eyes"><g fill="#fff"><circle cx="84" cy="87" r="5.6"/><circle cx="100" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="82.5" cy="88.2" r="3.1"/><circle cx="98.5" cy="88.2" r="3.1"/></g></g></svg></span><span class="pad" style="background:#17131F"><svg class="art" viewBox="-2 -1 104 104" aria-hidden="true"><g><mask id="ors2" maskUnits="userSpaceOnUse" x="-2.00" y="16.00" width="84.00" height="84.00"><rect x="-2.00" y="16.00" width="84.00" height="84.00" fill="#fff"/><g fill="none" stroke="#000"><path stroke-width="18.05" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="24.70" d="M76.29 73.44L49.64 89.04"/></g></mask><g mask="url(#ors2)"><path fill="#F6EEE4" fill-rule="evenodd" d="M0.00 58.00a40.00 40.00 0 1 0 80.00 0a40.00 40.00 0 1 0 -80.00 0ZM23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0Z"/><path fill="#FF9A6B" fill-rule="evenodd" d="M23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0ZM34.80 58.00a5.20 5.20 0 1 0 10.40 0a5.20 5.20 0 1 0 -10.40 0Z"/></g><g class="arm"><g fill="none" stroke="#F6EEE4" stroke-linejoin="round"><path stroke-width="9.50" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="16.15" d="M72.60 75.60L53.33 86.88"/></g><circle cx="89.00" cy="12.00" r="11.40" fill="#F6EEE4"/></g></g></svg></span><span style="background:linear-gradient(135deg,#F0443A,#FFB224)"><svg class="art" viewBox="3 0 40 40" aria-hidden="true"><g class="bars" fill="#11100F"><rect x="6" y="16.0" width="2.4" height="8" rx="1.2"/><rect x="10" y="12.0" width="2.4" height="16" rx="1.2"/><rect x="14" y="7.0" width="2.4" height="26" rx="1.2"/><rect x="18" y="13.0" width="2.4" height="14" rx="1.2"/><rect x="22" y="5.0" width="2.4" height="30" rx="1.2"/><rect x="26" y="10.0" width="2.4" height="20" rx="1.2"/><rect x="30" y="15.0" width="2.4" height="10" rx="1.2"/><rect x="34" y="11.0" width="2.4" height="18" rx="1.2"/><rect x="38" y="17.0" width="2.4" height="6" rx="1.2"/></g></svg></span></span><b>Apps</b><small>Selbst gebaut</small></button>
     </div>
     <h4>Alle Kanäle</h4>
     <div class="acc" id="accList"></div>
@@ -650,12 +675,12 @@ const CONFIG = {
   apps: { onrecord: "", friends: "https://jamieriedel.github.io/lange-leitung/", couple: "https://couple-app.jamie-lee-riedel.workers.dev/", wavr: "https://wavr-35n.pages.dev/" },
 };
 const ACCOUNTS = [
-  { name: "Instagram",              url: CONFIG.jalr.instagram,   c: "#C8FF2E", d: "@jamieriedel" },
-  { name: "JΛLR · SoundCloud",      url: CONFIG.jalr.soundcloud,  c: "#C8FF2E", d: "soundcloud.com" },
-  { name: "hinoko® · Shop",         url: "https://hinoko.coffee", c: "#E8503A" },
-  { name: "hinoko® · Instagram",    url: CONFIG.hinoko.instagram, c: "#E8503A", d: "@hinoko.coffee" },
-  { name: "Jamie's Lens · Website", url: "https://jamieriedel.com", c: "#C8A97E" },
-  { name: "GitHub",                 url: "https://github.com/Jamieriedel", c: "#F4F0E8" },
+  { name: "Instagram",  d: "@jamieriedel",   url: CONFIG.jalr.instagram,           c: "#C8FF2E", i: "insta" },
+  { name: "SoundCloud", d: "JΛLR",           url: CONFIG.jalr.soundcloud,          c: "#C8FF2E", i: "cloud" },
+  { name: "GitHub",     d: "@Jamieriedel",   url: "https://github.com/Jamieriedel", c: "#F4F0E8", i: "git" },
+  { name: "Instagram",  d: "@hinoko.coffee", url: CONFIG.hinoko.instagram,         c: "#FF6A50", i: "insta" },
+  { name: "Shop",       d: "hinoko®",        url: "https://hinoko.coffee",         c: "#FF6A50", i: "shop" },
+  { name: "Website",    d: "Jamie's Lens",   url: "https://jamieriedel.com",       c: "#E2CBA6", i: "cam" },
 ];
 
 (() => {
@@ -679,8 +704,19 @@ const ACCOUNTS = [
     $(".go", a).outerHTML = `<div class="acts"><a href="${v}" target="_blank" rel="noopener">Öffnen</a><button type="button" data-inst="${a.dataset.app}">Installieren</button></div>`;
   });
   // Kanal-Liste in der Übersicht
+  const ln = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"', ICONS = {
+    insta: `<g ${ln}><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/>`,
+    cloud: `<g fill="currentColor"><path d="M2 14h1v4H2zm2.5-2h1v6h-1zm2.5-1h1v7H7zm2.5-2h1v9h-1zM12 7.5c.6-.3 1.3-.5 2-.5a5 5 0 0 1 5 4.6A3 3 0 0 1 22 15a3 3 0 0 1-3 3h-7z"/></g>`,
+    git: `<g fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></g>`,
+    shop: `<g ${ln}><path d="M5 8h14l1 12H4z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></g>`,
+    cam: `<g ${ln}><path d="M3 9a2 2 0 0 1 2-2h2.6l1.5-2.2h5.8L16.400 7H19a2 2 0 0 1 2 2v8.500a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></g>`,
+  };
   $("#accList").innerHTML = ACCOUNTS.filter((a) => a.url).map((a) =>
-    `<a href="${a.url}" target="_blank" rel="noopener"><span><i style="background:${a.c}"></i>${a.name}</span><small>${a.d || a.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} ↗</small></a>`).join("");
+    `<a href="${a.url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:${a.c}">${ICONS[a.i]}</svg><b>${a.name}</b><small>${a.d}</small></a>`).join("");
+  $$("#sheet .tile, #accList a").forEach((x, k) => x.style.setProperty("--i", k));
+  // iPhone, App vom Homebildschirm: fehlt unten ein Streifen, reicht das Blatt bis zum echten Rand
+  const setGap = () => { const g = navigator.standalone && innerHeight > innerWidth ? screen.height - innerHeight : 0; document.documentElement.style.setProperty("--gap", (g > 0 && g < 90 ? g : 0) + "px"); };
+  setGap(); addEventListener("resize", setGap);
 
   // ═════ Sprache DE / EN ═════
   const EN = {
@@ -707,7 +743,7 @@ const ACCOUNTS = [
     "Kontakt speichern": "Save contact", "Direkt ins Adressbuch": "Straight to your contacts",
     "E-Mail": "Email", "Schnellster Weg zu mir": "Fastest way to reach me", "Seite teilen": "Share this page",
     "Impressum": "Legal notice", "Datenschutz": "Privacy",
-    "Projekte": "Projects", "Meine": "My", "Alle Kanäle": "All channels", "Zum Scannen hinhalten": "Hold up to scan",
+    "Projekte": "Projects", "Alles auf einen": "Everything at a", "Blick": "glance", "Meine": "My", "Alle Kanäle": "All channels", "Zum Scannen hinhalten": "Hold up to scan",
   };
   const GREET = {
     de: { morning: "Moin, ich bin Jamie", day: "Grüß dich, ich bin Jamie", evening: "Salve, ich bin Jamie", night: "Salve, ich bin Jamie" },
@@ -845,6 +881,19 @@ const ACCOUNTS = [
 
   // ── Übersicht ──
   const sheet = $("#sheet");
+  // Blatt nach unten ziehen schließt es
+  const dragClose = (sh, close) => {
+    const pn = $(".panel", sh); let y0 = null, dy = 0;
+    pn.addEventListener("touchstart", (e) => { y0 = pn.scrollTop <= 0 && e.touches.length === 1 ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+    pn.addEventListener("touchmove", (e) => {
+      if (y0 === null) return; dy = e.touches[0].clientY - y0;
+      if (dy <= 0) { if (dy < -6) y0 = null; dy = 0; pn.style.transform = pn.style.transition = ""; return; }
+      e.preventDefault(); pn.style.transition = "none"; pn.style.transform = `translateY(${dy}px)`;
+    }, { passive: false });
+    const end = () => { if (y0 === null && !dy) return; pn.style.transform = pn.style.transition = ""; if (dy > 90) close(); y0 = null; dy = 0; };
+    pn.addEventListener("touchend", end); pn.addEventListener("touchcancel", end);
+  };
+  dragClose(sheet, () => closeSheet()); dragClose(inst, closeInst);
   $("#openOverview").addEventListener("click", () => { sheet.classList.add("open"); $(".close", sheet).focus(); });
   function closeSheet() { sheet.classList.remove("open"); }
   sheet.addEventListener("click", (e) => e.target.closest("[data-close]") && closeSheet());
@@ -965,6 +1014,7 @@ const ACCOUNTS = [
     }
   }, sSetup);
   paintBlend();
+  const mini = $(".t-hin"); BL[now].c.forEach((c, k) => mini.style.setProperty(`--h${k + 1}`, c)); $(".moon", mini).textContent = BL[now].kanji;
 
   const FX = { jalr: jalrFx, hinoko: sparkFx };
 
