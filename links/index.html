@@ -904,7 +904,7 @@ const ACCOUNTS = [
   };
   const play = async () => {
     try {
-      const m = await import("./spiel.js?v=1"); closeSheet();
+      const m = await import("./spiel.js?v=2"); closeSheet();
       m.open({ lang, ios: dev === "ios", standalone: navigator.standalone === true || matchMedia("(display-mode: standalone)").matches, onSave: saveAsApp });
     } catch { toast(lang === "en" ? "No connection" : "Keine Verbindung"); }
   };

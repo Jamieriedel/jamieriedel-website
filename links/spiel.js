@@ -1,7 +1,9 @@
 /* ═══════════════════════════════════════════════
    AUF LINIE – das Spiel zum J-Icon.
-   Vier Linien, ein Funke: Linie wechseln, bevor sie abreißt,
+   Jott läuft auf vier Linien: wechseln, bevor sie abreißen,
    Sterne sammeln, das J bauen. Jede Runde wird neu gewürfelt.
+   Steuern: Tippen, Pfeiltasten oder Handy kippen.
+   Beim ersten Mal hält das Spiel an, bis man richtig reagiert (TUT).
 
    Wird erst geladen, wenn jemand spielt (import() in index.html).
    Aufbau: Game = Regeln ohne Bild · Sound · open() = Bild und Bedienung.
@@ -11,15 +13,28 @@ const COL = ["#FFB224", "#D3B386", "#F0563F", "#C8FF2E"];          // Linien von
 const NEED = 5;                                                     // Sterne pro Linie bis sie voll ist
 const HOP = 0.13;                                                   // Sekunden pro Sprung
 const SPEED = (t, js) => Math.min(0.92, 0.4 + t * 0.0065 + js * 0.03); // Bildschirmhöhen pro Sekunde
-const PY = 0.72;                                                    // Höhe des Funkens im Bild
+const PY = 0.72;                                                    // Höhe der Figur im Bild
+
+/* Einführung: at = hier hält das Spiel an, bis man nach dir wechselt */
+export const TUT = {
+  segs: [[[2.2, 3.9]], [[-1, 1.0], [1.5, 2.7]], [[0.62, 1.98]], []],
+  stars: [[2, 1.28], [2, 1.5], [1, 2.15], [1, 2.35], [0, 2.95], [0, 3.2]],
+  steps: [{ at: 0.84, from: 1, dir: 1 }, { at: 1.8, from: 2, dir: -1 }, { at: 2.52, from: 1, dir: -1 }],
+  gen: 3.55, safe: 0,
+};
 
 /* ───────── Regeln (d = Strecke in Bildschirmhöhen) ───────── */
 export class Game {
-  constructor(on = {}, rnd = Math.random) {
+  constructor(on = {}, rnd = Math.random, tut = null) {
     Object.assign(this, { on, rnd, d: 0, t: 0, v: SPEED(0, 0), lane: 1, lx: 1, from: 1, hop: 0, fly: 0, off: 0, pts: 0, js: 0, got: [0, 0, 0, 0], dead: false, safe: 1, gen: 1 });
     this.segs = [0, 1, 2, 3].map(() => [[-1, 1]]);
     this.stars = [];
+    if (tut) { this.segs = tut.segs.map((l) => l.map((q) => [...q])); this.stars = tut.stars.map(([k, d]) => ({ k, d })); this.gen = tut.gen; this.safe = tut.safe; }
   }
+  // Wie lange trägt die Linie noch (Sekunden)?
+  left() { const q = this.segs[this.lane].find((q) => this.d >= q[0] && this.d <= q[1]); return q ? (q[1] - this.d) / this.v : 0; }
+  // Welche Nachbarlinie trägt am längsten?
+  next() { let b = 0, e = this.d; for (const n of [this.lane - 1, this.lane + 1]) { const q = this.segs[n] && this.segs[n].find((q) => this.d + 0.07 >= q[0] && this.d + 0.09 <= q[1]); if (q && q[1] > e) { e = q[1]; b = n - this.lane; } } return b; }
   r(a, b) { return a + this.rnd() * (b - a); }
   add(k, a, b) {
     const s = this.segs[k], l = s[s.length - 1];
@@ -116,15 +131,19 @@ export class Sound {
 
 const TXT = {
   de: {
-    name: "Auf <em>Linie</em>", how: "Tippe links oder rechts, um die Linie zu wechseln, bevor sie abreißt. Sammle Sterne und bau das J.",
-    go: "Los geht's", again: "Nochmal", share: "Teilen", best: "Bestwert", fresh: "Neuer Bestwert", pts: "Punkte", built: (n) => (n ? `${n} × J gebaut` : "Das J wartet noch"),
-    j: "J komplett", pause: "Pause", cont: "Weiter", close: "Schließen", sound: "Ton", save1: "Lust auf mehr?", save2: "Leg dir das J auf den Homebildschirm und spiel jederzeit weiter.", saveBtn: "Speichern",
+    name: "Auf <em>Linie</em>", how: "Das ist Jott. Halt ihn auf der Linie!",
+    tap: "Tippen", tilt: "Kippen", tapR: "Tipp rechts!", tapL: "Tipp links!", tiltR: "Kipp nach rechts!", tiltL: "Kipp nach links!", ready: "Jetzt du!", noTilt: "Kippen geht hier nicht. Tippe einfach.", aah: "Aaaah!", withTilt: "Mit Kippen spielen", withTap: "Mit Tippen spielen",
+    quips: ["Wer hat hier die Linie abgeschnitten?", "Das war Absicht. Ehrlich.", "Jott braucht jetzt einen Kaffee.", "Kurz geblinzelt.", "Schwerkraft: 1, Jott: 0.", "Er sagt, es lag am Beat.", "Einer geht noch."],
+    go: "Los geht's", again: "Nochmal", share: "Teilen", best: "Bestwert", fresh: "Neuer Bestwert", pts: "Punkte", built: (n) => (n ? ` · ${n} × J gebaut` : ""),
+    j: "J komplett", pause: "Pause", cont: "Weiter", close: "Schließen", sound: "Ton", save1: "Lust auf mehr?", save2: "Leg das J auf deinen Homebildschirm.", saveBtn: "Speichern",
     msg: (n) => `Ich hab ${n} Punkte bei „Auf Linie“. Schaffst du mehr?`, copied: "Link kopiert",
   },
   en: {
-    name: "Stay on <em>line</em>", how: "Tap left or right to switch lines before yours breaks off. Collect stars and build the J.",
-    go: "Let's go", again: "Again", share: "Share", best: "Best", fresh: "New best", pts: "points", built: (n) => (n ? `Built ${n} × J` : "The J is still waiting"),
-    j: "J complete", pause: "Paused", cont: "Continue", close: "Close", sound: "Sound", save1: "Want more?", save2: "Put the J on your home screen and play any time.", saveBtn: "Save",
+    name: "Stay on <em>line</em>", how: "This is Jott. Keep him on the line!",
+    tap: "Tap", tilt: "Tilt", tapR: "Tap right!", tapL: "Tap left!", tiltR: "Tilt right!", tiltL: "Tilt left!", ready: "Your turn!", noTilt: "Tilting doesn't work here. Just tap.", aah: "Aaaah!", withTilt: "Play by tilting", withTap: "Play by tapping",
+    quips: ["Who cut the line here?", "That was on purpose. Honest.", "Jott needs a coffee now.", "Blinked for a second.", "Gravity 1, Jott 0.", "He blames the beat.", "One more round."],
+    go: "Let's go", again: "Again", share: "Share", best: "Best", fresh: "New best", pts: "points", built: (n) => (n ? ` · built ${n} × J` : ""),
+    j: "J complete", pause: "Paused", cont: "Continue", close: "Close", sound: "Sound", save1: "Want more?", save2: "Put the J on your home screen.", saveBtn: "Save",
     msg: (n) => `I scored ${n} in “Stay on line”. Can you beat it?`, copied: "Link copied",
   },
 };
@@ -138,8 +157,17 @@ const CSS = `
 .sp-b button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(241,236,228,.09)}
 .sp-b svg{width:20px;height:20px}
 .sp-say{position:absolute;left:0;right:0;top:23%;text-align:center;font-family:var(--serif);font-style:italic;font-size:42px;opacity:0;pointer-events:none;text-shadow:0 2px 24px #0B0A09}
+.sp-say.sm{top:auto;bottom:46%;left:50%;right:auto;width:max-content;max-width:88vw;translate:-50% 0;padding:11px 18px;border-radius:999px;background:#F1ECE4;color:#0B0A09;font:500 15px/1.3 var(--sans);text-shadow:none}
+.sp-say.sm.go{animation-duration:2.6s}
 .sp-say.go{animation:spsay 1.3s ease-out}
 @keyframes spsay{0%{opacity:0;transform:scale(.8)}18%{opacity:1;transform:scale(1.04)}70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+.sp-tip{position:absolute;left:0;right:0;top:27%;text-align:center;font-size:clamp(34px,10vw,46px);font-weight:500;letter-spacing:-.03em;pointer-events:none;opacity:0;transform:scale(.92);transition:opacity .16s,transform .3s var(--ease);text-shadow:0 0 28px #0B0A09,0 0 10px #0B0A09}
+.sp-tip.on{opacity:1;transform:none}
+.sp-seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:18px;padding:4px;border-radius:15px;background:rgba(241,236,228,.08)}
+.sp-seg button{height:42px;padding:0 20px;border-radius:12px;font-size:15px;font-weight:500;opacity:.72}
+.sp-seg button[aria-pressed="true"]{background:rgba(241,236,228,.16);opacity:1}
+.sp-seg+.sp-row{margin-top:12px}
+.sp-alt{height:40px;margin-top:4px;font-size:14px;opacity:.75;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(241,236,228,.35)}
 .sp-p{position:absolute;inset:auto 0 0;max-width:460px;margin:0 auto;padding:0 22px calc(env(safe-area-inset-bottom) + 24px + var(--gap,0px));text-align:center;transition:opacity .3s,transform .45s var(--ease)}
 .sp-p[data-off]{opacity:0;transform:translateY(24px);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}
 .sp-p h2{font-weight:500;font-size:clamp(38px,11vw,50px);letter-spacing:-.03em;line-height:1}
@@ -159,7 +187,7 @@ const CSS = `
 .sp-save b{display:block;font-size:15px;font-weight:500}
 .sp-save small{display:block;font-size:12.5px;line-height:1.35;opacity:.7;margin-top:2px}
 .sp-save i{font-style:normal;font-size:13.5px;font-weight:500;color:#C8FF2E}
-@media (max-height:620px){.sp-p p{margin-top:8px;font-size:15px}.sp-row{margin-top:14px}.sp-p .big{font-size:60px}}
+@media (max-height:620px){.sp-p p{margin-top:8px;font-size:15px}.sp-row{margin-top:14px}.sp-p .big{font-size:60px}.sp-alt,.sp-p .quip{display:none}.sp-p .meta{margin-top:4px}}
 `;
 
 const store = {
@@ -179,11 +207,13 @@ export function open(opts = {}) {
     <div class="sp-top"><span class="sp-n" aria-hidden="true"></span><div class="sp-b">
       <button type="button" data-a="sound" aria-label="${T.sound}"></button>
       <button type="button" data-a="close" aria-label="${T.close}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
-    <div class="sp-say" aria-live="polite"></div><div class="sp-p"></div>`;
+    <div class="sp-say" aria-live="polite"></div><div class="sp-tip" aria-live="assertive"></div><div class="sp-p"></div>`;
   document.body.append(el);
-  const $ = (s) => el.querySelector(s), cv = $("canvas"), x = cv.getContext("2d"), num = $(".sp-n"), say = $(".sp-say"), panel = $(".sp-p"), sndBtn = $('[data-a="sound"]');
+  const $ = (s) => el.querySelector(s), cv = $("canvas"), x = cv.getContext("2d"), num = $(".sp-n"), say = $(".sp-say"), tip = $(".sp-tip"), panel = $(".sp-p"), sndBtn = $('[data-a="sound"]');
 
-  let W = 0, H = 0, state = "menu", m = 0, st = 0, g = null, last = 0, raf = 0, clock = 0, tint = 1, bits = [], trail = [], shown = -1, flash = 0, hudY = 14;
+  let W = 0, H = 0, state = "menu", m = 0, st = 0, g = null, last = 0, raf = 0, clock = 0, tint = 1, busy = false, bits = [], trail = [], shown = -1, flash = 0, hudY = 14;
+  const touch = matchMedia("(pointer: coarse)").matches, canTilt = touch && "DeviceOrientationEvent" in window;
+  let tilt = canTilt && store.get("jr-linie-kipp") === "1", tut = null, hold = null, joy = 0, face = 0, quip = -1, gx = 0, seen = false, armed = true, again = 0;
   let top = best(), ac = null, snd = null, mute = store.get("jr-linie-ton") === "0";
   const size = () => { const r = Math.min(2, devicePixelRatio || 1); W = el.clientWidth; H = el.clientHeight; hudY = parseFloat(getComputedStyle($(".sp-top")).top) || 14; cv.width = W * r; cv.height = H * r; x.setTransform(r, 0, 0, r, 0, 0); };
 
@@ -199,27 +229,51 @@ export function open(opts = {}) {
   const layers = () => (g ? (g.js ? 4 : g.got.filter((n) => n >= NEED).length) : 0);
   const hum = (n) => { try { navigator.vibrate && navigator.vibrate(n); } catch {} };
 
+  // ── Kippen: Anteil der Schwerkraft zur Seite, plus = rechts. Unter 5° neutral, ab 8° ein Sprung, gehalten geht es weiter ──
+  const onTilt = (e) => { if (e.beta === null || e.gamma === null) return; seen = true; const q = Math.PI / 180; gx = gx * 0.4 + 0.6 * Math.cos(e.beta * q) * Math.sin(e.gamma * q); };
+  const askTilt = async () => {
+    try { const D = window.DeviceOrientationEvent; if (D.requestPermission && (await D.requestPermission()) !== "granted") return false; addEventListener("deviceorientation", onTilt); await new Promise((ok) => setTimeout(ok, seen ? 0 : 450)); return seen; } catch { return false; }
+  };
+  const setTilt = async (on) => {
+    tilt = on && (await askTilt()); if (on && !tilt) shout(T.noTilt, true);
+    if (!tilt) removeEventListener("deviceorientation", onTilt); store.set("jr-linie-kipp", tilt ? "1" : "0"); return tilt;
+  };
+  const readTilt = (dt) => {
+    if (!tilt || state !== "run") return; again -= dt; const a = Math.abs(gx), dir = gx < 0 ? -1 : 1;
+    if (a < 0.085) armed = true; else if (a > 0.14 && (armed || again <= 0)) { if (armed || !hold) go(dir); armed = false; again = 0.36; }
+  };
+
   // ── Runde ──
-  const shout = (t) => { say.textContent = t; say.classList.remove("go"); void say.offsetWidth; say.classList.add("go"); };
+  const shout = (t, small) => { say.textContent = t; say.classList.toggle("sm", !!small); say.classList.remove("go"); void say.offsetWidth; say.classList.add("go"); };
   const burst = (k, n) => { const px = X(g.lx, g.d), py = PY * H; for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = 60 + Math.random() * 190; bits.push({ x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c: COL[k] }); } };
-  const begin = () => {
-    wake(); bits = []; trail = []; shown = -1;
+  const begin = async () => {
+    wake(); if (busy) return; busy = true; if (tilt && !seen) await setTilt(true); busy = false; if (!live) return;
+    tut = store.get("jr-linie-ok") ? null : TUT.steps.map((q) => ({ ...q })); hold = null; joy = 0; armed = true; bits = []; trail = []; shown = -1;
     g = new Game({
-      star: (k) => { burst(k, 9); if (snd && !mute) snd.star(k); hum(8); },
+      star: (k) => { joy = 0.45; burst(k, 9); if (snd && !mute) snd.star(k); hum(8); },
       line: () => { if (snd) { snd.layers = layers(); if (!mute) snd.line(); } hum(20); },
       j: () => { flash = 1; for (let k = 0; k < 4; k++) burst(k, 14); shout(T.j); if (snd) { snd.layers = 4; if (!mute) snd.j(); } hum([20, 40, 60]); },
-      dead: () => { burst(g.lane, 16); if (snd && !mute) snd.fall(); else if (snd) snd.stop(); hum(90); to("fall"); },
-    });
+      dead: () => { hint(""); burst(g.lane, 16); if (snd && !mute) snd.fall(); else if (snd) snd.stop(); hum(90); to("fall"); },
+    }, Math.random, tut ? TUT : null);
     if (snd) { snd.layers = 0; if (!mute) snd.start(); }
     panel.dataset.off = ""; to("out");
   };
   const to = (s) => { state = s; st = 0; };
+  const hint = (t) => { if (t) tip.textContent = t; tip.classList.toggle("on", !!t); };
+  // Einführung: kurz vor dem Linienende anhalten, bis die richtige Richtung kommt
+  const teach = () => {
+    if (!tut || hold) return; const q = tut[0];
+    if (!q) { if (g.d > 3.0) { tut = null; store.set("jr-linie-ok", "1"); shout(T.ready); } return; }
+    if (g.lane !== q.from && g.hop <= 0) { if (g.lane === q.from + q.dir) tut.shift(); return; }
+    if (g.d >= q.at) { hold = q; hint(T[(tilt ? "tilt" : "tap") + (q.dir > 0 ? "R" : "L")]); }
+  };
   const finish = () => {
     const n = g.score, fresh = n > top; if (fresh) { top = n; store.set("jr-linie", String(n)); }
     if (opts.ios && !opts.standalone) carry(top);
-    panel.innerHTML = `<div class="big">${n}</div><p class="meta">${fresh ? `<b>${T.fresh}</b>` : `${T.best} ${top}`} · ${T.built(g.js)}</p>
+    quip = (quip + 1 + Math.floor(Math.random() * (T.quips.length - 1))) % T.quips.length;
+    panel.innerHTML = `<div class="big">${n}</div><p class="meta">${fresh ? `<b>${T.fresh}</b>` : `${T.best} ${top}`}${T.built(g.js)}</p><p class="quip">${T.quips[quip]}</p>
       <div class="sp-row"><button type="button" class="m" data-a="go">${T.again}</button><button type="button" class="s" data-a="share">${T.share}</button></div>
-      ${opts.standalone ? "" : `<button type="button" class="sp-save" data-a="save"><img src="icon-192.png?v=2" alt=""><span><b>${T.save1}</b><small>${T.save2}</small></span><i>${T.saveBtn}</i></button>`}`;
+      ${opts.standalone ? "" : `<button type="button" class="sp-save" data-a="save"><img src="icon-192.png?v=2" alt=""><span><b>${T.save1}</b><small>${T.save2}</small></span><i>${T.saveBtn}</i></button>`}${canTilt ? `<button type="button" class="sp-alt" data-a="swap">${tilt ? T.withTap : T.withTilt}</button>` : ""}`;
     delete panel.dataset.off; panel.style.pointerEvents = "none"; setTimeout(() => { panel.style.pointerEvents = ""; const b = panel.querySelector(".m"); if (b && state === "over") b.focus({ preventScroll: true }); }, 350);
     to("over");
   };
@@ -230,12 +284,12 @@ export function open(opts = {}) {
       icons: [192, 512].map((s) => ({ src: abs(`icon-${s}.png?v=2`), sizes: `${s}x${s}`, type: "image/png" })) }));
   };
   const menu = () => {
-    panel.innerHTML = `<h2>${T.name}</h2><p>${T.how}</p>${top ? `<p class="meta">${T.best} ${top}</p>` : ""}<div class="sp-row"><button type="button" class="m" data-a="go">${T.go}</button></div>`;
+    panel.innerHTML = `<h2>${T.name}</h2><p>${T.how}</p>${top ? `<p class="meta">${T.best} ${top}</p>` : ""}${canTilt ? `<div class="sp-seg" role="group"><button type="button" data-a="tap" aria-pressed="${!tilt}">${T.tap}</button><button type="button" data-a="tilt" aria-pressed="${tilt}">${T.tilt}</button></div><br>` : ""}<div class="sp-row"><button type="button" class="m" data-a="go">${T.go}</button></div>`;
     delete panel.dataset.off; panel.querySelector(".m").focus({ preventScroll: true });
   };
   const pause = () => {
     if (state !== "run" && state !== "ready" && state !== "out") return;
-    if (snd) snd.stop(); m = 1; to("pause");
+    if (snd) snd.stop(); m = 1; hint(""); to("pause");
     panel.innerHTML = `<h2>${T.pause}</h2><div class="sp-row"><button type="button" class="m" data-a="cont">${T.cont}</button></div>`; delete panel.dataset.off; panel.querySelector(".m").focus({ preventScroll: true });
   };
   const share = async (b) => {
@@ -260,6 +314,43 @@ export function open(opts = {}) {
     for (let i = 0; i < 8; i++) { const q = (i * Math.PI) / 4 - Math.PI / 2, R = i % 2 ? r * 0.4 : r * 1.25; x.lineTo(px + Math.cos(q) * R, py + Math.sin(q) * R); }
     x.closePath(); x.fill(); x.globalAlpha = 1;
   };
+  // Jott: kleiner Kerl mit Kopfhörern. mood: run, panic, joy, fall, dizzy
+  const INK = "#14110F", SKIN = "#FFFDF6";
+  const jott = (px, py, z, { mood = "run", lean = 0, ph = 0, look = 0, col = COL[3], up = 0 } = {}) => {
+    const wild = mood === "panic" || mood === "fall", b = Math.abs(Math.sin(ph)) * 2.4, L = (a, c, d, e, w, f) => { x.strokeStyle = f; x.lineWidth = w; x.beginPath(); x.moveTo(a, c); x.lineTo(d, e); x.stroke(); };
+    x.save(); x.translate(px, py - up); x.rotate(lean); x.scale(z, z); x.lineCap = "round"; x.lineJoin = "round";
+    for (const q of [-1, 1]) {                                     // Beine und Arme, erst dunkler Rand, dann Farbe
+      const k = Math.sin(ph + (q > 0 ? Math.PI : 0)), fx = q * (7 + (up ? 4 : 0)), fy = 25 + (up ? -3 : k * 5), ax = q * (22 + (wild ? 3 : 0)), ay = wild || mood === "joy" || up ? -17 + Math.sin(ph * 1.7 + q) * 6 : 7 - k * 5;
+      for (const [w, f] of [[9, INK], [4.6, SKIN]]) { L(q * 7, 13, fx, fy, w, f); L(q * 14, 1, ax, ay, w, f); }
+      L(fx - 1.5, fy, fx + 2.5, fy, 7, col);
+    }
+    x.translate(0, -b); x.scale(1 + b * 0.008, 1 - b * 0.012);
+    x.fillStyle = SKIN; x.strokeStyle = INK; x.lineWidth = 3; x.beginPath(); x.moveTo(-17, 2); x.bezierCurveTo(-18, -25, 18, -25, 17, 2); x.bezierCurveTo(17, 21, -17, 21, -17, 2); x.closePath(); x.stroke(); x.fill();
+    x.lineWidth = 8; x.beginPath(); x.arc(0, -4, 18.500, Math.PI * 1.06, Math.PI * 1.94); x.stroke(); x.strokeStyle = col; x.lineWidth = 4; x.stroke();   // Kopfhörer
+    for (const q of [-1, 1]) { x.fillStyle = INK; x.beginPath(); x.ellipse(q * 18, -3, 6.2, 8.6, 0, 0, 6.29); x.fill(); x.fillStyle = col; x.beginPath(); x.ellipse(q * 18, -3, 4, 6.4, 0, 0, 6.29); x.fill(); }
+    const ey = -5, lx = look * 2.6; x.strokeStyle = INK; x.fillStyle = INK; x.lineWidth = 2.6;
+    for (const q of [-1, 1]) {
+      const ex = q * 6.6 + lx; x.beginPath();
+      if (mood === "joy") { x.arc(ex, ey + 2, 3.8, Math.PI * 1.1, Math.PI * 1.9); x.stroke(); }
+      else if (mood === "dizzy") { x.moveTo(ex - 3, ey - 3); x.lineTo(ex + 3, ey + 3); x.moveTo(ex + 3, ey - 3); x.lineTo(ex - 3, ey + 3); x.stroke(); }
+      else if (wild) { x.lineWidth = 2.2; x.fillStyle = "#fff"; x.arc(ex, ey, 6, 0, 6.29); x.fill(); x.stroke(); x.fillStyle = INK; x.beginPath(); x.arc(ex + look * 2, ey, 2, 0, 6.29); x.fill(); }
+      else { const bl = (clock % 3.1) < 0.1 ? 0.12 : 1; x.ellipse(ex, ey, 3.3, 4.6 * bl, 0, 0, 6.29); x.fill(); if (bl === 1) { x.fillStyle = "#fff"; x.beginPath(); x.arc(ex + 1.1, ey - 1.7, 1.2, 0, 6.29); x.fill(); x.fillStyle = INK; } }
+    }
+    x.beginPath();
+    if (wild) { x.ellipse(lx, 7.500, 4.2, mood === "fall" ? 6 : 4.4, 0, 0, 6.29); x.fill(); }
+    else if (mood === "joy") { x.arc(lx, 4, 5.6, 0, Math.PI); x.closePath(); x.fill(); }
+    else if (mood === "dizzy") { x.lineWidth = 2.2; x.moveTo(-5, 7); x.quadraticCurveTo(-2.500, 4, 0, 7); x.quadraticCurveTo(2.500, 10, 5, 7); x.stroke(); }
+    else { x.lineWidth = 2.2; x.arc(lx, 3.500, 4, 0.25, Math.PI - 0.25); x.stroke(); }
+    if (mood === "panic") { x.fillStyle = "#8FD3FF"; for (const q of [-1, 1]) { const w = (clock * 2.4 + (q > 0 ? 0.5 : 0)) % 1; x.globalAlpha = 1 - w; x.beginPath(); x.ellipse(q * (17 + w * 13), -20 - w * 9, 2, 3.2, q * 0.6, 0, 6.29); x.fill(); } }
+    x.restore(); x.globalAlpha = 1;
+  };
+  // Pfeilbogen: da musst du hin
+  const arc = (dir, a) => {
+    const x0 = X(g.lane, g.d), y0 = PY * H - 34, d1 = g.d + 0.11, x1 = X(g.lane + dir, d1), y1 = (PY - 0.11) * H, mx = (x0 + x1) / 2, my = Math.min(y0, y1) - 46;
+    x.save(); x.globalAlpha = a; x.strokeStyle = x.fillStyle = "#FFFDF6"; x.lineWidth = 4.500; x.lineCap = "round"; x.setLineDash([1, 11]); x.lineDashOffset = -clock * 40;
+    x.beginPath(); x.moveTo(x0 + dir * 14, y0); x.quadraticCurveTo(mx, my, x1, y1 - 12); x.stroke(); x.setLineDash([]);
+    x.beginPath(); x.moveTo(x1 - 10, y1 - 14); x.lineTo(x1, y1); x.lineTo(x1 + 10, y1 - 14); x.stroke(); x.restore();
+  };
   const drawJ = () => {
     const e = ease(m), s = Math.min(W * 0.66, H * 0.36) / 690, cx = W / 2, cy = H * (state === "menu" || state === "out" ? 0.33 : 0.31);
     const full = !g || state === "out" || g.js > 0; x.lineCap = "round";
@@ -269,7 +360,11 @@ export function open(opts = {}) {
       if (f < 1) { x.globalAlpha = 0.17; jPath(k, 1, cx, cy, s, e); x.stroke(); x.globalAlpha = 1; }
       if (f > 0) { jPath(k, f, cx, cy, s, e); x.stroke(); }
     }
-    if (m === 0 && !calm) for (let k = 0; k < 4; k++) { const u = (clock * 0.32 + k * 0.23) % 1.25; if (u <= 1) { const [a, b] = J(k, u, cx, cy, s); x.fillStyle = "#FFFDF6"; x.globalAlpha = Math.min(1, u * 8, (1 - u) * 8); x.beginPath(); x.arc(a, b, 11 * s, 0, 6.29); x.fill(); x.globalAlpha = 1; } }
+    if (m > 0) return;
+    if (state === "over") { const k = 3, [a, b] = J(k, 1, cx, cy, s); jott(a, b - 24, Math.max(0.9, 1.5 * s * 1.6), { mood: st < 2.4 ? "dizzy" : "run", ph: calm ? 0 : clock * 2.2, look: st < 2.4 ? 0 : 0.8, col: COL[k], lean: Math.sin(clock * 2) * 0.06 }); return; }
+    // Startbild: Jott rutscht der Reihe nach alle vier Linien hinunter
+    const q = calm ? 1.05 : clock / 2.6, k = 3 - (Math.floor(q) % 4), u = calm ? 0.05 : ease(Math.min(1, (q % 1) * 1.12)), [a, b] = J(k, u, cx, cy, s), [a2, b2] = J(k, Math.min(1, u + 0.02), cx, cy, s);
+    jott(a, b, Math.max(0.95, 2.3 * s), { mood: u > 0.25 && u < 0.85 ? "joy" : "run", ph: clock * 7, look: Math.sign(a2 - a) * 0.8, col: COL[k], lean: u > 0.3 && u < 0.9 ? Math.max(-0.5, Math.min(0.5, (b2 - b) * -0.02)) : 0 });
   };
   const drawTrack = (dt) => {
     const d0 = g.d - (1 - PY) - 0.05, d1 = g.d + PY + 0.05, Y = (d) => (PY - (d - g.d)) * H, beat = snd && !mute && !calm ? Math.pow(1 - ((ac.currentTime * 140) / 60) % 1, 2) : 0;
@@ -280,6 +375,12 @@ export function open(opts = {}) {
       for (const s of g.segs[k]) {
         if (s[1] < d0 || s[0] > d1) continue; line(k, Math.max(s[0], d0), Math.min(s[1], d1));
         x.globalAlpha = 0.13 + 0.07 * beat; x.lineWidth = 24; x.stroke(); x.globalAlpha = 1; x.lineWidth = 9; x.stroke();
+        if (s[1] < d1 && s[1] > g.d) {                             // Abbruchkante: Funken sprühen, das eigene Ende blinkt
+          const ex = X(k, s[1]), ey = Y(s[1]); x.fillStyle = "#FFE9B8";
+          for (let i = 0; i < 4; i++) { const w = (clock * 2.6 + i * 0.27 + k * 0.4) % 1, an = -1.57 + (i - 1.5) * 0.62; x.globalAlpha = (1 - w) * 0.95; x.beginPath(); x.arc(ex + Math.cos(an) * w * 24, ey - 4 + Math.sin(an) * w * 20, 2.3 * (1 - w) + 0.5, 0, 6.29); x.fill(); }
+          if (k === g.lane && g.left() < 0.9 && (clock * 9) % 2 < 1) { x.globalAlpha = 0.85; x.strokeStyle = "#FFFDF6"; line(k, Math.max(g.d, s[1] - 0.16), s[1]); x.stroke(); x.strokeStyle = COL[k]; }
+          x.globalAlpha = 1;
+        }
       }
     }
     for (const s of g.stars) if (!s.x && s.d > d0 && s.d < d1) star(X(s.k, s.d), Y(s.d), 10 + Math.sin(clock * 6 + s.d * 9) * 1.3, COL[s.k]);
@@ -287,28 +388,29 @@ export function open(opts = {}) {
     const px = X(g.lx, g.d), fall = state === "fall" ? Math.min(1, st / 0.5) : 0;
     if (state === "run") trail.push([g.d, g.lx]); while (trail.length && trail[0][0] < g.d - 0.2) trail.shift();
     x.strokeStyle = "#FFFDF6"; x.lineCap = "butt";
-    for (let i = 1; i < trail.length; i++) { const a = trail[i - 1], b = trail[i], f = i / trail.length; x.globalAlpha = f * f * 0.75 * (1 - fall); x.lineWidth = 2 + f * 13; x.beginPath(); x.moveTo(X(a[1], a[0]), Y(a[0])); x.lineTo(X(b[1], b[0]), Y(b[0])); x.stroke(); }
-    const r = (12 + (g.hop > 0 ? 5 * Math.sin((g.hop / HOP) * Math.PI) : 0)) * (1 - fall), py = PY * H + fall * 40;
-    if (r > 0.4) { x.globalAlpha = 0.3; x.fillStyle = COL[g.lane]; x.beginPath(); x.arc(px, py, r * 2.1, 0, 6.29); x.fill(); x.globalAlpha = 1; x.fillStyle = "#FFFDF6"; x.beginPath(); x.arc(px, py, r, 0, 6.29); x.fill(); }
+    if (!fall) for (let i = 1; i < trail.length; i++) { const a = trail[i - 1], b = trail[i], f = i / trail.length; x.globalAlpha = f * f * 0.75 * (1 - fall); x.lineWidth = 2 + f * 13; x.beginPath(); x.moveTo(X(a[1], a[0]), Y(a[0])); x.lineTo(X(b[1], b[0]), Y(b[0])); x.stroke(); }
+    const h = g.hop > 0 ? Math.sin((g.hop / HOP) * Math.PI) : 0, left = g.left(), scared = state === "run" && g.hop <= 0 && left < 0.55, nx = g.next(), early = !tut && g.t < 25 && top < 200;
+    if (hold || (early && state === "run" && g.hop <= 0 && left < 0.75 && nx)) arc(hold ? hold.dir : nx, hold ? 1 : Math.min(1, (0.75 - left) * 5));
+    if (hold) {                                                     // die Seite leuchtet, auf die man tippen soll
+      const q = hold.dir > 0, f = x.createLinearGradient(q ? W : 0, 0, q ? W * 0.5 : W * 0.5, 0), a = Math.round(34 + 22 * Math.sin(clock * 6)).toString(16).padStart(2, "0"); f.addColorStop(0, COL[g.lane + hold.dir] + a); f.addColorStop(1, COL[g.lane + hold.dir] + "00"); x.fillStyle = f; x.fillRect(q ? W / 2 : 0, 0, W / 2, H);
+    }
+    const z = (1 + h * 0.22) * (1 - fall * 0.55) * Math.min(1.25, gap() / 74);
+    x.globalAlpha = 1; jott(px + (scared && !calm ? Math.sin(clock * 60) * 1.4 : 0), PY * H - 6 + fall * 70, z, { mood: fall ? "fall" : joy > 0 ? "joy" : scared || hold ? "panic" : "run", up: h * 14, ph: clock * (fall ? 26 : 9 + g.v * 12), lean: fall ? fall * 2.6 * (g.lane < 2 ? -1 : 1) : (g.hop > 0 ? face * 0.32 : 0), look: hold ? hold.dir : scared ? nx : face, col: COL[g.lane] });
+    if (fall) { x.globalAlpha = Math.min(1, fall * 5) * (fall > 0.8 ? (1 - fall) * 5 : 1); x.fillStyle = "#FFFDF6"; x.font = "italic 400 30px 'Playfair Display',serif"; x.textAlign = "center"; x.fillText(T.aah, Math.max(60, Math.min(W - 60, px)), PY * H - 56); x.textAlign = "start"; }
     x.globalAlpha = 1;
   };
   const drawMini = () => {                                         // kleines J oben in der Mitte: Fortschritt
     const cx = W / 2 - 1, cy = hudY + 24, s = 46 / 690, h = cy + 74; x.lineCap = "round";
     const f = x.createLinearGradient(0, 0, 0, h); f.addColorStop(0, "#0B0A09"); f.addColorStop(0.56, "#0B0A09F2"); f.addColorStop(1, "#0B0A0900"); x.fillStyle = f; x.fillRect(0, 0, W, h);
-    if (!top && g.t < 2.6) {                                       // erste Runde: zeigen, wo man tippt
-      x.globalAlpha = Math.min(1, (2.6 - g.t) * 2) * (0.45 + 0.3 * Math.sin(clock * 7)); x.strokeStyle = "#F1ECE4"; x.lineWidth = 3; x.lineJoin = "round";
-      for (const q of [-1, 1]) { const a = W / 2 + q * Math.min(W * 0.41, 230), b = H * 0.85; x.beginPath(); x.moveTo(a - q * 6, b - 13); x.lineTo(a + q * 6, b); x.lineTo(a - q * 6, b + 13); x.stroke(); }
-      x.globalAlpha = 1;
-    }
     for (let k = 0; k < 4; k++) { x.strokeStyle = COL[k]; x.lineWidth = 2.9; x.globalAlpha = 0.22; jPath(k, 1, cx, cy, s); x.stroke(); x.globalAlpha = 1; if (g.got[k]) { jPath(k, g.got[k] / NEED, cx, cy, s); x.stroke(); } }
     if (g.js) { x.fillStyle = "#F1ECE4"; x.font = "500 14px 'Space Grotesk',sans-serif"; x.textBaseline = "middle"; x.fillText("×" + g.js, cx + 30, cy); }
   };
   const frame = (now) => {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.034, Math.max(0, (now - last) / 1000)); last = now; clock += dt; st += dt;
-    if (state === "out") { m = Math.min(1, st / (calm ? 0.2 : 0.75)); if (m >= 1) to("run"); }
+    if (state === "out") { m = Math.min(1, st / (calm ? 0.2 : 0.75)); if (m >= 1) { to("run"); again = 0.5; } }
     else if (state === "ready") { if (st > 0.7) { to("run"); if (snd && !mute) snd.start(); } }
-    else if (state === "run") g.step(dt);
+    else if (state === "run") { readTilt(dt); teach(); if (hold && !tip.classList.contains("on")) hint(T[(tilt ? "tilt" : "tap") + (hold.dir > 0 ? "R" : "L")]); if (!hold) g.step(dt); joy = Math.max(0, joy - dt); face *= 0.94; }
     else if (state === "fall") { if (st > 0.6) { m = 1; to("back"); } }
     else if (state === "back") { m = Math.max(0, 1 - st / (calm ? 0.2 : 0.7)); if (m <= 0) finish(); }
     x.clearRect(0, 0, W, H);
@@ -323,10 +425,14 @@ export function open(opts = {}) {
   };
 
   // ── Bedienung ──
-  const act = { go: begin, cont: () => { panel.dataset.off = ""; wake(); last = performance.now(); to("ready"); }, close: () => close(), save: (b) => opts.onSave && opts.onSave(b), share,
+  const act = { go: begin, tap: async () => { await setTilt(false); menu(); }, tilt: async () => { await setTilt(true); menu(); }, swap: async (b) => { await setTilt(!tilt); b.textContent = tilt ? T.withTap : T.withTilt; },
+     cont: () => { panel.dataset.off = ""; wake(); last = performance.now(); to("ready"); }, close: () => close(), save: (b) => opts.onSave && opts.onSave(b), share,
     sound: () => { mute = !mute; store.set("jr-linie-ton", mute ? "0" : "1"); paintSnd(); if (mute) { if (snd) snd.stop(); } else { wake(); if (snd && (state === "run" || state === "out")) { snd.layers = layers(); snd.start(); } } } };
   el.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (b) act[b.dataset.a](b); });
-  const go = (dir) => { if (state === "run" && g.move(dir)) hum(5); };
+  const go = (dir) => {
+    if (state !== "run") return; if (hold && dir !== hold.dir) return;   // Einführung wartet auf die richtige Seite
+    if (g.move(dir)) { hum(5); face = dir; if (hold) { hold = null; tut.shift(); hint(""); joy = 0.5; } }
+  };
   el.addEventListener("pointerdown", (e) => { if (!e.target.closest("[data-a]")) { e.preventDefault(); go(e.clientX < W / 2 ? -1 : 1); } });
   el.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
   const key = (e) => {
@@ -340,12 +446,12 @@ export function open(opts = {}) {
   const hide = () => { if (document.hidden) { pause(); if (ac) ac.suspend(); } };
   const close = () => {
     cancelAnimationFrame(raf); if (snd) snd.stop(); if (ac) ac.close(); live = null;
-    removeEventListener("keydown", key, true); removeEventListener("resize", size); document.removeEventListener("visibilitychange", hide);
+    removeEventListener("keydown", key, true); removeEventListener("deviceorientation", onTilt); removeEventListener("resize", size); document.removeEventListener("visibilitychange", hide);
     el.classList.remove("on"); setTimeout(() => el.remove(), 320); opts.onClose && opts.onClose(top); if (back && back.focus) back.focus({ preventScroll: true });
   };
   addEventListener("keydown", key, true); addEventListener("resize", size); document.addEventListener("visibilitychange", hide);
 
   size(); paintSnd(); menu(); last = performance.now(); raf = requestAnimationFrame(frame); requestAnimationFrame(() => el.classList.add("on"));
-  live = { close, pause, go, begin, get game() { return g; }, get state() { return state; } };
+  live = { close, pause, go, begin, get hold() { return hold; }, tiltTo: (v) => { gx = v; }, get game() { return g; }, get state() { return state; } };
   return live;
 }
