@@ -160,6 +160,11 @@ window.SITE_CONTENT = {
       text: "Wir hatten das Vergnügen, Jamie als Fotografen für unsere Hochzeit zu haben. Er hat den für uns wichtigsten und schönsten Tag perfekt eingefangen, vom First-Look-Shooting, dem Standesamt bis hin zur Feier! Durch seine sympathische und professionelle Art, die auch den Gästen in Erinnerung geblieben ist, war er an diesem Tag nicht nur Fotograf, sondern ein Teil der Hochzeitsgemeinschaft. Das Ergebnis und die Bilder sprechen für sich. Danke, dass du unseren besonderen Tag begleitet hast und die besonderen Momente festgehalten hast!",
       name: "Emmanuel & Sarah",
       event: "Hochzeit"
+    },
+    {
+      text: "Wir sind rundum begeistert und mehr als zufrieden! Die Zusammenarbeit mit Jamie war unkompliziert, flexibel und sehr angenehm. Seine sympathische Art ist nicht nur uns sondern auch den Gästen in sehr guter Erinnerung geblieben. Vielen vielen Dank für die tolle Begleitung der Feier und die wunderschönen Fotos! Absolute Empfehlung und jederzeit wieder!",
+      name: "Arzu",
+      event: "Feier"
     }
   ],
   testimonialsPlaceholderNote: false,
