@@ -274,13 +274,17 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 #apps h2{font-weight:500;font-size:clamp(30px,9vw,44px);line-height:1.04;letter-spacing:-.03em;margin-top:14px;text-wrap:balance}
 .apps{display:flex;flex-direction:column;gap:10px;margin-top:24px}
 .app{position:relative;display:block;min-height:136px;padding:16px 128px 14px 18px;border-radius:22px;overflow:hidden;background:var(--a-bg);color:var(--a-fg);transition:transform .25s var(--ease)}
-a.app[href]:active{transform:scale(.985)}
 .app b{display:block;font-weight:500;font-size:20px;letter-spacing:-.015em;line-height:1.15}
 .app p{font-size:13.5px;line-height:1.4;margin-top:5px;opacity:.86;text-wrap:pretty}
 .app .go{display:inline-flex;align-items:center;gap:7px;margin-top:11px;font-size:12.5px;font-weight:500}
 .app .go i{width:7px;height:7px;border-radius:50%;background:var(--a-dot)}
-.app[href] .go{padding:7px 12px;border-radius:999px;background:var(--a-fg);color:var(--a-on)}
-.app[href] .go i{display:none}
+/* Knöpfe: "Öffnen" gilt für die ganze Kachel, "Installieren" liegt darüber */
+.acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.acts>*{display:inline-flex;align-items:center;height:36px;padding:0 13px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap}
+.acts a{background:var(--a-fg);color:var(--a-on)}
+.acts a::after{content:"";position:absolute;inset:0}
+.acts button{position:relative;z-index:1;color:var(--a-fg);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--a-fg) 42%,transparent)}
+.acts button:active,.acts a:active{opacity:.75}
 .app .art{position:absolute;right:8px;bottom:0;width:112px;height:112px}
 .app.rec{--a-bg:#17131F;box-shadow:inset 0 0 0 1px rgba(246,238,228,.16);--a-fg:#F6EEE4;--a-on:#17131F;--a-dot:#FF9A6B}
 .app.rec .art{right:16px;bottom:auto;top:50%;width:92px;height:92px;margin-top:-46px;overflow:visible}
@@ -342,6 +346,20 @@ a.app[href]:active{transform:scale(.985)}
 #kontakt h2 em{font-style:italic}
 .legal{display:flex;gap:16px;justify-content:center;margin-top:22px;font-size:12px;opacity:.7}
 .legal a{text-decoration:underline;text-underline-offset:3px}
+
+/* ═════ Installieren ═════ */
+.inst h3{font-weight:500;font-size:25px;letter-spacing:-.02em;line-height:1.15;margin:8px 48px 0 2px}
+.dev{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:18px;padding:4px;border-radius:14px;background:rgba(241,236,228,.07)}
+.dev button{height:40px;border-radius:11px;font-size:14px;font-weight:500;opacity:.7}
+.dev button[aria-pressed="true"]{background:#F1ECE4;color:#0B0A09;opacity:1}
+.steps{list-style:none;margin:20px 2px 0;padding:0;display:grid;gap:15px}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:15.5px;line-height:1.45}
+.steps li::before{counter-increment:st;content:counter(st);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:500;background:rgba(241,236,228,.1)}
+.steps{counter-reset:st}
+.inst .note{font-size:13.5px;line-height:1.5;opacity:.72;margin:16px 2px 0}
+.inst .ob{display:grid;place-items:center;height:52px;border-radius:16px;margin-top:20px;font-weight:500;background:#F1ECE4;color:#0B0A09}
+.inst .ask{display:grid;place-items:center;height:48px;border-radius:16px;margin-top:8px;font-size:15px;box-shadow:inset 0 0 0 1px rgba(241,236,228,.18)}
+.inst .ask[hidden]{display:none}
 
 /* ═════ Übersicht ═════ */
 .sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;visibility:hidden}
@@ -512,10 +530,10 @@ a.app[href]:active{transform:scale(.985)}
       <p class="kicker rv">Eigene Apps</p>
       <h2 class="rv">Selbst ausgedacht, selbst gebaut</h2>
       <div class="apps rv">
-        <a class="app cou" data-app="couple"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path class="heart" d="M60 58C46 46 34 38 34 26a13 13 0 0 1 26-3 13 13 0 0 1 26 3c0 12-12 20-26 32z" fill="#C2305F"/><path d="M16 120V84a21 21 0 0 1 42 0v36z" fill="#FF8D8D"/><g class="eyes"><g fill="#fff"><circle cx="30" cy="85" r="4.9"/><circle cx="44" cy="85" r="4.9"/></g><g class="pu" fill="#2B1840"><circle cx="30.8" cy="85.6" r="2.8"/><circle cx="44.8" cy="85.6" r="2.8"/></g></g><path d="M33.500 95q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/><path d="M63 120V91a19.500 19.500 0 0 1 39 0v29z" fill="#C98BBD"/><g class="eyes"><g fill="#fff"><circle cx="76" cy="92" r="4.6"/><circle cx="89" cy="92" r="4.6"/></g><g class="pu" fill="#2B1840"><circle cx="75.2" cy="92.6" r="2.6"/><circle cx="88.2" cy="92.6" r="2.6"/></g></g><path d="M79 101q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/></svg><b>Couple-App</b><p>Kalender, Listen und wichtige Tage für zwei. Ende-zu-Ende verschlüsselt.</p><span class="go"><i></i><span>Coming soon</span></span></a>
-        <a class="app fri" data-app="friends"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M35 120V55a25 25 0 0 1 50 0v65z" fill="#FF7A59"/><g class="eyes"><g fill="#fff"><circle cx="52" cy="54" r="5.6"/><circle cx="68" cy="54" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="53.5" cy="55.2" r="3.1"/><circle cx="69.5" cy="55.2" r="3.1"/></g></g><path d="M0 120V87a25 25 0 0 1 50 0v33z" fill="#2B1840"/><g class="eyes"><g fill="#fff"><circle cx="19" cy="87" r="5.6"/><circle cx="35" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="20.5" cy="88.2" r="3.1"/><circle cx="36.5" cy="88.2" r="3.1"/></g></g><path d="M70 120V87a25 25 0 0 1 50 0v33z" fill="#6B9BFF"/><g class="eyes"><g fill="#fff"><circle cx="84" cy="87" r="5.6"/><circle cx="100" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="82.5" cy="88.2" r="3.1"/><circle cx="98.5" cy="88.2" r="3.1"/></g></g></svg><b>Friends-App</b><p>Findet den Termin, an dem alle können. Mit Umfragen und geteilten Kosten.</p><span class="go"><i></i><span>Coming soon</span></span></a>
-        <a class="app rec" data-app="onrecord"><svg class="art" viewBox="-2 -1 104 104" aria-hidden="true"><g><mask id="ors1" maskUnits="userSpaceOnUse" x="-2.00" y="16.00" width="84.00" height="84.00"><rect x="-2.00" y="16.00" width="84.00" height="84.00" fill="#fff"/><g fill="none" stroke="#000"><path stroke-width="18.05" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="24.70" d="M76.29 73.44L49.64 89.04"/></g></mask><g mask="url(#ors1)"><path fill="#F6EEE4" fill-rule="evenodd" d="M0.00 58.00a40.00 40.00 0 1 0 80.00 0a40.00 40.00 0 1 0 -80.00 0ZM23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0Z"/><path fill="#FF9A6B" fill-rule="evenodd" d="M23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0ZM34.80 58.00a5.20 5.20 0 1 0 10.40 0a5.20 5.20 0 1 0 -10.40 0Z"/></g><g class="arm"><g fill="none" stroke="#F6EEE4" stroke-linejoin="round"><path stroke-width="9.50" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="16.15" d="M72.60 75.60L53.33 86.88"/></g><circle cx="89.00" cy="12.00" r="11.40" fill="#F6EEE4"/></g></g></svg><b><svg class="or-word" viewBox="0 0 444.31 92.50" role="img" aria-label="On Record"><path fill="none" stroke="currentColor" stroke-width="7.4" d="M3.70 65.00a23.30 23.30 0 1 0 46.60 0a23.30 23.30 0 1 0 -46.60 0Z"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M67.70 38V92M67.70 62.70a21 21 0 0 1 42 0V92"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M144.10 38V92M144.10 61.70a20 20 0 0 1 20 -20h1.5"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M172.30 65H218.90A23.30 23.30 0 1 0 213.45 79.98"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M272.92 80.59A23.30 23.30 0 1 1 272.92 49.41"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M287.80 65.00a23.30 23.30 0 1 0 46.60 0a23.30 23.30 0 1 0 -46.60 0Z"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M351.80 38V92M351.80 61.70a20 20 0 0 1 20 -20h1.5"/><mask id="orw" maskUnits="userSpaceOnUse" x="376.30" y="36.00" width="58.00" height="58.00"><rect x="376.30" y="36.00" width="58.00" height="58.00" fill="#fff"/><g fill="none" stroke="#000"><path stroke-width="11.25" d="M436.50 10.00V70.40L421.77 80.12"/><path stroke-width="16.03" d="M428.81 75.47L413.09 85.85"/></g></mask><g mask="url(#orw)"><path fill="currentColor" fill-rule="evenodd" d="M378.30 65.00a27.00 27.00 0 1 0 54.00 0a27.00 27.00 0 1 0 -54.00 0ZM385.59 65.00a19.71 19.71 0 1 0 39.42 0a19.71 19.71 0 1 0 -39.42 0ZM387.07 65.00a18.23 18.23 0 1 0 36.45 0a18.23 18.23 0 1 0 -36.45 0ZM394.50 65.00a10.80 10.80 0 1 0 21.60 0a10.80 10.80 0 1 0 -21.60 0Z"/><path fill="#FF9A6B" fill-rule="evenodd" d="M394.50 65.00a10.80 10.80 0 1 0 21.60 0a10.80 10.80 0 1 0 -21.60 0ZM402.87 65.00a2.43 2.43 0 1 0 4.86 0a2.43 2.43 0 1 0 -4.86 0Z"/></g><g class="arm"><g fill="none" stroke="currentColor" stroke-linejoin="round"><path stroke-width="5.62" d="M436.50 10.00V70.40L421.77 80.12"/><path stroke-width="10.40" d="M426.46 77.02L415.43 84.30"/></g><circle cx="436.50" cy="10.00" r="7.31" fill="currentColor"/></g></svg></b><p>Das Gästebuch, das zur Schallplatte wird. Für Hochzeit, Party und Geburtstag.</p><span class="go"><i></i><span>Coming soon</span></span></a>
-        <a class="app wav" data-app="wavr"><svg class="art" viewBox="3 0 40 40" aria-hidden="true"><g class="bars" fill="#11100F"><rect x="6" y="16.0" width="2.4" height="8" rx="1.2"/><rect x="10" y="12.0" width="2.4" height="16" rx="1.2"/><rect x="14" y="7.0" width="2.4" height="26" rx="1.2"/><rect x="18" y="13.0" width="2.4" height="14" rx="1.2"/><rect x="22" y="5.0" width="2.4" height="30" rx="1.2"/><rect x="26" y="10.0" width="2.4" height="20" rx="1.2"/><rect x="30" y="15.0" width="2.4" height="10" rx="1.2"/><rect x="34" y="11.0" width="2.4" height="18" rx="1.2"/><rect x="38" y="17.0" width="2.4" height="6" rx="1.2"/></g></svg><b>WAVR</b><p>Tracks vorbereiten, Cues setzen, Energie lesen. Direkt im Browser.</p><span class="go"><i></i><span>Coming soon</span></span></a>
+        <div class="app cou" data-app="couple"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path class="heart" d="M60 58C46 46 34 38 34 26a13 13 0 0 1 26-3 13 13 0 0 1 26 3c0 12-12 20-26 32z" fill="#C2305F"/><path d="M16 120V84a21 21 0 0 1 42 0v36z" fill="#FF8D8D"/><g class="eyes"><g fill="#fff"><circle cx="30" cy="85" r="4.9"/><circle cx="44" cy="85" r="4.9"/></g><g class="pu" fill="#2B1840"><circle cx="30.8" cy="85.6" r="2.8"/><circle cx="44.8" cy="85.6" r="2.8"/></g></g><path d="M33.500 95q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/><path d="M63 120V91a19.500 19.500 0 0 1 39 0v29z" fill="#C98BBD"/><g class="eyes"><g fill="#fff"><circle cx="76" cy="92" r="4.6"/><circle cx="89" cy="92" r="4.6"/></g><g class="pu" fill="#2B1840"><circle cx="75.2" cy="92.6" r="2.6"/><circle cx="88.2" cy="92.6" r="2.6"/></g></g><path d="M79 101q3.500 3 7 0" fill="none" stroke="#3B1A2A" stroke-width="1.8" stroke-linecap="round"/></svg><b>Couple-App</b><p>Kalender, Listen und wichtige Tage für zwei. Ende-zu-Ende verschlüsselt.</p><span class="go"><i></i><span>Coming soon</span></span></div>
+        <div class="app fri" data-app="friends"><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M35 120V55a25 25 0 0 1 50 0v65z" fill="#FF7A59"/><g class="eyes"><g fill="#fff"><circle cx="52" cy="54" r="5.6"/><circle cx="68" cy="54" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="53.5" cy="55.2" r="3.1"/><circle cx="69.5" cy="55.2" r="3.1"/></g></g><path d="M0 120V87a25 25 0 0 1 50 0v33z" fill="#2B1840"/><g class="eyes"><g fill="#fff"><circle cx="19" cy="87" r="5.6"/><circle cx="35" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="20.5" cy="88.2" r="3.1"/><circle cx="36.5" cy="88.2" r="3.1"/></g></g><path d="M70 120V87a25 25 0 0 1 50 0v33z" fill="#6B9BFF"/><g class="eyes"><g fill="#fff"><circle cx="84" cy="87" r="5.6"/><circle cx="100" cy="87" r="5.6"/></g><g class="pu" fill="#2B1840"><circle cx="82.5" cy="88.2" r="3.1"/><circle cx="98.5" cy="88.2" r="3.1"/></g></g></svg><b>Friends-App</b><p>Findet den Termin, an dem alle können. Mit Umfragen und geteilten Kosten.</p><span class="go"><i></i><span>Coming soon</span></span></div>
+        <div class="app rec" data-app="onrecord"><svg class="art" viewBox="-2 -1 104 104" aria-hidden="true"><g><mask id="ors1" maskUnits="userSpaceOnUse" x="-2.00" y="16.00" width="84.00" height="84.00"><rect x="-2.00" y="16.00" width="84.00" height="84.00" fill="#fff"/><g fill="none" stroke="#000"><path stroke-width="18.05" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="24.70" d="M76.29 73.44L49.64 89.04"/></g></mask><g mask="url(#ors1)"><path fill="#F6EEE4" fill-rule="evenodd" d="M0.00 58.00a40.00 40.00 0 1 0 80.00 0a40.00 40.00 0 1 0 -80.00 0ZM23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0Z"/><path fill="#FF9A6B" fill-rule="evenodd" d="M23.20 58.00a16.80 16.80 0 1 0 33.60 0a16.80 16.80 0 1 0 -33.60 0ZM34.80 58.00a5.20 5.20 0 1 0 10.40 0a5.20 5.20 0 1 0 -10.40 0Z"/></g><g class="arm"><g fill="none" stroke="#F6EEE4" stroke-linejoin="round"><path stroke-width="9.50" d="M89.00 12.00V66.00L64.40 80.40"/><path stroke-width="16.15" d="M72.60 75.60L53.33 86.88"/></g><circle cx="89.00" cy="12.00" r="11.40" fill="#F6EEE4"/></g></g></svg><b><svg class="or-word" viewBox="0 0 444.31 92.50" role="img" aria-label="On Record"><path fill="none" stroke="currentColor" stroke-width="7.4" d="M3.70 65.00a23.30 23.30 0 1 0 46.60 0a23.30 23.30 0 1 0 -46.60 0Z"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M67.70 38V92M67.70 62.70a21 21 0 0 1 42 0V92"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M144.10 38V92M144.10 61.70a20 20 0 0 1 20 -20h1.5"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M172.30 65H218.90A23.30 23.30 0 1 0 213.45 79.98"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M272.92 80.59A23.30 23.30 0 1 1 272.92 49.41"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M287.80 65.00a23.30 23.30 0 1 0 46.60 0a23.30 23.30 0 1 0 -46.60 0Z"/><path fill="none" stroke="currentColor" stroke-width="7.4" d="M351.80 38V92M351.80 61.70a20 20 0 0 1 20 -20h1.5"/><mask id="orw" maskUnits="userSpaceOnUse" x="376.30" y="36.00" width="58.00" height="58.00"><rect x="376.30" y="36.00" width="58.00" height="58.00" fill="#fff"/><g fill="none" stroke="#000"><path stroke-width="11.25" d="M436.50 10.00V70.40L421.77 80.12"/><path stroke-width="16.03" d="M428.81 75.47L413.09 85.85"/></g></mask><g mask="url(#orw)"><path fill="currentColor" fill-rule="evenodd" d="M378.30 65.00a27.00 27.00 0 1 0 54.00 0a27.00 27.00 0 1 0 -54.00 0ZM385.59 65.00a19.71 19.71 0 1 0 39.42 0a19.71 19.71 0 1 0 -39.42 0ZM387.07 65.00a18.23 18.23 0 1 0 36.45 0a18.23 18.23 0 1 0 -36.45 0ZM394.50 65.00a10.80 10.80 0 1 0 21.60 0a10.80 10.80 0 1 0 -21.60 0Z"/><path fill="#FF9A6B" fill-rule="evenodd" d="M394.50 65.00a10.80 10.80 0 1 0 21.60 0a10.80 10.80 0 1 0 -21.60 0ZM402.87 65.00a2.43 2.43 0 1 0 4.86 0a2.43 2.43 0 1 0 -4.86 0Z"/></g><g class="arm"><g fill="none" stroke="currentColor" stroke-linejoin="round"><path stroke-width="5.62" d="M436.50 10.00V70.40L421.77 80.12"/><path stroke-width="10.40" d="M426.46 77.02L415.43 84.30"/></g><circle cx="436.50" cy="10.00" r="7.31" fill="currentColor"/></g></svg></b><p>Das Gästebuch, das zur Schallplatte wird. Für Hochzeit, Party und Geburtstag.</p><span class="go"><i></i><span>Coming soon</span></span></div>
+        <div class="app wav" data-app="wavr"><svg class="art" viewBox="3 0 40 40" aria-hidden="true"><g class="bars" fill="#11100F"><rect x="6" y="16.0" width="2.4" height="8" rx="1.2"/><rect x="10" y="12.0" width="2.4" height="16" rx="1.2"/><rect x="14" y="7.0" width="2.4" height="26" rx="1.2"/><rect x="18" y="13.0" width="2.4" height="14" rx="1.2"/><rect x="22" y="5.0" width="2.4" height="30" rx="1.2"/><rect x="26" y="10.0" width="2.4" height="20" rx="1.2"/><rect x="30" y="15.0" width="2.4" height="10" rx="1.2"/><rect x="34" y="11.0" width="2.4" height="18" rx="1.2"/><rect x="38" y="17.0" width="2.4" height="6" rx="1.2"/></g></svg><b>WAVR</b><p>Tracks vorbereiten, Cues setzen, Energie lesen. Testphase, nur auf Einladung.</p><span class="go"><i></i><span>Coming soon</span></span></div>
       </div>
     </div></div>
   </section>
@@ -567,6 +585,20 @@ a.app[href]:active{transform:scale(.985)}
   <button data-go="kontakt">Kontakt</button>
 </nav>
 
+<div class="sheet" id="inst" role="dialog" aria-modal="true" aria-labelledby="instT">
+  <div class="bd" data-x></div>
+  <div class="panel inst">
+    <div class="grab"></div>
+    <button class="close" data-x aria-label="Schließen">×</button>
+    <h3 id="instT"></h3>
+    <div class="dev" id="instDev" role="group"><button type="button" data-d="ios">iPhone</button><button type="button" data-d="android">Android</button><button type="button" data-d="pc">Computer</button></div>
+    <ol class="steps" id="instSteps"></ol>
+    <p class="note" id="instNote"></p>
+    <a class="ob" id="instOpen" target="_blank" rel="noopener"></a>
+    <a class="ask" id="instAsk" target="_blank" rel="noopener" href="https://wa.me/491771846741?text=Hey%20Jamie!%20Ich%20w%C3%BCrde%20gern%20WAVR%20testen.%20Meine%20E-Mail-Adresse%3A%20"></a>
+  </div>
+</div>
+
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Übersicht">
   <div class="bd" data-close></div>
   <div class="panel">
@@ -612,9 +644,10 @@ const CONFIG = {
       { id: "goldstaub",   name: "Goldstaub",   kanji: "秋", months: [9, 10, 11], live: true,  de: "Herbstblend",   en: "Autumn blend", c: ["#603829", "#C1623F", "#EA9770"] },
     ],
   },                   // z. B. "https://instagram.com/hinoko.coffee"
-  // Apps: Link eintragen = Knopf "App öffnen". Leer = "Coming soon".
-  // On Record: https://getonrecord.de/ · Couple-App: https://couple-app.jamie-lee-riedel.workers.dev/
-  apps: { onrecord: "", friends: "https://jamieriedel.github.io/lange-leitung/", couple: "", wavr: "" },
+  // Apps: Link eintragen = Knöpfe "Öffnen" und "Installieren". Leer = "Coming soon".
+  // On Record: https://getonrecord.de/
+  // WAVR: geschützte Testadresse. Neue Leute in Cloudflare freischalten: Zero Trust → Access → Policies → "WAVR: Jamie und Tester"
+  apps: { onrecord: "", friends: "https://jamieriedel.github.io/lange-leitung/", couple: "https://couple-app.jamie-lee-riedel.workers.dev/", wavr: "https://wavr-35n.pages.dev/" },
 };
 const ACCOUNTS = [
   { name: "Instagram",              url: CONFIG.jalr.instagram,   c: "#C8FF2E", d: "@jamieriedel" },
@@ -643,7 +676,7 @@ const ACCOUNTS = [
   });
   $$("[data-app]").forEach((a) => {
     const v = CONFIG.apps[a.dataset.app]; if (!v) return;
-    a.href = v; a.target = "_blank"; a.rel = "noopener"; $(".go span", a).textContent = "App öffnen";
+    $(".go", a).outerHTML = `<div class="acts"><a href="${v}" target="_blank" rel="noopener">Öffnen</a><button type="button" data-inst="${a.dataset.app}">Installieren</button></div>`;
   });
   // Kanal-Liste in der Übersicht
   $("#accList").innerHTML = ACCOUNTS.filter((a) => a.url).map((a) =>
@@ -664,8 +697,8 @@ const ACCOUNTS = [
     "ganz NRW": "all of NRW",
     "Portfolio ansehen": "View portfolio", "Shooting anfragen": "Book a shoot", "Per WhatsApp, Antwort in 24 h": "Via WhatsApp, reply within 24 h",
     "Preise & Pakete": "Prices & packages", "Hochzeit ab 300 €": "Weddings from €300",
-    "Tracks vorbereiten, Cues setzen, Energie lesen. Direkt im Browser.": "Prep tracks, set cues, read the energy. Right in the browser.",
-    "Eigene Apps": "My own apps", "Selbst ausgedacht, selbst gebaut": "My ideas, built by me", "Selbst gebaut": "Built by me", "App öffnen": "Open app",
+    "Tracks vorbereiten, Cues setzen, Energie lesen. Testphase, nur auf Einladung.": "Prep tracks, set cues, read the energy. Test phase, invite only.",
+    "Eigene Apps": "My own apps", "Selbst ausgedacht, selbst gebaut": "My ideas, built by me", "Selbst gebaut": "Built by me", "Öffnen": "Open", "Installieren": "Install",
     "Das Gästebuch, das zur Schallplatte wird. Für Hochzeit, Party und Geburtstag.": "The guest book that turns into a record. For weddings, parties and birthdays.",
     "Findet den Termin, an dem alle können. Mit Umfragen und geteilten Kosten.": "Finds the date that works for everyone. With polls and shared costs.",
     "Kalender, Listen und wichtige Tage für zwei. Ende-zu-Ende verschlüsselt.": "Calendar, lists and big days for two. End-to-end encrypted.",
@@ -761,6 +794,54 @@ const ACCOUNTS = [
     if (e.key === "ArrowLeft") go(idx - 1);
   });
   addEventListener("resize", () => { go(idx, false); movePill(); Object.values(FX).forEach((f) => f.resize && f.resize()); });
+
+  // ── Installieren: kurze Anleitung je App und Gerät ──
+  const inst = $("#inst"), UA = navigator.userAgent, NAMES = { couple: "Couple-App", friends: "Friends-App", wavr: "WAVR", onrecord: "On Record" };
+  let instApp = "", instBack = null, dev = /iPhone|iPad|iPod/.test(UA) || (/Mac/.test(UA) && navigator.maxTouchPoints > 1) ? "ios" : /Android/.test(UA) ? "android" : "pc";
+  const HELP = {
+    de: {
+      title: (n) => `${n} installieren`, open: (n) => `${n} öffnen`, ask: "Noch kein Zugang? Schreib mir",
+      login: "Mit deiner freigeschalteten E-Mail-Adresse anmelden. Der Code kommt per Mail.",
+      ios: ["Die App unten in Safari öffnen.", "Auf „Teilen“ tippen. Siehst du es nicht, erst auf ··· neben der Adresse.", "„Zum Home-Bildschirm“ wählen, dann „Hinzufügen“."],
+      android: ["Die App unten in Chrome öffnen.", "Oben rechts auf das Menü ⋮ tippen.", "„App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen."],
+      pc: ["Die App unten in Chrome oder Edge öffnen.", "Rechts in der Adresszeile auf das Installieren-Symbol klicken und bestätigen."],
+      safari: "Lieber Safari am Mac? Dort: Ablage → Zum Dock hinzufügen.",
+      couple: ["Die App unten öffnen.", "Sie zeigt dir beim Einrichten Schritt für Schritt, wie sie auf den Home-Bildschirm kommt."],
+      wpc: ["Oben rechts auf „App installieren“ klicken und bestätigen."], wpcNote: "Am besten in Chrome am Mac oder PC. Deine Musik bleibt auf deinem Gerät. Updates kommen von selbst.",
+      wios: "Auf iPhone und iPad gehen Musikordner, USB-Stick und Controller nicht. Dafür nimm den Computer.",
+    },
+    en: {
+      title: (n) => `Install ${n}`, open: (n) => `Open ${n}`, ask: "No access yet? Message me",
+      login: "Sign in with your invited email address. You get a code by email.",
+      ios: ["Open the app below in Safari.", "Tap Share. If you can't see it, tap ··· next to the address first.", "Choose “Add to Home Screen”, then “Add”."],
+      android: ["Open the app below in Chrome.", "Tap the ⋮ menu at the top right.", "Choose “Install app” or “Add to Home screen”."],
+      pc: ["Open the app below in Chrome or Edge.", "Click the install icon at the right of the address bar and confirm."],
+      safari: "Prefer Safari on a Mac? Use File → Add to Dock.",
+      couple: ["Open the app below.", "While you set it up, it shows you step by step how to add it to your home screen."],
+      wpc: ["Click “App installieren” at the top right and confirm."], wpcNote: "Works best in Chrome on a Mac or PC. Your music stays on your device. Updates arrive automatically.",
+      wios: "On iPhone and iPad, music folders, USB sticks and controllers don't work. Use a computer for those.",
+    },
+  };
+  const paintInst = () => {
+    if (!instApp) return;
+    const h = HELP[lang], n = NAMES[instApp], w = instApp === "wavr";
+    let st = instApp === "couple" && dev !== "pc" ? h.couple : h[dev];
+    if (w) st = dev === "pc" ? [st[0], h.login, ...h.wpc] : [st[0], h.login, ...st.slice(1)];
+    $("#instT").textContent = h.title(n);
+    $("#instSteps").replaceChildren(...st.map((t) => { const li = document.createElement("li"), sp = document.createElement("span"); sp.textContent = t; li.append(sp); return li; }));
+    const note = w ? (dev === "pc" ? h.wpcNote : dev === "ios" ? h.wios : "") : dev === "pc" ? h.safari : "";
+    $("#instNote").textContent = note; $("#instNote").hidden = !note;
+    $("#instOpen").textContent = h.open(n); $("#instOpen").href = CONFIG.apps[instApp];
+    $("#instAsk").textContent = h.ask; $("#instAsk").hidden = !w;
+    $$("#instDev button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === dev)));
+  };
+  const closeInst = () => { if (!inst.classList.contains("open")) return; inst.classList.remove("open"); instBack && instBack.focus({ preventScroll: true }); };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-inst]"); if (!b) return;
+    instApp = b.dataset.inst; instBack = b; paintInst(); inst.classList.add("open"); $(".close", inst).focus();
+  });
+  inst.addEventListener("click", (e) => { const d = e.target.closest("[data-d]"); if (d) { dev = d.dataset.d; paintInst(); } else if (e.target.closest("[data-x]")) closeInst(); });
+  addEventListener("keydown", (e) => e.key === "Escape" && closeInst());
 
   // ── Übersicht ──
   const sheet = $("#sheet");
