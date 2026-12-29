@@ -484,6 +484,7 @@ function sectionContact() {
       <input type="hidden" name="_subject" value="Anfrage über jamieriedel.com" />
       <button type="submit" class="btn form-submit" id="formSubmit">Anfrage senden</button>
       <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      <p class="form-hint">Eure Angaben kommen über den Formulardienst Formspree zu mir. Ich nutze sie nur für eure Anfrage. Mehr dazu in der <a href="/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
       <p class="form-hint">Lieber direkt? Schreibt an <a href="mailto:${esc(k.email)}">${esc(k.email)}</a>.</p>
     </form>
   </div>
