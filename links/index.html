@@ -780,6 +780,8 @@ const ACCOUNTS = [
     if (save) try { localStorage.setItem("jr-lang", l); } catch {}
     if (afterLang) requestAnimationFrame(afterLang);
   };
+  // Gespeicherte iPhone-App: Bestwert und Spielname kommen über die Startadresse. Merken, bevor die Adresse aufgeräumt wird
+  window.__start = location.search; try { const pt = Math.min(99999, parseInt(new URLSearchParams(location.search).get("pt"), 10) || 0); if (pt > (+localStorage.getItem("jr-peak") || 0)) localStorage.setItem("jr-peak", pt); } catch {}
   const wanted = (new URLSearchParams(location.search).get("lang") || saved || (navigator.language || "de")).slice(0, 2).toLowerCase();
   setLang(wanted === "de" ? "de" : "en");
   $("#langBtn").addEventListener("click", () => setLang(lang === "de" ? "en" : "de", true));
@@ -907,7 +909,7 @@ const ACCOUNTS = [
   showBest();
   const play = async () => {
     try {
-      const m = await import("./spiel.js?v=3"); closeSheet();
+      const m = await import("./spiel.js?v=4"); closeSheet();
       m.open({ lang, ios: dev === "ios", standalone: navigator.standalone === true || matchMedia("(display-mode: standalone)").matches, onSave: saveAsApp, onClose: showBest });
     } catch { toast(lang === "en" ? "No connection" : "Keine Verbindung"); }
   };

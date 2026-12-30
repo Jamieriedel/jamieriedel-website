@@ -2,6 +2,7 @@
 exclude:
   - src
   - scripts
+  - server
   - build.mjs
   - ANLEITUNG.md
   - README.md

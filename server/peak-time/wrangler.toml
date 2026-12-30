@@ -1,0 +1,23 @@
+# Bestenliste für das Spiel "Peak Time" (links/spiel.js)
+# Einrichten: Cloudflare → Workers → Create → Import a repository → jamieriedel-website,
+# Projektname "peak-time", Root directory "server/peak-time". Danach stellt jeder Push auf main automatisch online.
+name = "peak-time"
+main = "worker.js"
+compatibility_date = "2026-11-16"
+workers_dev = true
+preview_urls = false
+
+# Nur Fehler, keine Protokolle der Aufrufe
+[observability]
+enabled = true
+[observability.logs]
+enabled = true
+invocation_logs = false
+
+[[durable_objects.bindings]]
+name = "SCORES"
+class_name = "Scores"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Scores"]

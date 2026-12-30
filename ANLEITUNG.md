@@ -138,3 +138,12 @@ Ohne diesen Schritt öffnet das Formular nur das E-Mail-Programm der Besucher. M
 | Domain | inklusive/separat | ~10–15 €/Jahr |
 | Formular | inklusive | 0 € (Formspree Free) |
 | **Gesamt** | **~150 €/Jahr** | **~10–15 €/Jahr** |
+
+
+---
+
+## Spiel „Peak Time“ (jamieriedel.com/links)
+
+- **Eigene Musik je Stufe:** Datei nach `links/sound/` laden und in `links/spiel.js` ganz oben bei der Stufe unter `loop` eintragen, z. B. `loop: "sound/schranz.mp3"`. Sauber geschnittene Schleife, nur eigene oder lizenzierte Sounds.
+- **Bestenliste:** Server liegt in `server/peak-time` (Cloudflare Worker „peak-time“, stellt sich nach dem Verbinden bei jedem Push selbst online).
+- **Namen entfernen:** in `server/peak-time/worker.js` bei `GESPERRT` eintragen und pushen.
