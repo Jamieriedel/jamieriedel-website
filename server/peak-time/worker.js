@@ -2,7 +2,10 @@
    Gespeichert werden nur Name, Punkte, Stufe, Tag und ein Hash des Schlüssels. Keine IP, keine Kennungen.
    GET  /top?n=NAME            Liste, dazu die eigene Umgebung
    POST /score {n,k,s,st,d}    Punkte eintragen (nur wenn höher), d = Dauer der Runde in Sekunden
-   POST /delete {n,k}          eigenen Eintrag löschen */
+   POST /delete {n,k}          eigenen Eintrag löschen
+   Zähler für die Website, nur Summen je Tag, Seite und Ereignis:
+   POST /z {p,e}               eins hochzählen (e leer = Aufruf)
+   GET  /zahlen?t=TAGE         Auswertung, nur mit Schlüssel (Authorization: Bearer …) */
 import { DurableObject } from "cloudflare:workers";
 
 const ORIGINS = ["https://jamieriedel.com", "https://www.jamieriedel.com"];
@@ -15,19 +18,31 @@ export const cleanName = (n) => { n = String(n ?? "").normalize("NFKC").trim().r
 export const plausible = (s, d) => Number.isInteger(s) && s > 0 && s <= 60000 && Number.isFinite(d) && d > 0 && s <= 250 + d * 95;
 const hash = async (k) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("peak:" + k)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
+const ZAHLEN_HASH = "ead67a1aa5a2873941ddf2bc7b9d4b25af625c481033e6f5676a6b018b94135a";   // SHA-256 des Schlüssels zur Auswertung, der Schlüssel selbst steht nirgends im Code
+const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+const tag = (ms = Date.now()) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(ms);
+
 export default {
   async fetch(req, env) {
     const o = req.headers.get("Origin") || "", ok = ORIGINS.includes(o) || (env.LOKAL && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o));
     const H = { Vary: "Origin", "X-Content-Type-Options": "nosniff", "Cache-Control": "no-store", ...(ok ? { "Access-Control-Allow-Origin": o } : {}) };
     const out = (b, s = 200) => Response.json(b, { status: s, headers: H });
-    const url = new URL(req.url), db = () => env.SCORES.get(env.SCORES.idFromName("alle"), { locationHint: "weur" });
-    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...H, "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" } });
+    const url = new URL(req.url), db = () => env.SCORES.get(env.SCORES.idFromName("alle"), { locationHint: "weur" }), zd = () => env.ZAHLEN.get(env.ZAHLEN.idFromName("alle"), { locationHint: "weur" });
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...H, "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Max-Age": "86400" } });
     try {
       if (req.method === "GET" && url.pathname === "/top") return out(await db().top(url.searchParams.get("n") || ""));
+      if (req.method === "GET" && url.pathname === "/zahlen") {
+        const k = (req.headers.get("Authorization") || "").replace(/^Bearer /, ""); if ((await sha("zahlen:" + k)) !== ZAHLEN_HASH) return out({ err: "schluessel" }, 401);
+        return out(await zd().lesen(Math.max(1, Math.min(366, parseInt(url.searchParams.get("t"), 10) || 30))));
+      }
       if (req.method !== "POST" || !ok) return out({ err: "nein" }, req.method === "POST" ? 403 : 404);
       if (Number(req.headers.get("Content-Length") || 0) > 500) return out({ err: "zu gross" }, 413);
       const raw = await req.text(); if (raw.length > 500) return out({ err: "zu gross" }, 413);
       let b; try { b = JSON.parse(raw); } catch { b = null; }
+      if (url.pathname === "/z") {
+        if (!b || !/^[a-z0-9\/-]{1,40}$/.test(b.p) || typeof b.e !== "string" || !/^(|(von|Karte|Klick|Anfrage) [\p{L}\p{N} ().-]{1,40})$/u.test(b.e)) return out({ err: "form" }, 400);
+        await zd().plus(await hash(req.headers.get("CF-Connecting-IP") || "?"), b.p, b.e); return new Response(null, { status: 204, headers: H });
+      }
       const n = b && cleanName(b.n), k = b && typeof b.k === "string" && /^[\w-]{16,64}$/.test(b.k) ? b.k : null;
       if (!n) return out({ err: "name" }, 400); if (!k) return out({ err: "key" }, 400);
       const who = await hash(req.headers.get("CF-Connecting-IP") || "?"), h = await hash(k);
@@ -64,4 +79,20 @@ export class Scores extends DurableObject {
     return this.top(n);
   }
   remove(n, k) { const f = fold(n), old = this.sql.exec("SELECT k FROM s WHERE f = ?", f).toArray()[0]; if (!old || old.k !== k) return { ok: false }; this.sql.exec("DELETE FROM s WHERE f = ?", f); return { ok: true }; }
+}
+
+/* Zähler: eine Zeile je Tag, Seite und Ereignis. Keine IP, keine Kennung, keine Uhrzeit */
+export class Zahlen extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env); this.sql = ctx.storage.sql; this.rate = new Map(); this.min = 0;
+    this.sql.exec("CREATE TABLE IF NOT EXISTS z (d TEXT NOT NULL, p TEXT NOT NULL, e TEXT NOT NULL, c INTEGER NOT NULL, PRIMARY KEY (d, p, e)) WITHOUT ROWID");
+  }
+  plus(who, p, e) {
+    const m = Math.floor(Date.now() / 60000); if (m !== this.min) { this.min = m; this.rate.clear(); }   // Bremse: 60 je Minute, nur im Arbeitsspeicher
+    const n = (this.rate.get(who) || 0) + 1; this.rate.set(who, n); if (n > 60) return;
+    const d = tag(), da = this.sql.exec("SELECT 1 FROM z WHERE d = ? AND p = ? AND e = ?", d, p, e).toArray().length;
+    if (!da) { if (this.sql.exec("SELECT COUNT(*) c FROM z WHERE d = ?", d).one().c >= 400) return; this.sql.exec("DELETE FROM z WHERE d < ?", tag(Date.now() - 730 * 864e5)); }
+    this.sql.exec("INSERT INTO z (d, p, e, c) VALUES (?, ?, ?, 1) ON CONFLICT (d, p, e) DO UPDATE SET c = c + 1", d, p, e);
+  }
+  lesen(t) { const ab = tag(Date.now() - (t - 1) * 864e5); return { heute: tag(), ab, z: this.sql.exec("SELECT d, p, e, c FROM z WHERE d >= ? ORDER BY d", ab).toArray() }; }
 }

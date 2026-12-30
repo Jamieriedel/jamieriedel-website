@@ -110,6 +110,7 @@
         body: new FormData(form)
       }).then(function (res) {
         if (!res.ok) throw new Error('send failed');
+        if (window.zaehle) window.zaehle('Anfrage gesendet');
         showStatus('Danke! Die Anfrage ist angekommen – ich melde mich innerhalb von 24 Stunden.', 'ok');
         form.reset();
       }).catch(function () {

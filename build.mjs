@@ -247,6 +247,7 @@ ${whatsappButton()}
 </div>
 
 <script src="/site.js" defer></script>
+<script src="/zaehler.js?v=1" defer></script>
 </body>
 </html>
 `;

@@ -29,7 +29,7 @@ window.SITE_CONTENT = {
   },
 
   // ---------- CONVERSION-ELEMENTE ----------
-  availabilityNote: "Für 2026 sind noch einzelne Hochzeitstermine frei",
+  availabilityNote: "Für 2027 sind noch einzelne Hochzeitstermine frei",
   responsePromise: "Ich melde mich innerhalb von 24 Stunden bei euch.",
 
   // ---------- HERO ----------

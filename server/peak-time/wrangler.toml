@@ -1,4 +1,4 @@
-# Bestenliste für das Spiel "Peak Time" (links/spiel.js)
+# Bestenliste für das Spiel "Peak Time" (links/spiel.js) und anonymer Zähler für die Website (zaehler.js)
 # Einrichten: Cloudflare → Workers → Create → Import a repository → jamieriedel-website,
 # Projektname "peak-time", Root directory "server/peak-time". Danach stellt jeder Push auf main automatisch online.
 name = "peak-time"
@@ -18,6 +18,14 @@ invocation_logs = false
 name = "SCORES"
 class_name = "Scores"
 
+[[durable_objects.bindings]]
+name = "ZAHLEN"
+class_name = "Zahlen"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Scores"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Zahlen"]
