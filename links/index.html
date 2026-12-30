@@ -179,14 +179,19 @@ canvas.fx{width:100%;height:100%}
 /* ═════ 1 · JΛLR ═════ */
 #jalr{--acid:#C8FF2E;background:#060607;color:#EDEDE6;
   --lk-bg:rgba(237,237,230,.05);--lk-line:rgba(237,237,230,.12);--lk-hover:rgba(237,237,230,.1);--pri-bg:#C8FF2E;--pri-fg:#060607}
-.wordmark{width:min(100%,430px);height:auto;margin-top:16px;overflow:visible}
+#jalr .scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 40%,rgba(6,6,7,.55) 58%,rgba(6,6,7,.9) 74%,#060607 92%)}
+#jalr .lam{position:absolute;z-index:-1;left:50%;top:44%;width:150vmin;transform:translate(-50%,-50%);opacity:.07}
+.wordmark{width:min(78vw,380px);height:auto;margin-top:16px;overflow:visible}
 .wordmark path{fill:none;stroke:currentColor;stroke-width:13;stroke-linecap:square;stroke-linejoin:miter}
 .wordmark .a{stroke:var(--acid)}
 .card.on .wordmark path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s var(--ease) forwards}
 .card.on .wordmark path:nth-child(2){animation-delay:.12s}.card.on .wordmark path:nth-child(3){animation-delay:.24s}.card.on .wordmark path:nth-child(4){animation-delay:.36s}
 @keyframes draw{to{stroke-dashoffset:0}}
 .quote{font-weight:500;font-size:clamp(24px,7vw,34px);line-height:1.12;letter-spacing:-.02em;margin-top:22px;text-wrap:balance}
-.genres{margin-top:14px;font-size:14px;opacity:.72}
+.genres{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin-top:16px;font-size:11px;letter-spacing:.09em;white-space:nowrap;text-transform:uppercase;font-weight:500}
+.genres i{font-style:normal;color:var(--acid)}
+.genres .dot{width:8px;height:8px;border-radius:50%;background:var(--acid);box-shadow:0 0 16px var(--acid);animation:beat .46875s steps(1) infinite;margin-right:4px}
+@keyframes beat{0%{opacity:1}30%{opacity:.25}}
 #jalr h2{font-weight:500;font-size:clamp(28px,8vw,40px);line-height:1.05;letter-spacing:-.025em;margin-top:18px}
 #jalr h2 em{font-style:normal;color:var(--acid)}
 
@@ -463,8 +468,11 @@ canvas.fx{width:100%;height:100%}
   <!-- ═════════ 1 · JΛLR ═════════ -->
   <section class="card" id="jalr" data-ui="#060607,#EDEDE6,#C8FF2E" aria-label="JΛLR – DJ">
     <canvas class="fx" id="fxJalr" aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+    <svg class="lam" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 96 L50 6 L92 96" fill="none" stroke="#EDEDE6" stroke-width="2.2"/></svg>
     <div class="scroll"><div class="inner">
       <h2 class="sr">JΛLR</h2>
+      <p class="kicker rv">DJ</p>
       <svg class="wordmark rv" viewBox="0 0 372 100" role="img" aria-label="JΛLR">
         <path d="M60 8 V64 A27 27 0 0 1 6 64"/>
         <path class="a" d="M96 94 L137 8 L178 94"/>
@@ -472,7 +480,7 @@ canvas.fx{width:100%;height:100%}
         <path d="M298 94 V14 H334 A21 21 0 0 1 334 56 H304 M330 56 L366 94"/>
       </svg>
       <p class="quote rv">If music connects people,<br>techno is pure love.</p>
-      <p class="genres rv">Hard Techno · Bounce · Groove · Schranz</p>
+      <p class="genres rv"><span class="dot" aria-hidden="true"></span>Hard Techno <i>•</i> Bounce <i>•</i> Groove <i>•</i> Schranz</p>
       <div class="links rv">
         <a class="lk primary" href="mailto:jamie.lee.riedel@gmail.com?subject=Booking%20J%CE%9BLR" data-cfg="bookingMail">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
@@ -985,28 +993,32 @@ const ACCOUNTS = [
     ["jalr", "hinoko", "foto", "apps"].forEach((id, k) => { const b = $(`.idx [data-go=${id}]`), on = () => { focus = k; if (str[k]) pluck(k, 40, 500); }, off = () => { if (focus === k) focus = -1; }; b.addEventListener("pointerenter", on); b.addEventListener("focus", () => b.matches(":focus-visible") && on()); ["pointerleave", "pointercancel", "blur"].forEach((n) => b.addEventListener(n, off)); });
   }
 
-  // JΛLR: Laser aus der Spitze vom Λ, im Takt. Alle vier Takte ein neues Muster
-  const jc = $("#fxJalr"), wm = $(".wordmark"); let jx, jw, jh;
+  // JΛLR: Spektrum auf 128 BPM
+  const jc = $("#fxJalr"); let jx, jw, jh;
   const jSetup = () => ([jx, jw, jh] = sizeCanvas(jc));
-  const BEAT = 60 / 140, RAYS = 11;
+  const BEAT = 60 / 128, N = 48, seeds = Array.from({ length: N }, (_, i) => Math.random());
   const jalrFx = loop((t) => {
     if (!jx) jSetup();
     jx.clearRect(0, 0, jw, jh);
-    const r = wm.getBoundingClientRect(), o = jc.getBoundingClientRect(), ox = r.left - o.left + r.width * (137 / 372), oy = r.top - o.top - r.width * .012;
-    const bt = t / BEAT, kick = Math.pow(1 - (bt % 1), 2), mode = Math.floor(bt / 16) % 3, on = reduce ? 1 : Math.min(1, Math.max(0, (t - .9) / .7)), len = Math.hypot(jw, jh) * 1.05;
-    jx.globalCompositeOperation = "lighter";
-    let g = jx.createRadialGradient(ox, oy, 0, ox, oy, jw * .6); g.addColorStop(0, `rgba(200,255,46,${(.16 + kick * .16) * on})`); g.addColorStop(1, "rgba(200,255,46,0)"); jx.fillStyle = g; jx.fillRect(0, 0, jw, jh);
-    for (let i = 0; i < RAYS; i++) {
-      const f = i / (RAYS - 1) - .5; let a, p;
-      if (mode === 0) { a = f * (1.5 + Math.sin(bt * .39) * .75); p = .45 + kick * .55; }                                  // Fächer öffnet und schließt
-      else if (mode === 1) { a = (i % 2 ? 1 : -1) * Math.sin(bt * .2 + Math.floor(i / 2) * .22) * 1.05; p = .4 + .6 * kick; }   // zwei Bündel kreuzen sich
-      else { a = f * 2.1 + Math.sin(bt * .13) * .2; p = .1 + .9 * Math.pow(Math.max(0, Math.cos((f * 5 - bt * .5) * Math.PI)), 6); }   // Welle läuft durch
-      const x = ox + Math.sin(a) * len, y = oy - Math.cos(a) * len, al = p * on;
-      g = jx.createLinearGradient(ox, oy, x, y); g.addColorStop(0, `rgba(200,255,46,${.95 * al})`); g.addColorStop(.35, `rgba(200,255,46,${.42 * al})`); g.addColorStop(.85, "rgba(200,255,46,0)");
-      jx.strokeStyle = g; jx.lineCap = "round"; jx.lineWidth = 6; jx.globalAlpha = .22; jx.beginPath(); jx.moveTo(ox, oy); jx.lineTo(x, y); jx.stroke(); jx.lineWidth = 1.4; jx.globalAlpha = 1; jx.stroke();
+    const ph = (t % BEAT) / BEAT, kick = Math.pow(1 - ph, 3);
+    const bw = jw / N, base = jh * .55;
+    for (let i = 0; i < N; i++) {
+      const f = i / N, s = seeds[i];
+      const low = Math.max(0, 1 - f * 2.2) * kick;
+      const mid = (Math.sin(t * (2 + s * 3) + i * .7) * .5 + .5) * .35 * (1 - Math.abs(f - .5));
+      const hat = f > .6 ? ((t / (BEAT / 2)) % 1 < .25 ? .45 * s : .08) : 0;
+      const v = Math.min(1, low * .9 + mid + hat + .03);
+      const h = v * jh * .32;
+      jx.fillStyle = `rgba(237,237,230,${.05 + v * .12})`;
+      jx.fillRect(i * bw + 1, base - h, bw - 2, h);
+      jx.fillStyle = `rgba(200,255,46,${.03 + v * .06})`;
+      jx.fillRect(i * bw + 1, base + 4, bw - 2, h * .35);
     }
-    jx.fillStyle = `rgba(250,255,230,${(.5 + kick * .5) * on})`; jx.beginPath(); jx.arc(ox, oy, 2.4 + kick * 2, 0, 6.3); jx.fill();
-    jx.globalCompositeOperation = "source-over";
+    // Scanline
+    const y = ((t * .25) % 1) * jh;
+    jx.fillStyle = "rgba(200,255,46,.06)"; jx.fillRect(0, y, jw, 1);
+    // Strobe-Flash auf jeder vierten Zählzeit
+    if (Math.floor(t / BEAT) % 16 === 15 && ph < .12) { jx.fillStyle = "rgba(237,237,230,.05)"; jx.fillRect(0, 0, jw, jh); }
   }, jSetup);
 
   // Fotografie: Bilder im Wechsel, werden erst auf der Karte geladen. 960 = größere Fassung gibt es nicht. Tippen aufs Bild: nächstes
