@@ -7,21 +7,21 @@
 <meta name="description" content="Alles von Jamie-Lee Riedel an einem Ort: JΛLR (Techno), hinoko® Specialty Coffee, Jamie's Lens Fotografie, WAVR und eigene Apps.">
 <meta name="theme-color" content="#0B0A09">
 <link rel="canonical" href="https://jamieriedel.com/links/">
-<meta property="og:title" content="Jamie-Lee Riedel · JΛLR · hinoko · Jamie's Lens">
-<meta property="og:description" content="DJ, Kaffee, Fotografie, Apps. Einmal wischen, alles sehen.">
+<meta property="og:title" content="Jamie-Lee Riedel">
+<meta property="og:description" content="Techno, Kaffee, Fotos und Apps. Alles an einem Ort.">
 <meta property="og:url" content="https://jamieriedel.com/links/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Jamie-Lee Riedel">
-<meta property="og:image" content="https://jamieriedel.com/links/share.jpg">
+<meta property="og:image" content="https://jamieriedel.com/links/share.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jamie-Lee Riedel – JΛLR, hinoko, Jamie's Lens und WAVR">
+<meta property="og:image:alt" content="Jamie-Lee Riedel, daneben ein großes J aus vier farbigen Linien">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jamie-Lee Riedel · JΛLR · hinoko · Jamie's Lens">
-<meta name="twitter:description" content="DJ, Kaffee, Fotografie, Apps. Einmal wischen, alles sehen.">
-<meta name="twitter:image" content="https://jamieriedel.com/links/share.jpg">
+<meta name="twitter:title" content="Jamie-Lee Riedel">
+<meta name="twitter:description" content="Techno, Kaffee, Fotos und Apps. Alles an einem Ort.">
+<meta name="twitter:image" content="https://jamieriedel.com/links/share.jpg?v=3">
 <link rel="icon" href="favicon.png?v=2" type="image/png" sizes="48x48">
 <link rel="icon" href="icon-192.png?v=2" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -141,22 +141,13 @@ canvas.fx{width:100%;height:100%}
 
 /* ═════ 0 · START ═════ */
 #start{--lk-bg:rgba(241,236,228,.06);--lk-line:rgba(241,236,228,.12);background:#0B0A09;color:#F1ECE4}
-#start .inner{margin-top:auto;margin-bottom:auto}
-@media (max-height:760px){#start .inner{margin-bottom:0}}
-#start .orbs{position:absolute;inset:-20%;z-index:-2;filter:blur(60px) saturate(120%);opacity:.75}
-#start .orbs span{position:absolute;border-radius:50%;animation:drift 22s ease-in-out infinite alternate}
-#start .orbs span:nth-child(1){width:55vmax;height:55vmax;left:-10%;top:5%;background:radial-gradient(circle,#C8FF2E33,transparent 65%)}
-#start .orbs span:nth-child(2){width:60vmax;height:60vmax;right:-15%;top:25%;background:radial-gradient(circle,#E8503A40,transparent 65%);animation-duration:28s}
-#start .orbs span:nth-child(3){width:50vmax;height:50vmax;left:15%;bottom:-15%;background:radial-gradient(circle,#C8A97E3a,transparent 65%);animation-duration:25s}
-body[data-tod="morning"] #start .orbs span:nth-child(2){background:radial-gradient(circle,#E8503A5c,transparent 65%)}
-body[data-tod="morning"] #start .orbs span:nth-child(1){background:radial-gradient(circle,#EA977033,transparent 65%)}
-body[data-tod="night"] #start .orbs span:nth-child(1){background:radial-gradient(circle,#C8FF2E4a,transparent 65%)}
-body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient(circle,#5B83BB30,transparent 65%)}
-@keyframes drift{to{transform:translate(6%,-8%) scale(1.12)}}
-.grain{position:absolute;inset:0;z-index:-1;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hello{text-wrap:balance;font-family:var(--serif);font-weight:400;font-size:clamp(46px,13vw,76px);line-height:.98;letter-spacing:-.02em;margin-top:18px}
+#start .inner{margin:auto auto 0}
+/* Hohe Displays: Titel in einer Zeile, das J steht darüber. Flache: zwei Zeilen, das J steht daneben */
+@media (min-height:721px) and (max-width:899px){.hello br{display:none}}
+.mono{transition:opacity .4s}body[data-card=start] .mono{opacity:0;pointer-events:none}
+.hello{text-wrap:balance;font-family:var(--serif);font-weight:400;font-size:clamp(46px,13.2vw,76px);line-height:.98;letter-spacing:-.02em;margin-top:18px}
 .hello em{font-style:italic;color:#E9D9C2}
-.idx{margin-top:26px;border-top:1px solid rgba(241,236,228,.12)}
+.idx{margin-top:22px;border-top:1px solid rgba(241,236,228,.12)}
 .idx button{width:100%;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;text-align:left;padding:13px 2px;border-bottom:1px solid rgba(241,236,228,.12);transition:background .3s}
 .idx button:active{background:rgba(241,236,228,.04)}
 .chip{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;overflow:hidden}
@@ -172,9 +163,8 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 @keyframes nudge{0%{transform:none}38%{transform:translateX(-64px)}62%{transform:translateX(-64px)}100%{transform:none}}
 /* Pfeile am Rand, nur mit Maus */
 .streak{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden;opacity:0}
-.streak i{position:absolute;top:-10%;bottom:-10%;width:70vw;left:15vw;transform:skewX(-18deg);
-  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--sc,#fff) 55%,transparent) 45%,color-mix(in srgb,var(--sc,#fff) 80%,#fff) 50%,color-mix(in srgb,var(--sc,#fff) 55%,transparent) 55%,transparent);filter:blur(18px);mix-blend-mode:screen}
-.streak b{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--sc,#fff),transparent);opacity:.7}
+.streak i{position:absolute;top:-12%;bottom:-12%;width:34.5vw;transform:skewX(-14deg)}
+.streak i:nth-child(1){left:-19vw;background:#C8FF2E}.streak i:nth-child(2){left:15vw;background:#E8503A}.streak i:nth-child(3){left:49vw;background:#C8A97E}.streak i:nth-child(4){left:83vw;background:#FFB224}
 .edge{display:none}
 @media (hover:hover) and (pointer:fine){
   .edge{display:grid;place-items:center;position:fixed;top:50%;z-index:15;width:44px;height:44px;margin-top:-22px;border-radius:50%;
@@ -189,8 +179,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 /* ═════ 1 · JΛLR ═════ */
 #jalr{--acid:#C8FF2E;background:#060607;color:#EDEDE6;
   --lk-bg:rgba(237,237,230,.05);--lk-line:rgba(237,237,230,.12);--lk-hover:rgba(237,237,230,.1);--pri-bg:#C8FF2E;--pri-fg:#060607}
-#jalr .scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 40%,rgba(6,6,7,.55) 58%,rgba(6,6,7,.9) 74%,#060607 92%)}
-.wordmark{width:min(78vw,380px);height:auto;margin-top:16px;overflow:visible}
+.wordmark{width:min(100%,430px);height:auto;margin-top:16px;overflow:visible}
 .wordmark path{fill:none;stroke:currentColor;stroke-width:13;stroke-linecap:square;stroke-linejoin:miter}
 .wordmark .a{stroke:var(--acid)}
 .card.on .wordmark path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s var(--ease) forwards}
@@ -210,12 +199,13 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
   background:radial-gradient(130% 72% at 50% 20%,var(--h1),color-mix(in srgb,var(--h1) 72%,#110800) 38%,#110800 84%);
   --lk-bg:rgba(255,255,249,.05);--lk-line:rgba(255,255,249,.12);--lk-hover:rgba(255,255,249,.09);--pri-bg:#E8503A;--pri-fg:#110800}
 #hinoko .fx{-webkit-mask:linear-gradient(180deg,#000 38%,transparent 66%);mask:linear-gradient(180deg,#000 38%,transparent 66%)}
+#hinoko .scroll{-webkit-mask:none;mask:none}
 #hinoko .inner{flex:1 0 auto;margin:0 auto}
 #hinoko .sol{flex:1 1 0;min-height:128px;margin-bottom:22px;container-type:size;display:grid;place-items:center}
-#hinoko .sun{position:relative;width:min(100cqh,76cqw,340px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:var(--h1);
+#hinoko .sun{position:relative;width:min(100cqh + 34px,92cqw,430px);margin-top:-34px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:var(--h1);
   background:radial-gradient(circle at 36% 28%,var(--h3),color-mix(in srgb,var(--h3) 45%,var(--h2)) 48%,var(--h2) 100%);
   box-shadow:0 0 110px -8px color-mix(in srgb,var(--h2) 75%,transparent),0 0 34px -6px color-mix(in srgb,var(--h3) 55%,transparent)}
-#hinoko .sun span{font-family:"Zen Old Mincho",serif;font-size:min(62cqh,47cqw,211px);line-height:1;transform:translateY(-2%)}
+#hinoko .sun span{font-family:"Zen Old Mincho",serif;font-size:min(62cqh + 21px,57cqw,266px);line-height:1;transform:translateY(-2%)}
 .card.on#hinoko .sun{animation:rise 1.3s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(34%) scale(.86)}to{opacity:1;transform:none}}
 #hinoko .mark{display:flex;align-items:center;gap:12px}
@@ -240,27 +230,31 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 #foto .lk,#foto .kicker,#foto .chips{font-family:"DM Sans",system-ui,sans-serif}
 #foto .lk b{font-weight:500}
 #foto .photo{position:absolute;inset:0;z-index:-2;overflow:hidden}
-#foto .photo img{width:100%;height:74%;object-fit:cover;object-position:50% 22%;filter:brightness(var(--sun-b,.84));transform:scale(1.08);transition:transform 9s ease-out,filter 1.6s}
-#foto.on .photo img{transform:scale(1)}
-#foto .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,14,12,.4) 0%,rgba(16,14,12,0) 18%,rgba(16,14,12,.12) 36%,rgba(16,14,12,.74) 54%,#100E0C 71%)}
+#foto .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 30%);filter:brightness(var(--sun-b,.84));opacity:0;transform:scale(1.12);transition:opacity 1.3s ease,transform 8s cubic-bezier(.2,.5,.3,1),filter 1.6s}
+#foto .photo img.on{opacity:1;transform:none}
+.dots{display:flex;gap:5px;margin-top:20px}.dots i{height:2px;flex:1;border-radius:2px;background:rgba(251,250,247,.26);overflow:hidden}.dots i::after{content:"";display:block;height:100%;background:#FBFAF7;transform:scaleX(0);transform-origin:left}
+.dots i.done::after{transform:none}.dots i.now::after{animation:dotf 5.5s linear forwards}@keyframes dotf{to{transform:none}}
+#foto .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,14,12,.5) 0%,rgba(16,14,12,0) 20%,rgba(16,14,12,0) 38%,rgba(16,14,12,.62) 60%,rgba(16,14,12,.93) 84%,#100E0C 100%)}
 /* Licht nach echtem Sonnenstand über Wuppertal, Werte kommen aus sun() */
-#foto .light{position:absolute;inset:0;height:72%;opacity:var(--sun-o,0);transition:opacity 1.6s;background:radial-gradient(120% 85% at 92% 4%,var(--sun-c,#FFC070),transparent 72%),linear-gradient(180deg,var(--sun-c,#FFC070),transparent);mix-blend-mode:soft-light}
-#foto .light+.light{height:60%;opacity:calc(var(--sun-o,0)*.42);background:radial-gradient(75% 60% at 100% 0%,var(--sun-c,#FFC070),transparent 100%);mix-blend-mode:screen}
+#foto .light{position:absolute;inset:0;opacity:var(--sun-o,0);transition:opacity 1.6s;background:radial-gradient(120% 85% at 92% 4%,var(--sun-c,#FFC070),transparent 72%),linear-gradient(180deg,var(--sun-c,#FFC070),transparent);mix-blend-mode:soft-light}
+#foto .light+.light{opacity:calc(var(--sun-o,0)*.42);background:radial-gradient(75% 60% at 100% 0%,var(--sun-c,#FFC070),transparent 100%);mix-blend-mode:screen}
 .gh{display:flex;align-items:center;gap:9px;margin-top:14px;font:500 13.5px/18px "DM Sans",sans-serif;font-variant-numeric:tabular-nums;color:rgba(251,250,247,.72)}
 .gh svg{width:22px;height:16px;flex:none;color:var(--sun-a,#E2CBA6)}
 .gh.now{color:var(--sun-a,#FFC06A)}
 .gh.now circle{animation:ghp 2.8s ease-in-out infinite}@keyframes ghp{50%{opacity:.45}}
 #foto .kicker{text-shadow:0 1px 12px rgba(0,0,0,.5)}
 #foto h2,#foto .lead{text-shadow:0 2px 24px rgba(16,14,12,.55)}
-#foto h2{font-weight:300;font-size:clamp(44px,12.5vw,70px);line-height:.95;letter-spacing:-.01em;margin-top:14px}
+#foto h2{font-weight:300;font-size:clamp(50px,15.5vw,84px);line-height:.95;letter-spacing:-.01em;margin-top:14px}
 #foto h2 em{font-style:italic;color:var(--sun-a,#E2CBA6);transition:color 1.6s}
 #foto .lead{font-size:19px;line-height:1.45;opacity:.9;max-width:none}
 
 /* ═════ 4 · Apps ═════ */
 #apps{background:#14101B;color:#F6EEE4}
-#apps h2{font-weight:500;font-size:clamp(30px,9vw,44px);line-height:1.04;letter-spacing:-.03em;margin-top:14px;text-wrap:balance}
+#apps h2{font-weight:500;font-size:clamp(40px,14vw,68px);line-height:1;letter-spacing:-.045em;margin-top:0;text-wrap:balance}
 .apps{display:flex;flex-direction:column;gap:10px;margin-top:24px}
 .app{position:relative;display:block;min-height:118px;padding:16px 128px 14px 18px;border-radius:22px;overflow:hidden;background:var(--a-bg);color:var(--a-fg);transition:transform .25s var(--ease)}
+.card .app{transform:translateY(70px) rotate(3deg);transition:transform .8s var(--ease)}.card .app:nth-child(even){transform:translateY(70px) rotate(-3deg)}.card.on .app{transform:none}
+.card.on .app:nth-child(2){transition-delay:.07s}.card.on .app:nth-child(3){transition-delay:.14s}.card.on .app:nth-child(4){transition-delay:.21s}
 .app b{display:block;font-weight:500;font-size:20px;letter-spacing:-.015em;line-height:1.15}
 .app p{font-size:13.5px;line-height:1.4;margin-top:5px;opacity:.86;text-wrap:pretty}
 .app .go{display:inline-flex;align-items:center;gap:7px;margin-top:11px;font-size:12.5px;font-weight:500}
@@ -302,6 +296,9 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 .vcard{position:relative;border-radius:24px;padding:22px;background:#1A1613;color:#EDE7DF;overflow:hidden;box-shadow:0 30px 60px -20px rgba(26,22,19,.45);margin-top:18px;transform-style:preserve-3d;transition:transform .5s var(--ease)}
 .vcard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.09) 45%,transparent 60%);transform:translateX(var(--shine,-60%));transition:transform .5s var(--ease);pointer-events:none}
 .vcard .hd{display:flex;justify-content:space-between;gap:16px}
+.vcard{padding:22px 62px 66px 22px}.vcard .bnd{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.bnd path{fill:none;stroke-width:7;vector-effect:non-scaling-stroke}
+@media (max-width:359px){.vcard{padding:18px 56px 62px 16px}.vcard h3{font-size:23px!important}.vcard .hd{gap:8px!important}.vcard .qr{width:78px!important;height:78px!important;flex-basis:78px!important}}
+.card.on .bnd path{stroke-dasharray:1;animation:bnd 1.3s .25s var(--ease) both}.card.on .bnd path:nth-child(2){animation-delay:.33s}.card.on .bnd path:nth-child(3){animation-delay:.41s}.card.on .bnd path:nth-child(4){animation-delay:.49s}@keyframes bnd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .vcard h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.05}
 .vcard p{font-size:12.5px;opacity:.78;margin-top:6px;line-height:1.5}
 .vcard .qr{position:relative;width:92px;height:92px;flex:0 0 92px;padding:8px;border-radius:12px;background:#EDE7DF;color:#1A1613;cursor:zoom-in;transition:transform .25s var(--ease)}
@@ -321,7 +318,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 .qrfull-hint{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.5}
 .qrfull-x{position:absolute;top:calc(env(safe-area-inset-top) + 16px);right:16px;width:42px;height:42px;border-radius:50%;background:rgba(26,22,19,.07);font-size:22px;display:grid;place-items:center}
 .vcard .qr svg{width:100%;height:100%;display:block}
-#kontakt h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,11vw,58px);line-height:1;letter-spacing:-.015em;margin-top:14px}
+#kontakt h2{font-family:var(--serif);font-weight:400;font-size:clamp(54px,17vw,92px);line-height:.94;letter-spacing:-.025em;margin-top:0}
 #kontakt h2 em{font-style:italic}
 .legal{display:flex;gap:16px;justify-content:center;margin-top:22px;font-size:12px;opacity:.7}
 .legal a,.legal button{text-decoration:underline;text-underline-offset:3px}
@@ -337,7 +334,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 .steps{counter-reset:st}
 .inst .note{font-size:13.5px;line-height:1.5;opacity:.72;margin:16px 2px 0}
 .inst .ob{display:grid;place-items:center;height:52px;border-radius:16px;margin-top:20px;font-weight:500;background:#F1ECE4;color:#0B0A09}
-.inst .ask{display:grid;place-items:center;height:48px;border-radius:16px;margin-top:8px;font-size:15px;box-shadow:inset 0 0 0 1px rgba(241,236,228,.18)}
+.inst .ask{width:100%;display:grid;place-items:center;height:48px;border-radius:16px;margin-top:8px;font-size:15px;box-shadow:inset 0 0 0 1px rgba(241,236,228,.18)}
 .inst .ask[hidden],.inst .ob[hidden]{display:none}
 
 /* ═════ Spiel (links/spiel.js) ═════ */
@@ -412,6 +409,8 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translate(-50%,20px);z-index:50;background:#F1ECE4;color:#0B0A09;font-size:13px;font-weight:500;padding:10px 16px;border-radius:999px;opacity:0;transition:.35s var(--ease);pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+@media (max-height:720px) and (max-width:899px){#foto .shade{background:linear-gradient(180deg,rgba(16,14,12,.5) 0%,rgba(16,14,12,.12) 16%,rgba(16,14,12,.5) 40%,rgba(16,14,12,.82) 62%,#100E0C 92%)}#foto h2{font-size:clamp(44px,13.5vw,60px)}}
+@media (max-width:359px){#foto .lead{font-size:17px}}
 @media (max-height:760px){
   .hello{font-size:clamp(40px,11vw,60px)}
   .idx{margin-top:18px}
@@ -422,11 +421,12 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 }
 @media (min-width:900px){
   .card>.scroll{padding-left:8vw;padding-right:8vw}
-  .inner{margin-left:0}
+  .inner,#start .inner,#hinoko .inner{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .card .rv{opacity:1;transform:none}
+  .card.on .wordmark path{stroke-dasharray:none;stroke-dashoffset:0}
 }
 </style>
 </head>
@@ -445,11 +445,10 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
 
   <!-- ═════════ 0 · START ═════════ -->
   <section class="card" id="start" data-ui="#0B0A09,#F1ECE4,#E8503A" aria-label="Start">
-    <div class="orbs fx" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="grain" aria-hidden="true"></div>
+    <canvas class="fx" id="fxStart" aria-hidden="true"></canvas>
     <div class="scroll"><div class="inner">
       <p class="kicker rv" id="greet">Hi, ich bin Jamie</p>
-      <h1 class="hello rv">Meine<br><em>Projekte</em></h1>
+      <h1 class="hello rv">Meine <br><em>Projekte</em></h1>
       <nav class="idx rv" aria-label="Projekte">
         <button data-go="jalr"><span class="chip" style="background:#060607;box-shadow:inset 0 0 0 1px rgba(237,237,230,.14)"><svg class="gl" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34 L20 7 L32 34" fill="none" stroke="#C8FF2E" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/></svg></span><span class="t">JΛLR<small>Hard Techno · Bounce · Groove · Schranz</small></span><span class="ar" aria-hidden="true">→</span></button>
         <button data-go="hinoko"><span class="chip" style="background:#110800"><img src="hinoko-logo.png" alt="" width="44" height="44"></span></span><span class="t">hinoko®<small>Specialty Coffee, vier Jahreszeiten</small></span><span class="ar" aria-hidden="true">→</span></button>
@@ -463,7 +462,6 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
   <!-- ═════════ 1 · JΛLR ═════════ -->
   <section class="card" id="jalr" data-ui="#060607,#EDEDE6,#C8FF2E" aria-label="JΛLR – DJ">
     <canvas class="fx" id="fxJalr" aria-hidden="true"></canvas>
-    <div class="scrim" aria-hidden="true"></div>
     <div class="scroll"><div class="inner">
       <h2 class="sr">JΛLR</h2>
       <svg class="wordmark rv" viewBox="0 0 372 100" role="img" aria-label="JΛLR">
@@ -511,7 +509,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
   <!-- ═════════ 3 · Fotografie ═════════ -->
   <section class="card" id="foto" data-ui="#100E0C,#FBFAF7,#C8A97E" aria-label="Jamie's Lens Fotografie">
     <div class="photo" aria-hidden="true">
-      <img src="/images/r/hero-960.webp" srcset="/images/r/hero-640.webp 640w, /images/r/hero-960.webp 960w, /images/r/hero-1280.webp 1280w, /images/r/hero-1920.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async">
+      <img class="on" style="--pos:50% 20%" src="/images/r/hero-960.webp" srcset="/images/r/hero-640.webp 640w, /images/r/hero-960.webp 960w, /images/r/hero-1280.webp 1280w, /images/r/hero-1920.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async">
       <div class="light"></div><div class="light"></div>
     </div>
     <div class="shade" aria-hidden="true"></div>
@@ -520,6 +518,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
       <h2 class="rv">Momente,<br>die <em>bleiben</em></h2>
       <p class="lead rv">Hochzeiten, Portraits und Events in NRW.</p>
       <p class="gh rv" id="gh"><svg viewBox="0 0 22 16" aria-hidden="true"><clipPath id="hz"><path d="M0-4h22v15H0z"/></clipPath><g clip-path="url(#hz)"><circle cx="11" cy="8" r="4" fill="currentColor"/></g><path d="M1 12.500h20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span></span></p>
+      <div class="dots rv" id="dots" aria-hidden="true"></div>
       <div class="links rv">
         <a class="lk primary" href="/portfolio/">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
@@ -551,7 +550,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
   <section class="card" id="kontakt" data-ui="#EDE7DF,#1A1613,#A0220D" aria-label="Kontakt">
     <div class="scroll"><div class="inner">
       <h2 class="rv">Lass uns<br><em>reden.</em></h2>
-      <div class="vcard rv" id="vcard">
+      <div class="vcard rv" id="vcard"><svg class="bnd" id="bnd" aria-hidden="true"></svg>
         <div class="hd">
           <div><h3>Jamie-Lee<br>Riedel</h3><p>Techno, Kaffee, Fotos, Code<br>Wuppertal</p></div>
           <button class="qr" id="qrBtn" type="button" aria-label="QR-Code groß anzeigen"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-label="QR-Code zu jamieriedel.com/links"><path stroke="currentColor" d="M0 0.5h7m1 0h2m1 0h1m1 0h3m1 0h4m1 0h7M0 1.5h1m5 0h1m1 0h1m1 0h4m2 0h3m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h3m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h5m1 0h6m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h1m3 0h6M0 8.5h1m1 0h2m1 0h3m3 0h3m1 0h1m1 0h3m2 0h1m2 0h1m1 0h2M2 9.5h4m3 0h2m2 0h3m1 0h8m3 0h1M6 10.5h1m4 0h3m2 0h3m1 0h2m4 0h2M0 11.5h1m2 0h2m3 0h2m1 0h2m3 0h1m3 0h3m1 0h1m3 0h1M2 12.5h2m1 0h3m6 0h2m1 0h1m1 0h1m5 0h2M2 13.5h3m5 0h3m1 0h1m1 0h1m2 0h4m3 0h3M1 14.5h1m1 0h2m1 0h2m4 0h2m1 0h2m2 0h1m2 0h2m2 0h3M0 15.5h1m3 0h2m2 0h2m4 0h1m1 0h1m3 0h4m3 0h1M0 16.5h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h3m1 0h4m1 0h3m1 0h1M1 17.5h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h3M0 18.5h1m1 0h2m2 0h3m1 0h1m1 0h6m2 0h5m1 0h1M5 19.5h1m2 0h1m1 0h1m1 0h3m2 0h1m3 0h1m1 0h1m2 0h1M1 20.5h1m1 0h1m1 0h5m3 0h2m1 0h11M8 21.5h3m1 0h1m2 0h4m1 0h1m3 0h5M0 22.5h7m1 0h1m2 0h2m1 0h2m3 0h2m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h3m2 0h3m2 0h1m1 0h1m3 0h2M0 24.5h1m1 0h3m1 0h1m3 0h2m5 0h1m2 0h5m1 0h1m1 0h1M0 25.5h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h2m1 0h2m1 0h3m1 0h1M0 26.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m6 0h1m2 0h1m3 0h1m4 0h1m1 0h1M0 28.5h7m1 0h1m4 0h1m1 0h1m3 0h3m1 0h2m2 0h1"/></svg><span class="qr-zoom" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></span></button>
@@ -572,7 +571,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
   </section>
 </main>
 
-<div class="streak" id="streak" aria-hidden="true"><i></i><b style="top:38%"></b><b style="top:52%;opacity:.4"></b><b style="top:63%;opacity:.55"></b></div>
+<div class="streak" id="streak" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <button class="edge prev" id="edgePrev" type="button" aria-label="Vorherige Karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button>
 <button class="edge next" id="edgeNext" type="button" aria-label="Nächste Karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button>
 <nav class="rail" id="rail" aria-label="Karten">
@@ -596,6 +595,7 @@ body[data-tod="night"] #start .orbs span:nth-child(3){background:radial-gradient
     <p class="note" id="instNote"></p>
     <a class="ob" id="instOpen" target="_blank" rel="noopener"></a>
     <a class="ask" id="instAsk" target="_blank" rel="noopener" href="https://wa.me/491771846741?text=Hey%20Jamie!%20Ich%20w%C3%BCrde%20gern%20WAVR%20testen.%20Meine%20E-Mail-Adresse%3A%20"></a>
+    <button class="ask" id="instShare" type="button"></button>
   </div>
 </div>
 
@@ -763,17 +763,15 @@ const ACCOUNTS = [
     i = Math.max(0, Math.min(cards.length - 1, i));
     const jump = () => track.scrollTo({ left: i * track.clientWidth, behavior: "auto" });
     if (!smooth || reduce || i === idx || idx < 0 || wooshing || !cards[idx].animate) return jump();
-    // Woosh: aktuelle Karte zieht verschwommen raus, Lichtstreifen in der Farbe des Ziels, neue Karte gleitet rein
+    // Die vier Linien vom J wischen über den Bildschirm, darunter wechselt die Karte
     wooshing = true;
-    const dir = i > idx ? 1 : -1, from = cards[idx], to = cards[i];
-    const streak = $("#streak"); streak.style.setProperty("--sc", to.dataset.ui.split(",")[2]);
-    streak.animate([{ opacity: 0, transform: `translateX(${dir * 90}vw)` }, { opacity: 1, offset: .4 }, { opacity: 0, transform: `translateX(${-dir * 90}vw)` }], { duration: 620, easing: "cubic-bezier(.3,.6,.2,1)" });
-    const out = from.animate([{ transform: "none", filter: "blur(0)", opacity: 1 }, { transform: `translateX(${-dir * 16}%) scale(.95)`, filter: "blur(10px)", opacity: .25 }], { duration: 210, easing: "cubic-bezier(.55,0,.9,.45)", fill: "forwards" });
-    out.onfinish = () => {
-      jump(); out.cancel();
-      to.animate([{ transform: `translateX(${dir * 20}%) scale(.97)`, filter: "blur(12px)", opacity: .3 }, { transform: "none", filter: "blur(0)", opacity: 1 }], { duration: 460, easing: "cubic-bezier(.12,.9,.25,1)" }).onfinish = () => (wooshing = false);
-      setTimeout(() => (wooshing = false), 700);
-    };
+    const dir = i > idx ? 1 : -1, bars = $$("#streak i"), st = $("#streak"), at = (x) => `translateX(${x}vw) skewX(-14deg)`, seq = dir > 0 ? bars : [...bars].reverse();
+    st.style.opacity = 1; let left = 4;
+    seq.forEach((b, k) => {
+      const a = b.animate([{ transform: at(dir * 150) }, { transform: at(0) }], { duration: 250, delay: k * 32, easing: "cubic-bezier(.3,.7,.3,1)", fill: "both" });
+      a.onfinish = () => { if (--left) return; jump(); let out = 4;
+        seq.forEach((c, n) => { const o = c.animate([{ transform: at(0) }, { transform: at(-dir * 150) }], { duration: 300, delay: 30 + n * 38, easing: "cubic-bezier(.6,0,.7,.4)", fill: "both" }); o.onfinish = () => { if (--out) return; st.style.opacity = 0; bars.forEach((q) => q.getAnimations().forEach((z) => z.cancel())); wooshing = false; }; }); };
+    });
   };
   const movePill = () => { const t = tabs[idx]; pill.style.left = t.offsetLeft + "px"; pill.style.width = t.offsetWidth + "px"; };
   const setActive = (i) => {
@@ -783,6 +781,7 @@ const ACCOUNTS = [
     if (navigator.vibrate && idx >= 0 && fired) try { navigator.vibrate(6); } catch {}
     fired = true;
     tabs.forEach((t, k) => t.setAttribute("aria-current", k === i ? "true" : "false"));
+    document.body.dataset.card = cards[i].id;
     const [bg, fg, ac] = cards[i].dataset.ui.split(",");
     const r = document.documentElement.style;
     r.setProperty("--ui-bg", bg); r.setProperty("--ui-fg", fg); r.setProperty("--ui-accent", ac);
@@ -813,7 +812,7 @@ const ACCOUNTS = [
   const HELP = {
     de: {
       page: "Auf den Homebildschirm", out: "Du bist gerade im Browser einer anderen App. Tippe oben auf ··· und dann auf „Im externen Browser öffnen“.",
-      title: (n) => `${n} installieren`, open: (n) => `${n} öffnen`, ask: "Noch kein Zugang? Schreib mir",
+      title: (n) => `${n} installieren`, open: (n) => `${n} öffnen`, ask: "Noch kein Zugang? Schreib mir", send: "An Freunde schicken",
       login: "Mit deiner freigeschalteten E-Mail-Adresse anmelden. Der Code kommt per Mail.",
       ios: ["Die App unten in Safari öffnen.", "Auf „Teilen“ tippen. Siehst du es nicht, erst auf ··· neben der Adresse.", "„Zum Home-Bildschirm“ wählen, dann „Hinzufügen“."],
       android: ["Die App unten in Chrome öffnen.", "Oben rechts auf das Menü ⋮ tippen.", "„App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen."],
@@ -825,7 +824,7 @@ const ACCOUNTS = [
     },
     en: {
       page: "Add to home screen", out: "You are in another app's browser. Tap ··· at the top, then “Open in external browser”.",
-      title: (n) => `Install ${n}`, open: (n) => `Open ${n}`, ask: "No access yet? Message me",
+      title: (n) => `Install ${n}`, open: (n) => `Open ${n}`, ask: "No access yet? Message me", send: "Send to a friend",
       login: "Sign in with your invited email address. You get a code by email.",
       ios: ["Open the app below in Safari.", "Tap Share. If you can't see it, tap ··· next to the address first.", "Choose “Add to Home Screen”, then “Add”."],
       android: ["Open the app below in Chrome.", "Tap the ⋮ menu at the top right.", "Choose “Install app” or “Add to Home screen”."],
@@ -848,7 +847,7 @@ const ACCOUNTS = [
     const note = w ? (dev === "pc" ? h.wpcNote : dev === "ios" ? h.wios : "") : dev === "pc" ? h.safari : "";
     $("#instNote").textContent = note; $("#instNote").hidden = !note;
     $("#instOpen").textContent = h.open(n); $("#instOpen").hidden = own; if (!own) $("#instOpen").href = CONFIG.apps[instApp];
-    $("#instAsk").textContent = h.ask; $("#instAsk").hidden = !w;
+    $("#instAsk").textContent = h.ask; $("#instAsk").hidden = !w; $("#instShare").textContent = h.send; $("#instShare").hidden = own;
     $$("#instDev button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === dev)));
   };
   const closeInst = () => { if (!inst.classList.contains("open")) return; inst.classList.remove("open"); instBack && instBack.focus({ preventScroll: true }); };
@@ -872,6 +871,7 @@ const ACCOUNTS = [
   };
   document.addEventListener("click", (e) => e.target.closest("[data-play]") && play());
   if (location.hash === "#spiel") setTimeout(play, 300);
+  if (location.hash === "#laden-wavr") setTimeout(() => openInst("wavr", $("[data-inst=wavr]")), 900);
   inst.addEventListener("click", (e) => { const d = e.target.closest("[data-d]"); if (d) { dev = d.dataset.d; paintInst(); } else if (e.target.closest("[data-x]")) closeInst(); });
   addEventListener("keydown", (e) => e.key === "Escape" && closeInst());
 
@@ -896,10 +896,9 @@ const ACCOUNTS = [
 
   // ── Teilen ──
   const toast = (t) => { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1900); };
-  $("#shareBtn").addEventListener("click", async () => {
-    const data = { title: "Jamie-Lee Riedel", text: "JΛLR · hinoko · Jamie's Lens", url: "https://jamieriedel.com/links/" };
-    try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); toast(lang === "en" ? "Link copied" : "Link kopiert"); } } catch {}
-  });
+  const share = async (title, url) => { try { if (navigator.share) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(url); toast(lang === "en" ? "Link copied" : "Link kopiert"); } } catch {} };
+  $("#shareBtn").addEventListener("click", () => share("Jamie-Lee Riedel", "https://jamieriedel.com/links/"));
+  $("#instShare").addEventListener("click", () => share(NAMES[instApp], instApp === "wavr" ? "https://jamieriedel.com/wavr/" : CONFIG.apps[instApp]));
 
   // QR-Code groß: zum Scannen hinhalten, Display bleibt solange an
   const qf = $("#qrFull"); let wake = null, lastFocus = null;
@@ -915,6 +914,10 @@ const ACCOUNTS = [
   $("#qrBtn").addEventListener("click", (e) => { e.stopPropagation(); openQR(); });
   qf.addEventListener("click", closeQR);
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !qf.hidden) closeQR(); });
+
+  // Vier Streifen: unten entlang, rechts im Bogen nach oben
+  const band = () => { const v = $("#vcard"), w = v.clientWidth, h = v.clientHeight; $("#bnd").innerHTML = ["#C8FF2E", "#E8503A", "#C8A97E", "#FFB224"].map((c, k) => { const o = 8 + k * 11, r = 52 - k * 11; return `<path pathLength="1" stroke="${c}" d="M-6 ${h - o}H${w - o - r}A${r} ${r} 0 0 0 ${w - o} ${h - o - r}V-6"/>`; }).join(""); };
+  band(); new ResizeObserver(band).observe($("#vcard"));
 
   // Visitenkarte kippt leicht mit dem Finger / der Maus
   const vc = $("#vcard");
@@ -934,28 +937,91 @@ const ACCOUNTS = [
   };
   const sizeCanvas = (c) => { const w = c.clientWidth, h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; const x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); return [x, w, h]; };
 
-  // JΛLR: Spektrum auf 128 BPM
-  const jc = $("#fxJalr"); let jx, jw, jh;
+  // Start: das J als vier Saiten. Linie k gehört zu Projekt k (JΛLR, hinoko, Jamie's Lens, Apps). Antippen zupft
+  const COL = ["#C8FF2E", "#E8503A", "#C8A97E", "#FFB224"], NOTE = [174.6, 261.6, 349.2, 415.3], stc = $("#fxStart"), stS = $("#start .scroll"), greet = $("#greet"), idxEl = $("#start .idx"), helloEl = $("#start .hello");
+  let zx, zw, zh, zsig = "", str = [], jw0 = 0, focus = -1, focusA = 0, zt = 0, ac = null;
+  const PTS = 84;
+  const layJ = () => {
+    const top = greet.offsetTop, sig = [stc.clientWidth, stc.clientHeight, top, idxEl.offsetTop].join(); if (sig === zsig) return; zsig = sig; [zx, zw, zh] = sizeCanvas(stc);
+    let u, x, yB;                                                     // u = Maßstab zum Icon, x = linke Kante, yB = Unterkante
+    if (zw >= 900) { u = Math.min(zw * .36, zh * .62) / 564; x = zw * .56; yB = zh * .8; }
+    else if (zh >= 721) { yB = top - 26; u = Math.min((zw - 44) * .72, (yB - 40) * .92, 380) / 564; x = 22 + Math.max(0, (zw - 564) / 2); }
+    else { yB = idxEl.offsetTop - 16; u = Math.min((zw - 60) * .4, yB * .8, 260) / 564; x = zw - 22 - 564 * u; }
+    const cx = x + 282 * u, cy = yB - 282 * u; jw0 = 40 * u;
+    str = COL.map((c, k) => {
+      const R = (262 - 56 * k) * u, y0 = -30, L1 = Math.max(10, cy - y0), L2 = Math.PI * R, L = L1 + L2, old = str[k], p = [];
+      for (let i = 0; i < PTS; i++) { const q = (i / (PTS - 1)) * L; if (q < L1) p.push([cx + R, y0 + q, 1, 0]); else { const a = (q - L1) / R; p.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R, Math.cos(a), Math.sin(a)]); } }
+      return { c, p, L, d: old ? old.d : new Float32Array(PTS), v: old ? old.v : new Float32Array(PTS) };
+    });
+  };
+  const pluck = (k, i, f) => { const q = str[k]; for (let n = 1; n < PTS - 1; n++) q.v[n] += f * Math.exp(-(((n - i) / 5) ** 2)); };
+  const hitJ = (x, y, max) => { let b = null; str.forEach((q, k) => q.p.forEach((o, i) => { const e = Math.hypot(o[0] - x, o[1] - stS.scrollTop - y); if (e < max && (!b || e < b.e)) b = { k, i, e }; })); return b; };
+  const tone = (k) => {                                               // nur nach bewusstem Antippen
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== "running") ac.resume();
+      const t = ac.currentTime + .01; [[1, .22, 1.5], [2, .08, .8], [3, .04, .45]].forEach(([m, g, l]) => { const o = ac.createOscillator(), a = ac.createGain(); o.type = "triangle"; o.frequency.value = NOTE[k] * m; a.gain.setValueAtTime(.0001, t); a.gain.exponentialRampToValueAtTime(g, t + .006); a.gain.exponentialRampToValueAtTime(.0001, t + l); o.connect(a); a.connect(ac.destination); o.start(t); o.stop(t + l + .05); });
+    } catch {}
+  };
+  const startFx = loop((t) => {
+    layJ(); if (t < zt) zt = t; let dt = Math.min(.034, t - zt); zt = t; const sc = stS.scrollTop; focusA += ((focus >= 0 ? 1 : 0) - focusA) * Math.min(1, dt * 12);
+    zx.clearRect(0, 0, zw, zh); zx.lineCap = zx.lineJoin = "round";
+    str.forEach((q, k) => {
+      for (let s = 0; s < 3; s++) { const h = dt / 3, d = q.d, v = q.v; for (let i = 1; i < PTS - 1; i++) v[i] += ((d[i - 1] - 2 * d[i] + d[i + 1]) * 5200 - d[i] * 260 - v[i] * 2.6) * h; for (let i = 1; i < PTS - 1; i++) d[i] += v[i] * h; }
+      const g = reduce ? 1 : Math.max(0, Math.min(1, (t - .1 - k * .11) / 1.05)), e = 1 - (1 - g) ** 3, n = Math.max(2, Math.round(e * PTS)), at = (i) => { const o = q.p[i], w = reduce ? 0 : Math.sin(t * 1.5 + i * .11 + k * .8) * 1.1 * Math.sin((i / (PTS - 1)) * Math.PI), m = q.d[i] + w; return [o[0] + o[2] * m, o[1] + o[3] * m - sc]; };
+      const line = (a, b) => { zx.beginPath(); for (let i = a; i < b; i++) { const o = at(i); i === a ? zx.moveTo(o[0], o[1]) : zx.lineTo(o[0], o[1]); } zx.stroke(); };
+      zx.globalAlpha = focus === k ? 1 : 1 - .72 * focusA; zx.strokeStyle = q.c; zx.lineWidth = jw0; line(0, n);
+      // Lichtpunkt läuft die Linie entlang
+      if (g === 1 && !reduce) { const z = ((t * .26 + k * .21) % 1.5) * PTS; zx.strokeStyle = "#FFFFFF"; zx.lineWidth = jw0 * .3; for (let i = 0; i < 9; i++) { const a = Math.floor(z) - i; if (a > 0 && a < PTS - 1) { zx.globalAlpha *= .82; line(a, a + 2); } } }
+    });
+    zx.globalAlpha = 1;
+  }, () => (zsig = ""));
+  {
+    const card = $("#start"); let px = null;
+    card.addEventListener("pointermove", (e) => {
+      const b = hitJ(e.clientX, e.clientY, 20); if (b && (px === null || px !== b.k)) pluck(b.k, b.i, Math.max(-700, Math.min(700, (e.movementX || 4) * 60))); px = b ? b.k : null;
+    });
+    card.addEventListener("click", (e) => { if (e.target.closest("a,button")) return; const b = hitJ(e.clientX, e.clientY, 30); if (b) { pluck(b.k, b.i, 1100); tone(b.k); } });
+    ["jalr", "hinoko", "foto", "apps"].forEach((id, k) => { const b = $(`.idx [data-go=${id}]`), on = () => { focus = k; if (str[k]) pluck(k, 40, 500); }, off = () => { if (focus === k) focus = -1; }; b.addEventListener("pointerenter", on); b.addEventListener("focus", () => b.matches(":focus-visible") && on()); ["pointerleave", "pointercancel", "blur"].forEach((n) => b.addEventListener(n, off)); });
+  }
+
+  // JΛLR: Laser aus der Spitze vom Λ, im Takt. Alle vier Takte ein neues Muster
+  const jc = $("#fxJalr"), wm = $(".wordmark"); let jx, jw, jh;
   const jSetup = () => ([jx, jw, jh] = sizeCanvas(jc));
-  const BEAT = 60 / 128, N = 48, seeds = Array.from({ length: N }, (_, i) => Math.random());
+  const BEAT = 60 / 140, RAYS = 11;
   const jalrFx = loop((t) => {
     if (!jx) jSetup();
     jx.clearRect(0, 0, jw, jh);
-    const ph = (t % BEAT) / BEAT, kick = Math.pow(1 - ph, 3);
-    const bw = jw / N, base = jh * .55;
-    for (let i = 0; i < N; i++) {
-      const f = i / N, s = seeds[i];
-      const low = Math.max(0, 1 - f * 2.2) * kick;
-      const mid = (Math.sin(t * (2 + s * 3) + i * .7) * .5 + .5) * .35 * (1 - Math.abs(f - .5));
-      const hat = f > .6 ? ((t / (BEAT / 2)) % 1 < .25 ? .45 * s : .08) : 0;
-      const v = Math.min(1, low * .9 + mid + hat + .03);
-      const h = v * jh * .32;
-      jx.fillStyle = `rgba(237,237,230,${.05 + v * .12})`;
-      jx.fillRect(i * bw + 1, base - h, bw - 2, h);
-      jx.fillStyle = `rgba(200,255,46,${.03 + v * .06})`;
-      jx.fillRect(i * bw + 1, base + 4, bw - 2, h * .35);
+    const r = wm.getBoundingClientRect(), o = jc.getBoundingClientRect(), ox = r.left - o.left + r.width * (137 / 372), oy = r.top - o.top - r.width * .012;
+    const bt = t / BEAT, kick = Math.pow(1 - (bt % 1), 2), mode = Math.floor(bt / 16) % 3, on = reduce ? 1 : Math.min(1, Math.max(0, (t - .9) / .7)), len = Math.hypot(jw, jh) * 1.05;
+    jx.globalCompositeOperation = "lighter";
+    let g = jx.createRadialGradient(ox, oy, 0, ox, oy, jw * .6); g.addColorStop(0, `rgba(200,255,46,${(.16 + kick * .16) * on})`); g.addColorStop(1, "rgba(200,255,46,0)"); jx.fillStyle = g; jx.fillRect(0, 0, jw, jh);
+    for (let i = 0; i < RAYS; i++) {
+      const f = i / (RAYS - 1) - .5; let a, p;
+      if (mode === 0) { a = f * (1.5 + Math.sin(bt * .39) * .75); p = .45 + kick * .55; }                                  // Fächer öffnet und schließt
+      else if (mode === 1) { a = (i % 2 ? 1 : -1) * Math.sin(bt * .2 + Math.floor(i / 2) * .22) * 1.05; p = .4 + .6 * kick; }   // zwei Bündel kreuzen sich
+      else { a = f * 2.1 + Math.sin(bt * .13) * .2; p = .1 + .9 * Math.pow(Math.max(0, Math.cos((f * 5 - bt * .5) * Math.PI)), 6); }   // Welle läuft durch
+      const x = ox + Math.sin(a) * len, y = oy - Math.cos(a) * len, al = p * on;
+      g = jx.createLinearGradient(ox, oy, x, y); g.addColorStop(0, `rgba(200,255,46,${.95 * al})`); g.addColorStop(.35, `rgba(200,255,46,${.42 * al})`); g.addColorStop(.85, "rgba(200,255,46,0)");
+      jx.strokeStyle = g; jx.lineCap = "round"; jx.lineWidth = 6; jx.globalAlpha = .22; jx.beginPath(); jx.moveTo(ox, oy); jx.lineTo(x, y); jx.stroke(); jx.lineWidth = 1.4; jx.globalAlpha = 1; jx.stroke();
     }
+    jx.fillStyle = `rgba(250,255,230,${(.5 + kick * .5) * on})`; jx.beginPath(); jx.arc(ox, oy, 2.4 + kick * 2, 0, 6.3); jx.fill();
+    jx.globalCompositeOperation = "source-over";
   }, jSetup);
+
+  // Fotografie: Bilder im Wechsel, werden erst auf der Karte geladen. Tippen aufs Bild: nächstes
+  const SHOTS = [["hochzeit-brautpaar-standesamt-treppen", "50% 30%"], ["galerie-04", "50% 0%"], ["galerie-03", "50% 40%"], ["galerie-02", "50% 30%"]];
+  const ph = $("#foto .photo"), dots = $("#dots"); let si = 0, sT = 0;
+  dots.innerHTML = "<i></i>".repeat(SHOTS.length + 1);
+  const shot = (n) => {
+    const im = $$("img", ph); si = (n + im.length) % im.length; im.forEach((e, k) => e.classList.toggle("on", k === si));
+    $$("i", dots).forEach((d, k) => { d.className = ""; void d.offsetWidth; d.className = k < si ? "done" : k === si ? (reduce ? "done" : "now") : ""; });
+    clearTimeout(sT); if (!reduce) sT = setTimeout(() => shot(si + 1), 5500);
+  };
+  const fotoFx = {
+    start() { if ($$("img", ph).length === 1) SHOTS.forEach(([n, pos]) => { const e = new Image(); e.alt = ""; e.decoding = "async"; e.srcset = `/images/r/${n}-960.webp 960w, /images/r/${n}-1600.webp 1600w`; e.sizes = "max(100vw, 67vh)"; e.style.setProperty("--pos", pos); ph.insertBefore(e, $(".light", ph)); }); shot(si); },
+    stop() { clearTimeout(sT); },
+  };
+  $("#foto").addEventListener("click", (e) => { if (!e.target.closest("a,button")) shot(si + (e.clientX < innerWidth * .3 ? -1 : 1)); });
 
   // hinoko: Blend wählen – Sonne, Farben, Teilchen und Link ziehen mit
   const BL = CONFIG.hinoko.blends, month = new Date().getMonth() + 1;
@@ -1007,10 +1073,10 @@ const ACCOUNTS = [
   paintBlend();
   const mini = $(".t-hin"); BL[now].c.forEach((c, k) => mini.style.setProperty(`--h${k + 1}`, c)); $(".moon", mini).textContent = BL[now].kanji;
 
-  const FX = { jalr: jalrFx, hinoko: sparkFx };
+  const FX = { start: startFx, foto: fotoFx, jalr: jalrFx, hinoko: sparkFx };
 
   // Start
-  const startAt = Math.max(0, cards.findIndex((c) => "#" + c.id === (location.hash === "#wavr" ? "#apps" : location.hash)));
+  const startAt = Math.max(0, cards.findIndex((c) => "#" + c.id === (/^#(laden-)?wavr$/.test(location.hash) ? "#apps" : location.hash)));
   requestAnimationFrame(() => { go(startAt, false); idx = -1; setActive(startAt); });
   // ── Golden Hour: Sonnenstand über Wuppertal, im Browser berechnet. Vorschau: /links/?sonne=15:45#foto ──
   const SUN = { lat: 51.256, lon: 7.151, low: -4, high: 6 };         // Golden Hour = Sonne zwischen 4° unter und 6° über dem Horizont
