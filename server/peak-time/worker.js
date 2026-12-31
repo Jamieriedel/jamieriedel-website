@@ -3,13 +3,14 @@
    GET  /top?n=NAME            Liste, dazu die eigene Umgebung
    POST /score {n,k,s,st,d}    Punkte eintragen (nur wenn höher), d = Dauer der Runde in Sekunden
    POST /delete {n,k}          eigenen Eintrag löschen
+   POST /back {n,k,s,st}       eigenen Eintrag auf einen niedrigeren Stand zurücksetzen (0 = weg), wenn jemand anderes gespielt hat
    Zähler für die Website, nur Summen je Tag, Seite und Ereignis:
    POST /z {p,e}               eins hochzählen (e leer = Aufruf)
    GET  /zahlen?t=TAGE         Auswertung, nur mit Schlüssel (Authorization: Bearer …) */
 import { DurableObject } from "cloudflare:workers";
 
 const ORIGINS = ["https://jamieriedel.com", "https://www.jamieriedel.com"];
-const NAME = /^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,10}[\p{L}\p{N}]$/u;
+const NAME = /^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,18}[\p{L}\p{N}.]$/u;                 // 2 bis 20 Zeichen, gleich wie in links/spiel.js
 const BAD = /h[i1]tl|naz[i1]|he[i1]lh|s[i1]egh|f[i1]ck|f[o0]tz|hure|nutte|schlamp|wichs|n[i1]gg|neger|fuck|cunt|bitch|whore|rap[e3]|porn|kanak|schwuchtel|faggot|judensau|jamieriedel/;
 const GESPERRT = [];                                                  // Namen, die du raushaben willst, z. B. ["Blöder Name"]
 export const fold = (n) => n.normalize("NFKC").toLowerCase().replace(/[ ._-]/g, "");
@@ -47,6 +48,7 @@ export default {
       if (!n) return out({ err: "name" }, 400); if (!k) return out({ err: "key" }, 400);
       const who = await hash(req.headers.get("CF-Connecting-IP") || "?"), h = await hash(k);
       if (url.pathname === "/delete") return out(await db().remove(n, h));
+      if (url.pathname === "/back") { if (!Number.isInteger(b.s) || b.s < 0) return out({ err: "punkte" }, 400); return out(await db().back(n, h, b.s, Math.max(0, Math.min(9, b.st | 0)))); }
       if (url.pathname !== "/score") return out({ err: "nein" }, 404);
       if (!plausible(b.s, b.d)) return out({ err: "punkte" }, 400);
       const r = await db().add(who, n, h, b.s, Math.max(0, Math.min(9, b.st | 0))); return out(r, r.err === "vergeben" ? 409 : r.err ? 429 : 200);
@@ -68,15 +70,19 @@ export class Scores extends DurableObject {
   }
   add(who, n, k, s, st) {
     const now = Date.now(), hits = (this.rate.get(who) || []).filter((t) => now - t < 60000);
-    if (hits.length >= 12) return { err: "langsam" }; hits.push(now); this.rate.set(who, hits); if (this.rate.size > 2000) this.rate.clear();
-    const f = fold(n), old = this.sql.exec("SELECT k, s FROM s WHERE f = ?", f).toArray()[0], day = new Date(now).toISOString().slice(0, 10);
+    if (hits.length >= 20) return { err: "langsam" }; hits.push(now); this.rate.set(who, hits); if (this.rate.size > 2000) this.rate.clear();
+    const f = fold(n), old = this.sql.exec("SELECT k, s, st FROM s WHERE f = ?", f).toArray()[0], day = new Date(now).toISOString().slice(0, 10);
     if (old && old.k !== k) return { err: "vergeben" };
     if (!old) this.sql.exec("INSERT INTO s (f, n, k, s, st, t) VALUES (?, ?, ?, ?, ?, ?)", f, n, k, s, st, day);
     else if (s > old.s) this.sql.exec("UPDATE s SET n = ?, s = ?, st = ?, t = ? WHERE f = ?", n, s, st, day, f);
     // Aufräumen: nach zwei Jahren weg, höchstens 5000 Einträge
     this.sql.exec("DELETE FROM s WHERE t < ?", new Date(now - 730 * 864e5).toISOString().slice(0, 10));
     this.sql.exec("DELETE FROM s WHERE f IN (SELECT f FROM s ORDER BY s DESC, t LIMIT -1 OFFSET 5000)");
-    return this.top(n);
+    return { ...this.top(n), prev: old ? { s: old.s, st: old.st } : null };
+  }
+  back(n, k, s, st) {
+    const f = fold(n), old = this.sql.exec("SELECT k, s FROM s WHERE f = ?", f).toArray()[0]; if (!old || old.k !== k || s >= old.s) return { ok: false };
+    if (s) this.sql.exec("UPDATE s SET s = ?, st = ? WHERE f = ?", s, st, f); else this.sql.exec("DELETE FROM s WHERE f = ?", f); return { ok: true };
   }
   remove(n, k) { const f = fold(n), old = this.sql.exec("SELECT k FROM s WHERE f = ?", f).toArray()[0]; if (!old || old.k !== k) return { ok: false }; this.sql.exec("DELETE FROM s WHERE f = ?", f); return { ok: true }; }
 }

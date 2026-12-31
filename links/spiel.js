@@ -191,14 +191,14 @@ const TXT = {
     hTilt: "Kipp dein Handy", hDrag: "Zieh nach links und rechts", hKeys: "Pfeiltasten oder Maus", hShot: "Tippen schießt", hShotK: "Leertaste oder Klick schießt", until: "bis",
     pause: "Pause", cont: "Weiter", close: "Schließen", sound: "Ton", save1: "Lust auf mehr?", save2: "Leg das J auf deinen Homebildschirm.", saveBtn: "Speichern", noTilt: "Kippen geht hier nicht. Nimm den Finger.",
     toTilt: "Lieber kippen", toDrag: "Lieber mit dem Finger",
-    board: "Bestenliste", you: "Dein Gamertag", keep: "Speichern", change: "ändern", as: "Gespeichert als", rank: (r, t) => `Platz ${r} von ${t}`, taken: "Der Name ist schon vergeben.", badName: "2 bis 12 Zeichen, bitte ein netter Name.", slow: "Kurz warten, dann nochmal.", local: "Zurzeit nur auf diesem Gerät.", all: "Name und Punkte sind für alle sichtbar.", none: "Noch niemand hier. Mach den Anfang.", del: "Meinen Eintrag löschen", delSure: "Wirklich löschen?", backBtn: "Zurück", past: (n) => `An ${n} vorbei`, msg: (n) => `${n} Punkte bei „Peak Time“. Kommst du höher?`, copied: "Link kopiert",
+    board: "Bestenliste", you: "Dein Gamertag", keep: "Speichern", change: "ändern", as: "Gespeichert", rank: (r, t) => `Platz ${r} von ${t}`, taken: "Der Name ist schon vergeben.", badName: "2 bis 20 Zeichen, bitte ein netter Name.", who: "Wer hat gespielt?", plays: "Wer spielt?", other: "Neuer Name", slow: "Kurz warten, dann nochmal.", local: "Zurzeit nur auf diesem Gerät.", all: "Name und Punkte sind für alle sichtbar.", none: "Noch niemand hier. Mach den Anfang.", del: "Eintrag löschen", delSure: "Wirklich löschen?", backBtn: "Zurück", past: (n) => `An ${n} vorbei`, msg: (n) => `${n} Punkte bei „Peak Time“. Kommst du höher?`, copied: "Link kopiert",
   },
   en: {
     how: "Jump as high as you can.", tilt: "Play by tilting", drag: "Play with your finger", go: "Let's go", again: "Again", share: "Share", best: "Best", fresh: "New best",
     hTilt: "Tilt your phone", hDrag: "Slide left and right", hKeys: "Arrow keys or mouse", hShot: "Tap to shoot", hShotK: "Space or click to shoot", until: "up to",
     pause: "Paused", cont: "Continue", close: "Close", sound: "Sound", save1: "Want more?", save2: "Put the J on your home screen.", saveBtn: "Save", noTilt: "Tilting doesn't work here. Use your finger.",
     toTilt: "Tilt instead", toDrag: "Use finger instead",
-    board: "Leaderboard", you: "Your gamertag", keep: "Save", change: "change", as: "Saved as", rank: (r, t) => `Rank ${r} of ${t}`, taken: "That name is already taken.", badName: "2 to 12 characters, keep it nice.", slow: "Wait a moment, then try again.", local: "Only on this device for now.", all: "Names and scores are visible to everyone.", none: "Nobody here yet. Be the first.", del: "Delete my entry", delSure: "Really delete?", backBtn: "Back", past: (n) => `You passed ${n}`, msg: (n) => `${n} points in “Peak Time”. Can you get higher?`, copied: "Link copied",
+    board: "Leaderboard", you: "Your gamertag", keep: "Save", change: "change", as: "Saved", rank: (r, t) => `Rank ${r} of ${t}`, taken: "That name is already taken.", badName: "2 to 20 characters, keep it nice.", who: "Who played?", plays: "Who is playing?", other: "New name", slow: "Wait a moment, then try again.", local: "Only on this device for now.", all: "Names and scores are visible to everyone.", none: "Nobody here yet. Be the first.", del: "Delete entry", delSure: "Really delete?", backBtn: "Back", past: (n) => `You passed ${n}`, msg: (n) => `${n} points in “Peak Time”. Can you get higher?`, copied: "Link copied",
   },
 };
 const CSS = `
@@ -259,6 +259,11 @@ const CSS = `
 .sp-as button{padding:8px 6px;margin:-8px 0;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;opacity:.75}
 .sp-list{display:grid;gap:3px;text-align:left}
 .sp-near{margin-top:10px}
+.sp-tags{display:flex;gap:7px;margin:14px -24px 0;padding:0 24px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;overscroll-behavior:contain}.sp-tags::-webkit-scrollbar{display:none}
+.sp-tags::before,.sp-tags::after{content:"";margin:auto}
+.sp-tags button{flex:none;max-width:220px;height:44px;padding:0 16px;border-radius:999px;font-size:15.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.sp-tags [aria-pressed=true]{background:#C8FF2E;color:#0B0A09;box-shadow:none}
+.sp-tags .new{background:none}
 .sp-list div{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;height:36px;padding:0 14px 0 12px;border-radius:11px;font-size:15.5px;background:rgba(255,255,255,.05);font-variant-numeric:tabular-nums}
 .sp-list div>span:first-child{opacity:.6;font-size:14px}
 .sp-list b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -296,15 +301,23 @@ export const best = () => +store.get("jr-peak") || 0;
 const API = globalThis.__peakApi || "https://peak-time.jamie-lee-riedel.workers.dev";
 const fold = (n) => String(n).normalize("NFKC").toLowerCase().replace(/[ ._-]/g, ""), esc = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const J = (k, d) => { try { return JSON.parse(store.get(k)) || d; } catch { return d; } };
+const NAME = /^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,18}[\p{L}\p{N}.]$/u;                 // 2 bis 20 Zeichen, gleich wie im Server
 const Rank = {
-  name: "", net: null,                                              // net = letzte Antwort des Servers, null = nicht erreichbar
-  init() {                                                          // Name und Schlüssel kommen auf dem iPhone über die Startadresse in die gespeicherte App
-    const q = new URLSearchParams(window.__start || ""), n = q.get("pn"), k = q.get("pk"); this.name = store.get("jr-peak-name") || "";
-    if (!this.name && n && /^[\w-]{16,64}$/.test(k || "")) { this.name = n.slice(0, 12); store.set("jr-peak-name", this.name); store.set("jr-peak-keys", JSON.stringify({ [fold(this.name)]: k })); }
+  q: Promise.resolve(), name: "", net: null,                                              // net = letzte Antwort des Servers, null = nicht erreichbar
+  init() {                                                          // Spieler dieses Geräts kommen auf dem iPhone über die Startadresse in die gespeicherte App
+    const q = new URLSearchParams(window.__start || ""); this.name = store.get("jr-peak-name") || ""; if (this.name || this.mine().length) return;
+    let l = []; try { l = JSON.parse(q.get("pp")) || []; } catch {} if (!Array.isArray(l)) l = []; if (!l.length && q.get("pn")) l = [[q.get("pn"), q.get("pk"), 0, 0, 0]];
+    l = l.filter((e) => Array.isArray(e) && NAME.test(e[0]) && /^[\w-]{16,64}$/.test(e[1] || "")).slice(0, 8); if (!l.length) return;
+    this.name = l[0][0]; store.set("jr-peak-name", this.name); store.set("jr-peak-keys", JSON.stringify(Object.fromEntries(l.map((e) => [fold(e[0]), e[1]]))));
+    store.set("jr-peak-list", JSON.stringify(l.filter((e) => e[2] > 0).map(([n, , s, st, d]) => ({ n, s: s | 0, st: st | 0, d: +d || 1 }))));
   },
+  names() { const l = this.mine().map((e) => e.n); if (this.name && !l.some((n) => fold(n) === fold(this.name))) l.push(this.name); return l.sort((a, b) => a.localeCompare(b)); },   // alle Spieler auf diesem Gerät
+  use(n) { this.name = n; store.set("jr-peak-name", n); },
+  pack() { const f = fold(this.name); return JSON.stringify(this.names().sort((a, b) => (fold(b) === f) - (fold(a) === f)).slice(0, 8).map((n) => { const e = this.find(n) || {}; return [n, this.key(n), e.s | 0, e.st | 0, e.d | 0]; })); },
+  find(n) { return this.mine().find((e) => fold(e.n) === fold(n)); },
   key(n) { const all = J("jr-peak-keys", {}), f = fold(n); if (!all[f]) { all[f] = [...crypto.getRandomValues(new Uint8Array(24))].map((b) => "abcdefghijkmnpqrstuvwxyz23456789_-"[b % 34]).join(""); store.set("jr-peak-keys", JSON.stringify(all)); } return all[f]; },
   mine() { return J("jr-peak-list", []).filter((e) => e && e.n && e.s > 0); },
-  keep(e) { const l = this.mine(), o = l.find((q) => fold(q.n) === fold(e.n)); if (o) { if (e.s > o.s) Object.assign(o, e); } else l.push(e); store.set("jr-peak-list", JSON.stringify(l.sort((a, b) => b.s - a.s).slice(0, 30))); },
+  keep(e) { const l = this.mine(), o = l.find((q) => fold(q.n) === fold(e.n)); if (o) { if (e.s >= o.s) { delete o.o; Object.assign(o, e); } } else l.push({ ...e }); store.set("jr-peak-list", JSON.stringify(l.sort((a, b) => b.s - a.s).slice(0, 30))); },
   drop(n) { store.set("jr-peak-list", JSON.stringify(this.mine().filter((e) => fold(e.n) !== fold(n)))); },
   async ask(path, body) {
     const c = new AbortController(), t = setTimeout(() => c.abort(), 6000);
@@ -313,14 +326,20 @@ const Rank = {
   async load() {
     const r = await this.ask("/top?n=" + encodeURIComponent(this.name)); this.net = r && r.st === 200 && Array.isArray(r.d.top) ? r.d : null;
     // Punkte nachreichen, die ohne Verbindung entstanden sind
-    if (this.net && this.name) { const e = this.mine().find((q) => fold(q.n) === fold(this.name)); if (e && (!this.net.me || e.s > this.net.me.s)) await this.send(e); }
+    if (this.net) { const late = this.mine().filter((e) => e.o || (fold(e.n) === fold(this.name) && (!this.net.me || e.s > this.net.me.s))).slice(0, 8), last = this.name; for (const e of late) if ((await this.send(e)) === "") { const { o, ...c } = e; this.keep(c); } if (late.length && last) { const a = await this.ask("/top?n=" + encodeURIComponent(last)); if (a && a.st === 200) this.net = a.d; } }
     return this.net;
+  },
+  // Runde gehört doch jemand anderem: alten Stand dieses Namens wiederherstellen, auf dem Gerät und in der Liste
+  back(rec) {
+    this.drop(rec.n); if (rec.had) this.keep(rec.had);
+    this.q = this.q.then(async () => { if (!rec.sent || (rec.prev && rec.prev.s >= rec.s)) return; await this.ask("/back", { n: rec.n, k: this.key(rec.n), s: rec.prev ? rec.prev.s : 0, st: rec.prev ? rec.prev.st : 0 }); const a = await this.ask("/top?n=" + encodeURIComponent(this.name)); if (a && a.st === 200) this.net = a.d; }).catch(() => {});
+    return this.q;
   },
   async send(e) { const r = await this.ask("/score", { n: e.n, k: this.key(e.n), s: e.s, st: e.st, d: e.d }); if (r && r.st === 200) { this.net = r.d; return ""; } return r ? (r.d && r.d.err) || "server" : "offline"; },
   rows() {                                                          // [Platz, Name, Punkte, Stufe, ich]
     const me = fold(this.name), l = this.net ? this.net.top : this.mine(); let p = 0;
     const out = l.map((e, i) => { if (!i || l[i - 1].s !== e.s) p = i + 1; return [p, e.n, e.s, e.st, !!me && fold(e.n) === me]; });
-    if (this.net && this.net.me && !out.some((e) => e[4])) out.push([this.net.me.r, this.net.me.n, this.net.me.s, null, true]); return out;
+    if (this.net && this.net.me && fold(this.net.me.n) === me && !out.some((e) => e[4])) out.push([this.net.me.r, this.net.me.n, this.net.me.s, null, true]); return out;
   },
   near() { const l = this.rows(), i = l.findIndex((e) => e[4]); return i < 0 ? l.slice(0, 3) : l.slice(Math.max(0, Math.min(i - 1, l.length - 3)), Math.max(0, Math.min(i - 1, l.length - 3)) + 3); },
 };
@@ -341,7 +360,7 @@ export function open(opts = {}) {
   document.body.append(el);
   const $ = (s) => el.querySelector(s), cv = $("canvas"), x = cv.getContext("2d"), num = $(".sp-n"), say = $(".sp-say"), tip = $(".sp-tip"), panel = $(".sp-p"), sndBtn = $('[data-a="sound"]');
 
-  let W = 0, H = 0, S = 1, ox = 0, hudY = 14, state = "menu", st = 0, g = null, last = 0, raf = 0, clock = 0, acc = 0, bits = [], tail = [], shown = -1, flash = 0, busy = false, sA = 0, sB = 0, mix = 1, pal = null, pops = [], rivals = [], entry = null, dust = Array.from({ length: 34 }, () => [Math.random(), Math.random(), 0.4 + Math.random() * 1.3]);
+  let W = 0, H = 0, S = 1, ox = 0, hudY = 14, state = "menu", st = 0, g = null, last = 0, raf = 0, clock = 0, acc = 0, bits = [], tail = [], shown = -1, flash = 0, busy = false, sA = 0, sB = 0, mix = 1, pal = null, pops = [], rivals = [], entry = null, saved = null, dust = Array.from({ length: 34 }, () => [Math.random(), Math.random(), 0.4 + Math.random() * 1.3]);
   let top = best(), ac = null, snd = null, mute = store.get("jr-linie-ton") === "0", mode = touch ? (canTilt && store.get("jr-peak-art") === "tilt" ? "tilt" : "drag") : "keys";
   let gx = 0, seen = false, drag = null, moved = 0, lock = null, turn = 1, side = 1, shotTip = store.get("jr-peak-schuss") !== "1", tipAt = 0;
   const keys = { l: 0, r: 0 };
@@ -398,7 +417,7 @@ export function open(opts = {}) {
       stage: (n) => { sA = sB; sB = n; mix = 0; tempo(true); shout(STAGES[n].name); },
       dead: (why) => { hint(); if (snd) mute ? snd.stop() : snd.fall(); if (why !== "fall") { burst(g.p.x, g.p.y + 22, BAD, 22); flash = 0.7; } hum(90); to("fall"); },
     });
-    sA = sB = 0; mix = 1; pops = []; entry = null; rivals = Rank.rows().filter((e) => !e[4] && e[2] >= 40).map((e) => ({ n: e[1], s: e[2] })); tempo(); if (snd && !mute) snd.start(); awake(true);
+    sA = sB = 0; mix = 1; pops = []; entry = saved = null; rivals = Rank.rows().filter((e) => !e[4] && e[2] >= 40).map((e) => ({ n: e[1], s: e[2] })); tempo(); if (snd && !mute) snd.start(); awake(true);
     panel.dataset.off = ""; tip.style.visibility = ""; hint(mode, mode === "tilt" ? T.hTilt : mode === "drag" ? T.hDrag : T.hKeys); to("run");
   };
   const finish = () => {
@@ -409,23 +428,36 @@ export function open(opts = {}) {
       <div class="sp-row o"><button type="button" class="m" data-a="go">${T.again}</button><button type="button" class="s" data-a="board" aria-label="${T.board}">${IC.list}</button><button type="button" class="s" data-a="share" aria-label="${T.share}">${IC.share}</button></div>
       ${opts.standalone ? "" : `<button type="button" class="sp-save" data-a="save"><img src="icon-192.png?v=2" alt=""><span><b>${T.save1}</b><small>${T.save2}</small></span><i>${T.saveBtn}</i></button>`}${canTilt ? `<button type="button" class="sp-alt" data-a="swap">${mode === "tilt" ? T.toDrag : T.toTilt}</button>` : ""}`;
     delete panel.dataset.off; panel.style.pointerEvents = "none"; setTimeout(() => { panel.style.pointerEvents = ""; const b = panel.querySelector(".m"); if (b && state === "over" && !touch) b.focus({ preventScroll: true }); }, 350);
-    to("over"); if (Rank.name) keepScore(Rank.name); else who(true);
+    to("over"); if (Rank.name) keepScore(Rank.name); else who(!Rank.names().length);
   };
-  // Bereich unter den Punkten: Name eingeben oder "Gespeichert als …" mit den Nachbarn in der Liste
+  // Bereich unter den Punkten: alle Spieler dieses Geräts als Knöpfe, darunter Platz und Nachbarn, oder das Namensfeld
+  const tags = (add) => { const l = Rank.names(); return l.length ? `<div class="sp-tags">${l.map((n) => `<button type="button" data-a="pick" data-n="${esc(n)}" aria-pressed="${fold(n) === fold(Rank.name)}">${esc(n)}</button>`).join("")}${add ? `<button type="button" class="new" data-a="rename">+ ${T.other}</button>` : ""}</div>` : ""; };
+  const show = () => { const t = panel.querySelector(".sp-tags"), a = t && t.querySelector("[aria-pressed=true]"); if (!a) return; const q = a.getBoundingClientRect(), o = t.getBoundingClientRect(); if (q.left < o.left + 20 || q.right > o.right - 20) t.scrollLeft += q.left + q.width / 2 - o.left - o.width / 2; };   // aktiver Name immer im Bild
   const who = (form, err = "") => {
-    const w = panel.querySelector(".sp-who"); if (!w) return;
-    if (form) { w.innerHTML = `<form class="sp-form"><input name="n" maxlength="12" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="${T.you}" placeholder="${T.you}" value="${esc(Rank.name)}"><button>${T.keep}</button></form><p class="sp-err" role="alert">${err}</p>`; return; }
-    const m = Rank.net && Rank.net.me; w.innerHTML = `<p class="sp-as">${T.as} <b>${esc(Rank.name)}</b>${m ? ` · ${T.rank(m.r, Rank.net.total)}` : ""} <button type="button" data-a="rename">${T.change}</button></p><div class="sp-list sp-near">${Rank.near().map((e) => row(e)).join("")}</div>`;
+    const w = panel.querySelector(".sp-who"); if (!w) return; const x0 = w.querySelector(".sp-tags"), sx = x0 ? x0.scrollLeft : -1;
+    if (form) w.innerHTML = `${tags(false)}<form class="sp-form"><input name="n" maxlength="20" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="${T.you}" placeholder="${T.you}"><button>${T.keep}</button></form><p class="sp-err" role="alert">${err}</p>`;
+    else {
+      const m = Rank.net && Rank.net.me && fold(Rank.net.me.n) === fold(Rank.name) ? Rank.net.me : null;
+      w.innerHTML = `${tags(true)}${Rank.name ? `<p class="sp-as">${T.as}${m ? ` · <b>${T.rank(m.r, Rank.net.total)}</b>` : ""}</p><div class="sp-list sp-near">${Rank.near().map((e) => row(e)).join("")}</div>` : `<p class="sp-as">${T.who}</p>`}`;
+    }
+    const t = w.querySelector(".sp-tags"); if (t && sx >= 0) t.scrollLeft = sx;
+    show();
   };
   const keepScore = async (n) => {
-    const e = { n, ...entry }, mine = entry; if (e.s < 1) return who(!Rank.name); if (n === Rank.name) { Rank.keep(e); who(false); }   // sofort zeigen, Platz folgt
-    const r = await Rank.send(e); if (!live || entry !== mine) return;
-    if (r === "vergeben" || r === "name") return who(true, r === "name" ? T.badName : T.taken);
-    Rank.name = n; store.set("jr-peak-name", n); Rank.keep(e); if (r) Rank.net = r === "offline" ? null : Rank.net; if (opts.ios && !opts.standalone) carry(top); who(false);
+    const e = { n, ...entry }, mine = entry, old = saved, known = !!Rank.names().find((q) => fold(q) === fold(n)); if (e.s < 1) { Rank.use(n); return who(false); }
+    let rec = null;
+    const put = () => { if (old && fold(old.n) !== fold(n)) { const w = Rank.back(old); w.then(() => { if (live && entry === mine && saved === rec && !panel.querySelector("form")) who(false); }); } Rank.use(n); rec = { n, s: e.s, had: Rank.find(n) || null, sent: false, prev: null }; if (live && entry === mine) saved = rec; Rank.keep(e); if (opts.ios && !opts.standalone) carry(top); if (live && entry === mine) who(false); };
+    if (known) put();                                               // sofort zeigen, Platz folgt
+    let r = ""; const job = Rank.q.then(async () => { if (known && saved !== rec && entry === mine) { r = "weg"; return; } r = await Rank.send(e); if (!r && rec) { rec.sent = true; rec.prev = Rank.net.prev; } }); Rank.q = job.catch(() => {}); await job;
+    if (r === "weg") return;                                        // inzwischen jemand anderen angetippt
+    if (r === "vergeben" || r === "name") { if (live && entry === mine && fold(known ? Rank.name : n) === fold(n)) who(true, r === "name" ? T.badName : T.taken); return; }
+    if (!known) { const prev = r ? null : Rank.net.prev; put(); rec.sent = !r; rec.prev = prev; }
+    if (r) { const l = Rank.find(n); if (l && l.s === e.s) Rank.keep({ ...l, o: 1 }); if (r === "offline") Rank.net = null; }   // o = später nachreichen
+    if (live && entry === mine && fold(Rank.name) === fold(n)) who(false);
   };
   el.addEventListener("submit", (e) => {
     e.preventDefault(); const i = e.target.elements.n, n = i.value.normalize("NFKC").trim().replace(/\s+/g, " ");
-    if (!/^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,10}[\p{L}\p{N}]$/u.test(n)) { panel.querySelector(".sp-err").textContent = T.badName; return i.focus(); }
+    if (!NAME.test(n)) { panel.querySelector(".sp-err").textContent = T.badName; return i.focus(); }
     i.blur(); e.target.querySelector("button").disabled = true; keepScore(n);
   });
   // ── Bestenliste ──
@@ -433,25 +465,25 @@ export function open(opts = {}) {
     const b = document.createElement("div"); b.className = "sp-board"; let sure = false;
     const paint = () => {
       const l = Rank.rows(), has = Rank.name && l.some((e) => e[4]);
-      b.innerHTML = `<h2>${T.board}</h2><div class="sp-list">${l.length ? l.map((e) => row(e, true)).join("") : `<p>${T.none}</p>`}</div><footer><p>${Rank.net ? T.all : T.local}</p>${has ? `<button type="button" class="sp-alt" data-a="erase">${sure ? T.delSure : T.del}</button>` : ""}<div class="sp-row st"><button type="button" class="m" data-a="shut">${T.backBtn}</button></div></footer>`;
+      b.innerHTML = `<h2>${T.board}</h2><div class="sp-list">${l.length ? l.map((e) => row(e, true)).join("") : `<p>${T.none}</p>`}</div><footer><p>${Rank.net ? T.all : T.local}</p>${has ? `<button type="button" class="sp-alt" data-a="erase">${sure ? T.delSure : `${T.del}: ${esc(Rank.name)}`}</button>` : ""}<div class="sp-row st"><button type="button" class="m" data-a="shut">${T.backBtn}</button></div></footer>`;
       const m = b.querySelector(".me"); if (m) m.scrollIntoView({ block: "center" });
     };
-    act.shut = () => { b.remove(); if (state === "over" && Rank.name) who(false); }; act.erase = async () => {
-      if (!sure) { sure = true; return paint(); } const n = Rank.name; if (Rank.net) await Rank.ask("/delete", { n, k: Rank.key(n) }); Rank.drop(n); Rank.name = ""; store.set("jr-peak-name", ""); sure = false; await Rank.load(); if (state === "over") who(true); paint();
+    act.shut = () => { b.remove(); if (state === "over" && Rank.names().length) who(false); }; act.erase = async () => {
+      if (!sure) { sure = true; return paint(); } const n = Rank.name; if (Rank.net) await Rank.ask("/delete", { n, k: Rank.key(n) }); Rank.drop(n); Rank.use(""); saved = null; sure = false; await Rank.load(); if (state === "over") who(!Rank.names().length); else menu(); paint();
     };
     paint(); el.append(b); await Rank.load(); if (b.isConnected && live) paint();
   };
   // Auf dem iPhone hat die gespeicherte App einen eigenen Speicher: Der Bestwert reist in der Startadresse mit
   const carry = (n) => {
     const l = document.querySelector("link[rel=manifest]"), abs = (p) => new URL(p, location.origin + "/links/").href; if (!l) return;
-    l.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify({ name: "Jamie-Lee Riedel", short_name: "Jamie", id: abs("./"), start_url: abs("./?pt=" + n + (Rank.name ? "&pn=" + encodeURIComponent(Rank.name) + "&pk=" + Rank.key(Rank.name) : "")), scope: abs("./"), display: "standalone", background_color: "#0B0A09", theme_color: "#0B0A09",
+    l.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify({ name: "Jamie-Lee Riedel", short_name: "Jamie", id: abs("./"), start_url: abs("./?pt=" + n + (Rank.names().length ? "&pp=" + encodeURIComponent(Rank.pack()) : "")), scope: abs("./"), display: "standalone", background_color: "#0B0A09", theme_color: "#0B0A09",
       icons: [192, 512].map((s) => ({ src: abs(`icon-${s}.png?v=2`), sizes: `${s}x${s}`, type: "image/png" })) }));
   };
   const menu = () => {
     const b = (a, c, i, t) => `<button type="button" class="${c}" data-a="${a}">${i}${t}</button>`;
     panel.className = "sp-p";
-    panel.innerHTML = `<h2>Peak <em>Time</em></h2><p>${T.how}${top ? ` ${T.best}: ${top}` : ""}</p><div class="sp-row st">${canTilt ? b("tilt", "m", IC.tilt, T.tilt) + b("drag", "s", IC.drag, T.drag) : b("go", "m", "", T.go)}</div><button type="button" class="sp-alt" data-a="board">${T.board}</button>`;
-    delete panel.dataset.off; panel.querySelector(".m").focus({ preventScroll: true });
+    panel.innerHTML = `<h2>Peak <em>Time</em></h2><p>${T.how}${top ? ` ${T.best}: ${top}` : ""}</p>${Rank.names().length > 1 ? tags(false) : ""}<div class="sp-row st">${canTilt ? b("tilt", "m", IC.tilt, T.tilt) + b("drag", "s", IC.drag, T.drag) : b("go", "m", "", T.go)}</div><button type="button" class="sp-alt" data-a="board">${T.board}</button>`;
+    delete panel.dataset.off; show(); panel.querySelector(".m").focus({ preventScroll: true });
   };
   const pause = () => {
     if (state !== "run" && state !== "ready") return;
@@ -627,7 +659,8 @@ export function open(opts = {}) {
   // ── Bedienung ──
   const act = {
     go: begin, tilt: async () => { wake(); await setMode("tilt"); begin(); }, drag: async () => { wake(); await setMode("drag"); begin(); }, swap: async () => { wake(); await setMode(mode === "tilt" ? "drag" : "tilt"); begin(); },
-    board, rename: () => { who(true); const i = panel.querySelector("input"); i.focus(); i.select(); },
+    board, rename: () => { who(true); panel.querySelector("input").focus(); },
+    pick: (b) => { const n = b.dataset.n; if (state === "over") { if (fold(n) !== fold(Rank.name) || !saved) keepScore(n); else who(false); } else { Rank.use(n); Rank.load(); panel.querySelectorAll("[data-n]").forEach((o) => o.setAttribute("aria-pressed", String(o === b))); } },
     cont: () => { panel.dataset.off = ""; tip.style.visibility = ""; wake(); awake(true); last = performance.now(); to("ready"); }, close: () => close(), save: (b) => opts.onSave && opts.onSave(b), share,
     sound: () => { mute = !mute; store.set("jr-linie-ton", mute ? "0" : "1"); paintSnd(); if (mute) { if (snd) snd.stop(); } else { wake(); if (snd && state === "run") { tempo(); snd.start(); } } },
   };
@@ -642,7 +675,7 @@ export function open(opts = {}) {
   const lift = (e) => { if (!drag || drag.id !== e.pointerId) return; if (state === "run" && e.type === "pointerup" && drag.far < 9 && performance.now() - drag.t < 260) g.shoot(); drag = null; };
   el.addEventListener("pointerup", lift); el.addEventListener("pointercancel", lift);
   for (const t of ["pointerup", "touchend"]) el.addEventListener(t, () => { if (ac && !mute && ac.state !== "running" && !document.hidden) ac.resume(); });   // falls ein Anruf oder eine Rückfrage den Ton angehalten hat
-  el.addEventListener("touchmove", (e) => { if (!e.target.closest(".sp-list")) e.preventDefault(); }, { passive: false });
+  el.addEventListener("touchmove", (e) => { if (!e.target.closest(".sp-list,.sp-tags")) e.preventDefault(); }, { passive: false });
   // Bildschirmtastatur: Eingabe darüber schieben
   const vv = window.visualViewport, kb = () => el.style.setProperty("--kb", (vv && document.activeElement && document.activeElement.tagName === "INPUT" ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0) + "px"); if (vv) { vv.addEventListener("resize", kb); vv.addEventListener("scroll", kb); } el.addEventListener("focusout", () => setTimeout(kb, 50));
   const key = (e) => {
