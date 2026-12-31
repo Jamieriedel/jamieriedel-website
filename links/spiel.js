@@ -5,13 +5,16 @@
    Mit der Höhe kommen neue Stufen: schmaler, weiter, beweglich, Störer, Laser.
 
    Wird erst geladen, wenn jemand spielt (import() in index.html).
-   Aufbau: Game = Regeln ohne Bild · Sound (GENRE = Musik je Stufe) · Rangliste · open() = Bild und Bedienung.
+   Aufbau: Game = Regeln ohne Bild · Musik in musik.js · Rangliste · open() = Bild und Bedienung.
    Bestenliste: server/peak-time. Ist der Server nicht erreichbar, zählt die Liste auf dem Gerät.
    Maße: Das Feld ist immer 400 breit, y zeigt nach oben, 10 Einheiten = 1 Punkt.
    ═══════════════════════════════════════════════ */
 const COL = ["#FFB224", "#D3B386", "#F0563F", "#C8FF2E"];           // die vier Linien des J
 const W0 = 400, G = 1700, JUMP = 880, BOOST = 1520, FLY = 1350;      // Sprunghöhe rund 228
 const NEED = 2;                                                      // Teile pro Farbe bis zum fertigen J
+import { Sound } from "./musik.js?v=1";
+export { Sound };
+
 /* Stufen: ab Punkten · Tempo der Musik · Anteil beweglich / einmalig / brüchig · Abstand Störer · Abstand Laser
    bg = Verlauf oben/unten · hue, hue2 = Licht · pal = Plattformen
    loop = eigene Musik statt der eingebauten, z. B. "sound/schranz.mp3" (sauber geschnittene Schleife, nur eigene oder lizenzierte Sounds) */
@@ -100,89 +103,6 @@ export class Game {
     this.plats = this.plats.filter((q) => q.y > lo && !(q.fall > 0.7));
     this.items = this.items.filter((i) => i.y > lo && !i.x0); this.foes = this.foes.filter((f) => f.y > lo && !f.off); this.lasers = this.lasers.filter((l) => l.y > lo); this.shots = this.shots.filter((b) => !b.off && b.y < this.cam + this.vh + 40);
   }
-}
-
-/* ───────── Musik: alles im Browser erzeugt, keine Samples, keine fremden Rechte ─────────
-   Jede Stufe hat ihr eigenes Muster. a = Sound, s = Sechzehntel 0–15, b = Takt 0–3, t = Zeit, i = laufende Sechzehntel */
-const F = 43.65, ROOT = [F, F, F * 1.189, F * 0.891];
-const GENRE = [
-  (a, s, b, t) => {                                                 // Warm-up: tief und reduziert
-    if (s % 4 === 0) a.kick(t, 0.72); if (s % 4 === 2) a.hiss(t, 0.09, 0.07, 8000); if ([3, 6, 11, 14].includes(s)) a.tone("triangle", ROOT[b], t, 0.17, 0.5, { lp: 240 });
-    if ((b % 2 === 0 && s === 6) || (b === 3 && s === 10)) for (const f of [174.6, 207.7, 261.6, 311.1]) a.tone("sawtooth", f, t, 0.26, 0.05, { lp: 1000, to: f, bus: "echo" }); if (s === 12) a.tone("sine", 820, t, 0.05, 0.12);
-  },
-  (a, s, b, t) => {                                                 // Groove: rollender Bass, Percussion
-    if (s % 4 === 0) a.kick(t, 0.8); a.hiss(t, 0.035, [0.05, 0.03, 0.1, 0.04][s % 4], 8500); if (s === 4 || s === 12) a.hiss(t, 0.14, 0.2, 1500);
-    if (s % 4) a.tone("sawtooth", ROOT[b], t, 0.1, 0.34, { lp: 320 }); const c = { 2: 220, 5: 180, 7: 262, 10: 220, 13: 294, 15: 180 }[s]; if (c) a.tone("sine", c * 1.5, t, 0.11, 0.2, { to: c });
-  },
-  (a, s, b, t) => {                                                 // Bounce: federnder Offbeat-Bass
-    if (s % 4 === 0) a.kick(t, 0.85); if (s === 4 || s === 12) a.hiss(t, 0.13, 0.22, 1700);
-    if (s % 4 === 2) { const f = ROOT[b] * (s === 14 ? 3 : 2); a.tone("sine", f * 5, t, 0.15, 0.42, { to: f }); a.tone("triangle", f, t, 0.13, 0.25); a.hiss(t, 0.09, 0.12, 7500); }
-    if (b % 2 && [0, 3, 6, 11].includes(s)) a.tone("square", [523.3, 622.3, 698.5, 622.3][[0, 3, 6, 11].indexOf(s)], t, 0.11, 0.06, { lp: 2600, bus: "echo" }); if (b === 3 && s > 11) a.hiss(t, 0.06, 0.09 + (s - 12) * 0.03, 2200);
-  },
-  (a, s, b, t) => {                                                 // Hard Techno: verzerrte Kick, Rumble
-    if (s % 4 === 0) a.kick(t, 1, 1); else a.tone("sine", F * 1.06, t, 0.1, 0.5, { to: F * 0.8, bus: "drive" }); if (s % 4 === 2) a.hiss(t, 0.12, 0.12, 6200); if (s === 4 || s === 12) a.hiss(t, 0.18, 0.26, 1200);
-    if (b === 3 && [0, 3, 6, 8, 11, 14].includes(s)) a.tone("sawtooth", 349.2, t, 0.13, 0.12, { to: s > 7 ? 415 : 370, lp: 2300, q: 11, bus: "echo" });
-  },
-  (a, s, b, t) => {                                                 // Schranz: Loops, Blech, kein Atemholen
-    if (s % 4 === 0) a.kick(t, 1, 1); a.tone("sine", [110, 98, 131, 98, 110, 147, 98, 131][s % 8] * 1.25, t, 0.07, 0.26, { to: 82, bus: "drive" }); a.hiss(t, 0.05, [0.06, 0.05, 0.15, 0.08][s % 4], 5200);
-    if ([3, 11, 14].includes(s)) for (const f of [1480, 2217]) a.tone("square", f, t, 0.045, 0.05); if (s === 4 || s === 12 || (b % 2 && s === 15)) a.hiss(t, 0.12, 0.26, 1500);
-  },
-  (a, s, b, t, i) => {                                              // Afterhour: hypnotisch, Acid-Linie, Morgenlicht
-    if (s % 4 === 0) a.kick(t, 0.82); if (s % 4 === 2) { a.tone("sawtooth", ROOT[b], t, 0.13, 0.4, { lp: 420 }); a.hiss(t, 0.1, 0.1, 7800); } if (s === 4 || s === 12) a.hiss(t, 0.12, 0.13, 2000);
-    a.tone("sawtooth", [174.6, 207.7, 261.6, 174.6, 349.2, 261.6, 207.7, 311.1][i % 8], t, 0.12, 0.09, { lp: 500 + 1500 * (0.5 + 0.5 * Math.sin((i / 128) * 6.283)), q: 13, bus: "echo" });
-    if (i % 32 === 0) for (const f of [349.2, 415.3, 523.3, 622.3]) a.tone("triangle", f, t, 3.1, 0.05, { atk: 0.9 });
-  },
-];
-const HOOK = [0, 2, 4, 3, 5, 4, 2, 1], SCALE = [349.2, 415.3, 466.2, 523.3, 622.3, 698.5];   // Töne der Sprünge, passen immer zur Musik
-export class Sound {
-  constructor(ctx) {
-    this.c = ctx; this.stage = 0; this.bpm = 126; this.step = 0; this.next = 0; this.timer = 0; this.hop = 0; this.loops = {}; this.src = null;
-    const g = (v) => { const n = ctx.createGain(); n.gain.value = v; return n; }, comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 5;
-    this.out = g(0.62); this.out.connect(comp); comp.connect(ctx.destination);
-    const sh = ctx.createWaveShaper(), n = 512, cv = new Float32Array(n); for (let i = 0; i < n; i++) cv[i] = Math.tanh(((i / (n - 1)) * 2 - 1) * 5); sh.curve = cv; const dg = g(0.52); this.drive = g(1); this.drive.connect(sh); sh.connect(dg); dg.connect(this.out);
-    const dl = ctx.createDelay(1), fb = g(0.36), wet = g(0.45); dl.delayTime.value = 0.3; this.dl = dl; this.echo = g(1); this.echo.connect(this.out); this.echo.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(this.out);
-    this.noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const b = this.noise.getChannelData(0); for (let i = 0; i < b.length; i++) b[i] = Math.random() * 2 - 1;
-  }
-  tone(type, f, at, len, vol, { to, lp, q = 5, bus, atk = 0.004 } = {}) {
-    const c = this.c, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, at);
-    if (to) o.frequency.exponentialRampToValueAtTime(to, at + Math.min(len * 0.6, 0.09 + len * 0.2));
-    g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + atk); g.gain.exponentialRampToValueAtTime(0.0001, at + len);
-    let last = o; if (lp) { const l = c.createBiquadFilter(); l.type = "lowpass"; l.frequency.value = lp; l.Q.value = q; o.connect(l); last = l; }
-    last.connect(g); g.connect(bus ? this[bus] : this.out); o.start(at); o.stop(at + len + 0.02);
-  }
-  hiss(at, len, vol, hp) {
-    const c = this.c, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; s.loop = true; f.type = "highpass"; f.frequency.value = hp;
-    g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(0.0001, at + len); s.connect(f); f.connect(g); g.connect(this.out); s.start(at, Math.random() * 0.5); s.stop(at + len + 0.02);
-  }
-  kick(at, vol, hard) { this.tone("sine", hard ? 190 : 150, at, hard ? 0.27 : 0.25, vol, { to: 43, bus: hard ? "drive" : undefined }); if (hard) this.hiss(at, 0.02, 0.25, 3000); }
-  play16(i, at) { GENRE[this.stage](this, i % 16, Math.floor(i / 16) % 4, at, i); }
-  async load() { for (let n = 0; n < STAGES.length; n++) if (STAGES[n].loop && !this.loops[n]) try { const r = await fetch(STAGES[n].loop); if (r.ok) this.loops[n] = await new Promise((ok, no) => r.arrayBuffer().then((b) => this.c.decodeAudioData(b, ok, no))); if (n === this.stage && this.timer) this.set(n); } catch {} }
-  set(n, hit) {
-    this.stage = n; this.bpm = STAGES[n].bpm; this.dl.delayTime.value = (60 / this.bpm) * 0.75; if (this.src) { this.src.stop(); this.src = null; }
-    if (this.loops[n] && this.timer) { const s = (this.src = this.c.createBufferSource()); s.buffer = this.loops[n]; s.loop = true; s.connect(this.out); s.start(); }
-    if (hit) { this.hiss(this.now(), 1.3, 0.2, 3200); this.tone("sine", 90, this.now(), 0.7, 0.5, { to: 30 }); }
-  }
-  start() {
-    this.stop(); this.step = 0; this.next = this.c.currentTime + 0.06;
-    this.timer = setInterval(() => { if (this.next < this.c.currentTime - 0.3) this.next = this.c.currentTime + 0.05; while (this.next < this.c.currentTime + 0.14) { if (!this.src) this.play16(this.step, this.next); this.step++; this.next += 60 / this.bpm / 4; } }, 40);
-    this.set(this.stage);
-  }
-  stop() { clearInterval(this.timer); this.timer = 0; if (this.src) { this.src.stop(); this.src = null; } }
-  now() { return this.c.currentTime; }
-  // Jeder Sprung spielt den nächsten Ton einer kleinen Melodie, der Klang wechselt mit dem Genre
-  land() {
-    const f = SCALE[HOOK[this.hop++ % 8]], t = this.now(), n = this.stage;
-    if (n === 0) this.tone("sine", f, t, 0.3, 0.2, { bus: "echo" }); else if (n === 1) this.tone("sine", f * 1.5, t, 0.13, 0.3, { to: f * 0.75 }); else if (n === 2) this.tone("sine", f * 2.5, t, 0.16, 0.34, { to: f / 2 });
-    else if (n === 3) this.tone("sawtooth", f, t, 0.12, 0.16, { to: f / 2, lp: 2000, bus: "drive" }); else if (n === 4) { this.tone("square", f * 2, t, 0.07, 0.1); this.tone("square", f * 3.01, t, 0.05, 0.07); } else this.tone("triangle", f * 2, t, 0.34, 0.18, { bus: "echo" });
-  }
-  boost() { this.tone("sawtooth", 110, this.now(), 0.5, 0.2, { to: 880, lp: 1600 }); this.hiss(this.now(), 0.35, 0.14, 2500); }
-  shot() { this.tone("square", 1200, this.now(), 0.08, 0.08, { to: 500 }); }
-  kill() { this.hiss(this.now(), 0.16, 0.25, 1200); this.tone("square", 220, this.now(), 0.14, 0.12, { to: 60 }); }
-  crack() { this.hiss(this.now(), 0.08, 0.22, 2600); }
-  item(k) { this.tone("triangle", [698.5, 830.6, 1046.5, 1244.5][k], this.now(), 0.24, 0.24, { bus: "echo" }); }
-  j() { const t = this.now(); [523.3, 698.5, 830.6, 1046.5, 1397].forEach((f, i) => this.tone("triangle", f, t + i * 0.07, 0.5, 0.22, { bus: "echo" })); this.boost(); }
-  pass() { const t = this.now(); [698.5, 1046.5].forEach((f, i) => this.tone("square", f, t + i * 0.08, 0.12, 0.08, { lp: 3000 })); }
-  fall() { this.stop(); this.tone("sawtooth", 330, this.now(), 0.7, 0.24, { to: 40, lp: 900 }); }
 }
 
 const TXT = {
@@ -379,7 +299,7 @@ export function open(opts = {}) {
     // Muss direkt im Tippen laufen, vor jeder Rückfrage. "playback": Ton auch bei stummgeschaltetem iPhone, solange das Spiel offen ist
     try {
       if (navigator.audioSession) navigator.audioSession.type = "playback";
-      if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); snd = new Sound(ac); snd.load(); const b = ac.createBufferSource(); b.buffer = ac.createBuffer(1, 1, 22050); b.connect(ac.destination); b.start(0); }
+      if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); snd = new Sound(ac, STAGES); snd.load(); const b = ac.createBufferSource(); b.buffer = ac.createBuffer(1, 1, 22050); b.connect(ac.destination); b.start(0); }
       if (ac.state !== "running") ac.resume();
     } catch { snd = null; }
   };
@@ -500,7 +420,7 @@ export function open(opts = {}) {
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), mixc = (a, b, t) => { const p = rgb(a), q = rgb(b); return "#" + p.map((v, i) => Math.round(lerp(v, q[i], t)).toString(16).padStart(2, "0")).join(""); };
   const al = (h, a) => h + Math.round(clamp(a, 0, 1) * 255).toString(16).padStart(2, "0");
   const tint = () => { const a = STAGES[sA], b = STAGES[sB]; if (pal && pal.b === b && pal.m === mix) return; pal = { b, m: mix, bg: a.bg.map((c, i) => mixc(c, b.bg[i], mix)), hue: mixc(a.hue, b.hue, mix), hue2: mixc(a.hue2, b.hue2, mix), p: a.pal.map((c, i) => mixc(c, b.pal[i], mix)) }; };
-  const beat = () => (snd && !mute && !calm && snd.timer ? Math.pow(1 - ((ac.currentTime * snd.bpm) / 60) % 1, 2) : 0.25);
+  const beat = () => (snd && !mute && !calm && snd.timer ? Math.pow(1 - snd.beat(), 2) : 0.25);
   const bar = (a, b, y, h) => { x.beginPath(); x.moveTo(a, y); x.lineTo(b, y); x.lineWidth = h; x.stroke(); };
   const disc = (a, b, r) => { x.beginPath(); x.arc(a, b, r, 0, TAU); x.fill(); };
 
