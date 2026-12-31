@@ -874,7 +874,7 @@ const ACCOUNTS = [
   showBest();
   const play = async () => {
     try {
-      const m = await import("./spiel.js?v=6"); closeSheet();
+      const m = await import("./spiel.js?v=7"); closeSheet();
       m.open({ lang, ios: dev === "ios", standalone: navigator.standalone === true || matchMedia("(display-mode: standalone)").matches, onSave: saveAsApp, onClose: showBest });
     } catch { toast(lang === "en" ? "No connection" : "Keine Verbindung"); }
   };

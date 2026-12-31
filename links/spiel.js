@@ -5,26 +5,25 @@
    Mit der Höhe kommen neue Stufen: schmaler, weiter, beweglich, Störer, Laser.
 
    Wird erst geladen, wenn jemand spielt (import() in index.html).
-   Aufbau: Game = Regeln ohne Bild · Musik in musik.js · Rangliste · open() = Bild und Bedienung.
+   Aufbau: Game = Regeln ohne Bild · Geräusche in ton.js (keine Musik) · Rangliste · open() = Bild und Bedienung.
    Bestenliste: server/peak-time. Ist der Server nicht erreichbar, zählt die Liste auf dem Gerät.
    Maße: Das Feld ist immer 400 breit, y zeigt nach oben, 10 Einheiten = 1 Punkt.
    ═══════════════════════════════════════════════ */
 const COL = ["#FFB224", "#D3B386", "#F0563F", "#C8FF2E"];           // die vier Linien des J
 const W0 = 400, G = 1700, JUMP = 880, BOOST = 1520, FLY = 1350;      // Sprunghöhe rund 228
 const NEED = 2;                                                      // Teile pro Farbe bis zum fertigen J
-import { Sound } from "./musik.js?v=1";
+import { Sound } from "./ton.js?v=1";
 export { Sound };
 
-/* Stufen: ab Punkten · Tempo der Musik · Anteil beweglich / einmalig / brüchig · Abstand Störer · Abstand Laser
-   bg = Verlauf oben/unten · hue, hue2 = Licht · pal = Plattformen
-   loop = eigene Musik statt der eingebauten, z. B. "sound/schranz.mp3" (sauber geschnittene Schleife, nur eigene oder lizenzierte Sounds) */
+/* Stufen: ab Punkten · Anteil beweglich / einmalig / brüchig · Abstand Störer · Abstand Laser
+   bg = Verlauf oben/unten · hue, hue2 = Licht · pal = Plattformen */
 export const STAGES = [
-  { at: 0, name: "Warm-up", bpm: 126, mov: 0, once: 0, crack: 0, foe: 0, laser: 0, bg: ["#04100F", "#0E4A41"], hue: "#5BF0C0", hue2: "#C8FF2E", pal: ["#C8FF2E", "#5BF0C0", "#F4F7E8"], loop: "" },
-  { at: 300, name: "Groove", bpm: 132, mov: 0.22, once: 0, crack: 0.22, foe: 0, laser: 0, bg: ["#1A0708", "#93351A"], hue: "#FF7A3D", hue2: "#FFC24A", pal: ["#FFC24A", "#FF7F4D", "#FFEBC7"], loop: "" },
-  { at: 800, name: "Bounce", bpm: 142, mov: 0.3, once: 0.12, crack: 0.28, foe: 1500, laser: 0, bg: ["#17061A", "#7A1B66"], hue: "#FF6FD0", hue2: "#FFB224", pal: ["#FF7AD4", "#FFC24A", "#FFE3F5"], loop: "" },
-  { at: 1500, name: "Hard Techno", bpm: 148, mov: 0.36, once: 0.24, crack: 0.3, foe: 1150, laser: 2300, bg: ["#100304", "#6A0D14"], hue: "#FF5A3C", hue2: "#FFB38A", pal: ["#FFF1E6", "#FFB061", "#D9CFC6"], loop: "" },
-  { at: 2500, name: "Schranz", bpm: 156, mov: 0.44, once: 0.34, crack: 0.32, foe: 850, laser: 1600, bg: ["#070420", "#33208C"], hue: "#8F7BFF", hue2: "#4DE3FF", pal: ["#4DE3FF", "#B0A0FF", "#EEEBFF"], loop: "" },
-  { at: 4000, name: "Afterhour", bpm: 160, mov: 0.52, once: 0.44, crack: 0.34, foe: 640, laser: 1150, bg: ["#0A1E3F", "#D9688A"], hue: "#FFC59E", hue2: "#8FD6FF", pal: ["#FFE2A8", "#8FE0FF", "#FFFFFF"], loop: "" },
+  { at: 0, name: "Warm-up", mov: 0, once: 0, crack: 0, foe: 0, laser: 0, bg: ["#04100F", "#0E4A41"], hue: "#5BF0C0", hue2: "#C8FF2E", pal: ["#C8FF2E", "#5BF0C0", "#F4F7E8"] },
+  { at: 300, name: "Groove", mov: 0.22, once: 0, crack: 0.22, foe: 0, laser: 0, bg: ["#1A0708", "#93351A"], hue: "#FF7A3D", hue2: "#FFC24A", pal: ["#FFC24A", "#FF7F4D", "#FFEBC7"] },
+  { at: 800, name: "Bounce", mov: 0.3, once: 0.12, crack: 0.28, foe: 1500, laser: 0, bg: ["#17061A", "#7A1B66"], hue: "#FF6FD0", hue2: "#FFB224", pal: ["#FF7AD4", "#FFC24A", "#FFE3F5"] },
+  { at: 1500, name: "Hard Techno", mov: 0.36, once: 0.24, crack: 0.3, foe: 1150, laser: 2300, bg: ["#100304", "#6A0D14"], hue: "#FF5A3C", hue2: "#FFB38A", pal: ["#FFF1E6", "#FFB061", "#D9CFC6"] },
+  { at: 2500, name: "Schranz", mov: 0.44, once: 0.34, crack: 0.32, foe: 850, laser: 1600, bg: ["#070420", "#33208C"], hue: "#8F7BFF", hue2: "#4DE3FF", pal: ["#4DE3FF", "#B0A0FF", "#EEEBFF"] },
+  { at: 4000, name: "Afterhour", mov: 0.52, once: 0.44, crack: 0.34, foe: 640, laser: 1150, bg: ["#0A1E3F", "#D9688A"], hue: "#FFC59E", hue2: "#8FD6FF", pal: ["#FFE2A8", "#8FE0FF", "#FFFFFF"] },
 ];
 const BAD = "#FF2F55";                                              // Gefahr sieht in jeder Stufe gleich aus
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
@@ -280,7 +279,7 @@ export function open(opts = {}) {
   document.body.append(el);
   const $ = (s) => el.querySelector(s), cv = $("canvas"), x = cv.getContext("2d"), num = $(".sp-n"), say = $(".sp-say"), tip = $(".sp-tip"), panel = $(".sp-p"), sndBtn = $('[data-a="sound"]');
 
-  let W = 0, H = 0, S = 1, ox = 0, hudY = 14, state = "menu", st = 0, g = null, last = 0, raf = 0, clock = 0, acc = 0, bits = [], tail = [], shown = -1, flash = 0, busy = false, sA = 0, sB = 0, mix = 1, pal = null, pops = [], rivals = [], entry = null, saved = null, dust = Array.from({ length: 34 }, () => [Math.random(), Math.random(), 0.4 + Math.random() * 1.3]);
+  let W = 0, H = 0, S = 1, ox = 0, hudY = 14, state = "menu", st = 0, g = null, last = 0, raf = 0, clock = 0, acc = 0, bits = [], tail = [], shown = -1, flash = 0, busy = false, sA = 0, sB = 0, mix = 1, pal = null, pops = [], rivals = [], entry = null, saved = null, pulse = 0, dust = Array.from({ length: 34 }, () => [Math.random(), Math.random(), 0.4 + Math.random() * 1.3]);
   let top = best(), ac = null, snd = null, mute = store.get("jr-linie-ton") === "0", mode = touch ? (canTilt && store.get("jr-peak-art") === "tilt" ? "tilt" : "drag") : "keys";
   let gx = 0, seen = false, drag = null, moved = 0, lock = null, turn = 1, side = 1, shotTip = store.get("jr-peak-schuss") !== "1", tipAt = 0;
   const keys = { l: 0, r: 0 };
@@ -296,15 +295,14 @@ export function open(opts = {}) {
   };
   const wake = () => {
     if (mute) return;
-    // Muss direkt im Tippen laufen, vor jeder Rückfrage. "playback": Ton auch bei stummgeschaltetem iPhone, solange das Spiel offen ist
+    // Muss direkt im Tippen laufen, vor jeder Rückfrage. "ambient": eigene Musik (Spotify usw.) läuft weiter, der Stummschalter gilt
     try {
-      if (navigator.audioSession) navigator.audioSession.type = "playback";
-      if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); snd = new Sound(ac, STAGES); snd.load(); const b = ac.createBufferSource(); b.buffer = ac.createBuffer(1, 1, 22050); b.connect(ac.destination); b.start(0); }
+      if (navigator.audioSession) navigator.audioSession.type = "ambient";
+      if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); snd = new Sound(ac); const b = ac.createBufferSource(); b.buffer = ac.createBuffer(1, 1, 22050); b.connect(ac.destination); b.start(0); }
       if (ac.state !== "running") ac.resume();
     } catch { snd = null; }
   };
   const sfx = (n, ...a) => { if (snd && !mute) snd[n](...a); };
-  const tempo = (hit) => { if (snd) snd.set(g ? g.stage : 0, hit && !mute); };
   const hum = (n) => { try { navigator.vibrate && navigator.vibrate(n); } catch {} };
   const awake = async (on) => { try { if (on && navigator.wakeLock) lock = await navigator.wakeLock.request("screen"); else if (lock) { lock.release(); lock = null; } } catch {} };   // beim Kippen berührt niemand den Bildschirm
 
@@ -327,17 +325,17 @@ export function open(opts = {}) {
     wake(); if (busy) return; busy = true; if (mode === "tilt" && !seen) await setMode("tilt"); busy = false; if (!live) return;
     bits = []; tail = []; shown = -1; moved = 0; acc = 0; drag = null;
     g = new Game(H / S, {
-      land: (q) => { sfx("land"); if (q.type === "once") burst(q.x, q.y, "#F1ECE4", 8, 0.6); hum(6); },
+      land: (q) => { pulse = 1; sfx("land"); if (q.type === "once") burst(q.x, q.y, "#F1ECE4", 8, 0.6); hum(6); },
       boost: (q) => { sfx("boost"); burst(g.p.x, q.y, "#C8FF2E", 14); hum(25); },
       crack: () => sfx("crack"),
       shot: () => { sfx("shot"); if (tip.dataset.shot) { shotTip = false; store.set("jr-peak-schuss", "1"); hint(); } },
       kill: (f) => { sfx("kill"); burst(f.x, f.y, BAD, 18); hum(20); pops.push({ x: f.x, y: f.y, t: "+25", l: 1 }); },
       item: (i) => { sfx("item", i.k); burst(i.x, i.y, COL[i.k], 9); pops.push({ x: i.x, y: i.y, t: "+10", l: 1 }); },
       j: () => { flash = 1; sfx("j"); shout("Drop"); pops.push({ x: g.p.x, y: g.p.y + 70, t: "+100", l: 1.4 }); hum([20, 40, 60]); },
-      stage: (n) => { sA = sB; sB = n; mix = 0; tempo(true); shout(STAGES[n].name); },
-      dead: (why) => { hint(); if (snd) mute ? snd.stop() : snd.fall(); if (why !== "fall") { burst(g.p.x, g.p.y + 22, BAD, 22); flash = 0.7; } hum(90); to("fall"); },
+      stage: (n) => { sA = sB; sB = n; mix = 0; sfx("level"); shout(STAGES[n].name); },
+      dead: (why) => { hint(); sfx("fall"); if (why !== "fall") { burst(g.p.x, g.p.y + 22, BAD, 22); flash = 0.7; } hum(90); to("fall"); },
     });
-    sA = sB = 0; mix = 1; pops = []; entry = saved = null; rivals = Rank.rows().filter((e) => !e[4] && e[2] >= 40).map((e) => ({ n: e[1], s: e[2] })); tempo(); if (snd && !mute) snd.start(); awake(true);
+    sA = sB = 0; mix = 1; pops = []; entry = saved = null; rivals = Rank.rows().filter((e) => !e[4] && e[2] >= 40).map((e) => ({ n: e[1], s: e[2] })); awake(true);
     panel.dataset.off = ""; tip.style.visibility = ""; hint(mode, mode === "tilt" ? T.hTilt : mode === "drag" ? T.hDrag : T.hKeys); to("run");
   };
   const finish = () => {
@@ -407,7 +405,7 @@ export function open(opts = {}) {
   };
   const pause = () => {
     if (state !== "run" && state !== "ready") return;
-    if (snd) snd.stop(); tip.style.visibility = "hidden"; to("pause"); awake(false); panel.className = "sp-p";
+    tip.style.visibility = "hidden"; to("pause"); awake(false); panel.className = "sp-p";
     panel.innerHTML = `<h2>${T.pause}</h2><div class="sp-row"><button type="button" class="m" data-a="cont">${T.cont}</button></div>`; delete panel.dataset.off; panel.querySelector(".m").focus({ preventScroll: true });
   };
   const share = async (b) => {
@@ -420,7 +418,7 @@ export function open(opts = {}) {
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), mixc = (a, b, t) => { const p = rgb(a), q = rgb(b); return "#" + p.map((v, i) => Math.round(lerp(v, q[i], t)).toString(16).padStart(2, "0")).join(""); };
   const al = (h, a) => h + Math.round(clamp(a, 0, 1) * 255).toString(16).padStart(2, "0");
   const tint = () => { const a = STAGES[sA], b = STAGES[sB]; if (pal && pal.b === b && pal.m === mix) return; pal = { b, m: mix, bg: a.bg.map((c, i) => mixc(c, b.bg[i], mix)), hue: mixc(a.hue, b.hue, mix), hue2: mixc(a.hue2, b.hue2, mix), p: a.pal.map((c, i) => mixc(c, b.pal[i], mix)) }; };
-  const beat = () => (snd && !mute && !calm && snd.timer ? Math.pow(1 - snd.beat(), 2) : 0.25);
+  const beat = () => (calm ? 0.25 : pulse * pulse);                      // Bild pulsiert mit jedem Sprung
   const bar = (a, b, y, h) => { x.beginPath(); x.moveTo(a, y); x.lineTo(b, y); x.lineWidth = h; x.stroke(); };
   const disc = (a, b, r) => { x.beginPath(); x.arc(a, b, r, 0, TAU); x.fill(); };
 
@@ -554,7 +552,7 @@ export function open(opts = {}) {
   const frame = (now) => {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now; clock += dt; st += dt; mix = Math.min(1, mix + dt * 0.8); flash = Math.max(0, flash - dt * 1.5);
-    if (state === "ready" && st > 0.7) { to("run"); tempo(); if (snd && !mute) snd.start(); }
+    if (state === "ready" && st > 0.7) { to("run"); }
     else if (state === "run") {
       const k = keys.r - keys.l; g.aim = k ? k * 470 : mode === "tilt" ? clamp((Math.abs(gx) < 0.02 ? 0 : gx) / 0.36, -1, 1) * 600 : 0; moved += Math.abs(g.p.vx) * dt;
       const shows = tip.classList.contains("on");
@@ -562,7 +560,7 @@ export function open(opts = {}) {
       else if (!shows && shotTip && g.foes.some((f) => f.y > g.p.y && f.y < g.cam + g.vh - 40)) { hint("shot", mode === "keys" ? T.hShotK : T.hShot); tip.dataset.shot = "1"; tipAt = clock; }
       else if (tip.dataset.shot && clock - tipAt > 4) { shotTip = false; hint(); }
       const sc = g.score, over = rivals.filter((q) => sc > q.s); if (over.length) { rivals = rivals.filter((q) => sc <= q.s); if (st > 1) { shout(T.past(over.sort((a, b) => b.s - a.s)[0].n), true); sfx("pass"); } }
-      acc += dt; while (acc >= STEP && state === "run") { g.step(STEP); acc -= STEP; }
+      pulse = Math.max(0, pulse - dt * 2.2); acc += dt; while (acc >= STEP && state === "run") { g.step(STEP); acc -= STEP; }
     } else if (state === "fall") { g.step(dt); if (st > 0.95) finish(); }
     x.clearRect(0, 0, W, H); backdrop();
     const on = !!g && ["run", "fall", "pause", "ready"].includes(state);
@@ -582,7 +580,7 @@ export function open(opts = {}) {
     board, rename: () => { who(true); panel.querySelector("input").focus(); },
     pick: (b) => { const n = b.dataset.n; if (state === "over") { if (fold(n) !== fold(Rank.name) || !saved) keepScore(n); else who(false); } else { Rank.use(n); Rank.load(); panel.querySelectorAll("[data-n]").forEach((o) => o.setAttribute("aria-pressed", String(o === b))); } },
     cont: () => { panel.dataset.off = ""; tip.style.visibility = ""; wake(); awake(true); last = performance.now(); to("ready"); }, close: () => close(), save: (b) => opts.onSave && opts.onSave(b), share,
-    sound: () => { mute = !mute; store.set("jr-linie-ton", mute ? "0" : "1"); paintSnd(); if (mute) { if (snd) snd.stop(); } else { wake(); if (snd && state === "run") { tempo(); snd.start(); } } },
+    sound: () => { mute = !mute; store.set("jr-linie-ton", mute ? "0" : "1"); paintSnd(); if (!mute) wake(); },
   };
   el.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (b) act[b.dataset.a](b); });
   // Ziehen verschiebt die Figur direkt, kurzes Tippen schießt. Mit der Maus reicht Bewegen, Klick schießt
@@ -612,7 +610,7 @@ export function open(opts = {}) {
   };
   const hide = () => { if (document.hidden) { pause(); if (ac) ac.suspend(); } };
   const close = () => {
-    cancelAnimationFrame(raf); if (snd) snd.stop(); if (ac) ac.close(); try { if (navigator.audioSession) navigator.audioSession.type = "auto"; } catch {} if (vv) { vv.removeEventListener("resize", kb); vv.removeEventListener("scroll", kb); } awake(false); live = null;
+    cancelAnimationFrame(raf); if (ac) ac.close(); try { if (navigator.audioSession) navigator.audioSession.type = "auto"; } catch {} if (vv) { vv.removeEventListener("resize", kb); vv.removeEventListener("scroll", kb); } awake(false); live = null;
     for (const t of ["keydown", "keyup"]) removeEventListener(t, key, true); removeEventListener("deviceorientation", onTilt); removeEventListener("resize", size); document.removeEventListener("visibilitychange", hide);
     el.classList.remove("on"); setTimeout(() => el.remove(), 320); opts.onClose && opts.onClose(top); if (back && back.focus) back.focus({ preventScroll: true });
   };
