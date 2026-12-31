@@ -153,5 +153,6 @@ Ohne diesen Schritt öffnet das Formular nur das E-Mail-Programm der Besucher. M
 ## Zähler (Statistik)
 
 - **Auswertung:** `jamieriedel.com/zahlen/` mit deinem Schlüssel hinter dem `#`. Der Schlüssel steht nicht im Repo. Neuer Schlüssel: in `server/peak-time/worker.js` bei `ZAHLEN_HASH` den SHA-256 von `zahlen:DEIN-SCHLÜSSEL` eintragen.
+- **Instagram-Bio:** `jamieriedel.com/insta` leitet auf die Links-Seite und zählt als Herkunft „insta“.
 - **Herkunft messen:** `?von=insta` an einen Link hängen, z. B. `jamieriedel.com/links/?von=insta`.
 - **Server:** derselbe wie für das Spiel (`server/peak-time`).
